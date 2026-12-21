@@ -17,7 +17,7 @@
   function cost(b, d) { return rate(b, d) * d; }
   function r100(n) { return Math.round(n / 100) * 100; }
   function data(el) { return { p1: +el.dataset.p1, p7: +el.dataset.p7, pm: +el.dataset.pm }; }
-  function rangeFill(r) { r.style.setProperty('--p', ((r.value - r.min) / (r.max - r.min) * 100) + '%'); }
+  function rangeFill(r) { r.style.setProperty('--k', (r.value - r.min) / (r.max - r.min)); }
 
   // ---------- своя аналитика и заявки → база MYBIKE (Supabase); без базы — в браузер для демо-админки ----------
   var T = (function () {

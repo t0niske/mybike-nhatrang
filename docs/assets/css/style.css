@@ -1159,3 +1159,22 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
   .catalog-page .sort select{flex:1;max-width:210px}
 }
 .catalog-page .chip{white-space:nowrap;padding:0 10px;font-size:13.5px;gap:6px}.catalog-page .chip i{flex:none}
+
+/* список сортировки: своя стрелка с отступом от края */
+.sort select{-webkit-appearance:none;appearance:none;padding-right:42px;background-repeat:no-repeat;background-position:right 16px center;background-size:14px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231E1E1E' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 9 7 7 7-7'/%3E%3C/svg%3E")}
+.catalog-page .sort select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 9 7 7 7-7'/%3E%3C/svg%3E")}
+/* ползунок: заливка доходит ровно до центра кружка (--k от 0 до 1, кружок 22px) */
+input[type=range]{--stop:calc(11px + var(--k,.1)*(100% - 22px));background:linear-gradient(to right,var(--orange) var(--stop),#E2E2E2 var(--stop))}
+.catalog-page .filters__days input{flex:none;height:6px;margin:8px 0;max-width:none;background:linear-gradient(to right,var(--orange) var(--stop),rgba(255,255,255,.2) var(--stop))}
+/* карточки байков: оранжевые только кнопка и «Хит», остальное чёрным */
+.bike__feats li::before,.bike__tags li::before{background:var(--ink)}
+.stepper button,.stepper button:disabled{background:var(--ink)}
+.stepper button:hover:not(:disabled){background:#444}
+.stepper__val:hover input,.stepper__val input:focus{border-bottom-color:var(--ink)}
+.ptier i{background:var(--ink)}
+.ptier.is-on{background:#fff;box-shadow:inset 0 0 0 2px var(--ink)}
+.ptier.is-on b,.bike__sum b{color:var(--ink)}
+/* каталог: карточка тёплая, поэтому плашки внутри белые */
+.catalog-page #models .bike__feats li:not(.lic--none),.catalog-page #models .stepper,.catalog-page #models .ptier{background:#fff}
+.catalog-page #models .bike__feats .lic--none{background:#DDF1E4}
+@media (min-width:1025px){.catalog-page .chips{grid-template-columns:repeat(2,minmax(0,1fr))}.catalog-page .chip{padding:0 8px 0 10px;gap:4px;font-size:13px}}

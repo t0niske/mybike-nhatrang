@@ -29,6 +29,10 @@ if (-f "$Bin/data/remote.json" && !$ENV{NO_REMOTE}) {
   print "Контент и цены взяты из data/remote.json\n";
 }
 
+# удалённые страницы подборок: не вернутся, даже если остались в базе админки
+my %REMOVED = map { $_ => 1 } qw(arenda-bajka-deshevo);
+@CATEGORIES = grep { !$REMOVED{$_->{slug}} } @CATEGORIES;
+
 sub tuples { my ($list, @k) = @_; [ map { my $o = $_; ref $o eq 'ARRAY' ? $o : [ map { $o->{$_} // '' } @k ] } @{ $list || [] } ] }
 sub apply_remote {
   my $r = shift; my $c = $r->{content} || {};
@@ -602,6 +606,7 @@ sub cat_bento {
 # выпадающее меню кнопки «Каталог» в шапке: только подборки — «Все байки» здесь кнопка внизу меню
 sub cat_menu {
   my (undef, @cats) = cat_list();
+  @cats = grep { $_->{url} ne u('/arenda-skutera/') } @cats;   # «Все скутеры» почти повторяет кнопку «Весь каталог», страница остаётся
   my $items = join '', map {
     my @m = @{ $_->{bikes} };
     qq{<li><a class="hcat__item" href="$_->{url}"><b>$_->{title}</b><small>${\ models(scalar @m)}</small></a></li>}
