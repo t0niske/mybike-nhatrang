@@ -1187,3 +1187,6 @@ input[type=range]{--stop:calc(11px + var(--k,.1)*(100% - 22px));background:linea
 /* блок с телефоном на мобилке: картинка ближе к кнопкам */
 @media (max-width:680px){.cta{gap:0}.cta__art{min-height:372px;margin-top:24px}.cta__chip--a{top:0}}
 .catalog-page #models{padding-bottom:0}
+.pcard__tg{box-shadow:none}.pcard__tg svg{color:#fff}
+.modal__send{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:480px){.modal__send .btn{padding:0 10px;font-size:15px;white-space:nowrap}}

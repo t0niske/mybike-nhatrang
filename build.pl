@@ -339,14 +339,14 @@ sub booking_modal {
       <label class="field"><span>Получение</span><input type="date" name="from" required></label>
       <label class="field"><span>Возврат</span><input type="date" name="to" required></label>
     </div>
-    <label class="field"><span>Куда привезти</span><input type="text" name="place" placeholder="Отель или адрес в Нячанге" autocomplete="street-address"></label>
+    <label class="field"><span>Куда привезти</span><input type="text" name="place" placeholder="Адрес в Нячанге" autocomplete="street-address"></label>
     <label class="field"><span>Ваше имя</span><input type="text" name="name" placeholder="Как к вам обращаться" autocomplete="given-name"></label>
     <label class="field"><span>Telegram или телефон <small>(необязательно)</small></span><input type="text" name="contact" placeholder="\@username или +7…" autocomplete="tel"></label>
     <div class="modal__total" data-modal-total></div>
     <p class="modal__label">Куда отправить заявку</p>
     <div class="modal__send">
-      <button class="btn btn--orange" type="submit" name="via" value="tg" data-goal="book_tg">${\ icon('telegram')} В Telegram</button>
-      <button class="btn btn--dark" type="submit" name="via" value="wa" data-goal="book_wa">${\ icon('whatsapp')} В WhatsApp</button>
+      <button class="btn btn--tg" type="submit" name="via" value="tg" data-goal="book_tg">${\ icon('telegram')} В Telegram</button>
+      <button class="btn btn--wa" type="submit" name="via" value="wa" data-goal="book_wa">${\ icon('whatsapp')} В WhatsApp</button>
     </div>
     <p class="modal__note">Откроется чат с готовым текстом заявки — просто нажмите «Отправить».</p>
   </form>
@@ -661,7 +661,7 @@ sub faq_bento {
   return <<"H";
 <section class="section"><div class="container fqb">
   <div class="fqb__main"><h2 class="h2">Частые <span class="hl">вопросы</span></h2><p>Права, оплата, доставка и что делать, если в дороге что-то случилось</p>
-    <div class="fqb__btns"><a class="btn btn--orange btn--lg" href="https://t.me/$SITE{telegram}" rel="nofollow" data-goal="tg">${\ icon('telegram')} Задать вопрос</a><a class="btn btn--light btn--lg" href="https://wa.me/$SITE{whatsapp}" rel="nofollow" data-goal="wa">${\ icon('whatsapp')} WhatsApp</a></div>
+    <div class="fqb__btns"><a class="btn btn--tg btn--lg" href="https://t.me/$SITE{telegram}" rel="nofollow" data-goal="tg">${\ icon('telegram')} Задать вопрос</a><a class="btn btn--wa btn--lg" href="https://wa.me/$SITE{whatsapp}" rel="nofollow" data-goal="wa">${\ icon('whatsapp')} WhatsApp</a></div>
   </div>
   <div class="fqb__list">$items</div>
 </div></section>
@@ -795,7 +795,7 @@ sub about_html {
     <h2 class="h2">Аренда байка <span class="hl">без лишних хлопот</span></h2>
     <p>MYBIKE — новый прокат скутеров и мотоциклов в Нячанге. Мы открылись, чтобы взять байк было так же просто, как вызвать такси: выбрали модель на сайте, договорились о времени, и байк уже у вас</p>
     <p>Собираем парк из свежих моделей и готовим каждый байк перед выдачей сами: проверяем тормоза, свет и шины, моем и заправляем. Сейчас в парке ${\ models(scalar @BIKES)}, от мопедов без прав до мотоциклов</p>
-    <div class="about__btns"><a class="btn btn--orange btn--lg" href="#catalog">Выбрать байк</a><a class="btn btn--dark btn--lg" href="$tg" rel="nofollow" data-goal="tg">${\ icon('telegram')} Написать нам</a></div>
+    <div class="about__btns"><a class="btn btn--orange btn--lg" href="#catalog">Выбрать байк</a><a class="btn btn--tg btn--lg" href="$tg" rel="nofollow" data-goal="tg">${\ icon('telegram')} Написать нам</a></div>
   </div>
   <div class="about__art" aria-hidden="true">
     $route
@@ -1016,7 +1016,7 @@ sub build_bike {
             <div class="ptotal"><div><span data-sum-label>Итого за $dw</span></div><b data-total>${\ vnd($tot)}</b></div>
           </div>
           <div class="pcard__btns">
-            <a class="btn btn--light pcard__tg" href="https://t.me/$SITE{telegram}" rel="nofollow" data-goal="tg">${\ icon('telegram')} Спросить в Telegram</a>
+            <a class="btn btn--tg pcard__tg" href="https://t.me/$SITE{telegram}" rel="nofollow" data-goal="tg">${\ icon('telegram')} Спросить в Telegram</a>
             <button class="btn btn--orange" type="button" data-book="$b->{slug}" data-goal="book_open">Забронировать</button>
           </div>
           <p class="pcard__note">Без предоплаты · привезём к вам бесплатно</p>
