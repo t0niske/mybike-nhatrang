@@ -1178,3 +1178,12 @@ input[type=range]{--stop:calc(11px + var(--k,.1)*(100% - 22px));background:linea
 .catalog-page #models .bike__feats li:not(.lic--none),.catalog-page #models .stepper,.catalog-page #models .ptier{background:#fff}
 .catalog-page #models .bike__feats .lic--none{background:#DDF1E4}
 @media (min-width:1025px){.catalog-page .chips{grid-template-columns:repeat(2,minmax(0,1fr))}.catalog-page .chip{padding:0 8px 0 10px;gap:4px;font-size:13px}}
+
+/* кнопки мессенджеров в их фирменных цветах */
+:root{--tg:#229ED9;--tg-d:#1B8BC1;--wa:#1DAA61;--wa-d:#178F51}
+.btn--tg,.round--tg{background:var(--tg);color:#fff}.btn--tg:hover,.round--tg:hover{background:var(--tg-d)}
+.btn--wa,.round--wa{background:var(--wa);color:#fff}.btn--wa:hover,.round--wa:hover{background:var(--wa-d)}
+.nav__mobile-cta .btn--tg{color:#fff!important}
+/* блок с телефоном на мобилке: картинка ближе к кнопкам */
+@media (max-width:680px){.cta{gap:0}.cta__art{min-height:372px;margin-top:24px}.cta__chip--a{top:0}}
+.catalog-page #models{padding-bottom:0}

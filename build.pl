@@ -278,11 +278,11 @@ sub header_html {
     <nav class="nav" aria-label="Основное меню" data-nav>
       <details class="nav__cat"><summary>Каталог ${\ icon('chev')}</summary>$CAT_MENU$all</details>
       $nav
-      <div class="nav__mobile-cta"><a class="btn btn--orange" href="$tg" rel="nofollow">${\ icon('telegram')} Написать в Telegram</a><a class="btn btn--light" href="tel:$SITE{phone_raw}">${\ icon('phone')} $SITE{phone}</a></div>
+      <div class="nav__mobile-cta"><a class="btn btn--tg" href="$tg" rel="nofollow">${\ icon('telegram')} Написать в Telegram</a><a class="btn btn--light" href="tel:$SITE{phone_raw}">${\ icon('phone')} $SITE{phone}</a></div>
     </nav>
     <div class="header__social">
-      <a class="round" href="$tg" rel="nofollow" aria-label="Telegram" data-goal="tg">${\ icon('telegram')}</a>
-      <a class="round" href="$wa" rel="nofollow" aria-label="WhatsApp" data-goal="wa">${\ icon('whatsapp')}</a>
+      <a class="round round--tg" href="$tg" rel="nofollow" aria-label="Telegram" data-goal="tg">${\ icon('telegram')}</a>
+      <a class="round round--wa" href="$wa" rel="nofollow" aria-label="WhatsApp" data-goal="wa">${\ icon('whatsapp')}</a>
       <button class="burger" type="button" aria-label="Меню" aria-expanded="false" data-burger>${\ icon('menu')}</button>
     </div>
   </div>
@@ -759,7 +759,7 @@ sub cta_block {
   return <<"H";
 <section class="section"><div class="container"><div class="cta">
   <div class="cta__text"><h2 class="cta__t">$title</h2><p>$text</p>
-    <div class="cta__btns"><a class="btn btn--dark btn--lg" href="https://t.me/$SITE{telegram}" rel="nofollow" data-goal="tg">${\ icon('telegram')} Написать в Telegram</a><a class="btn btn--light btn--lg" href="https://wa.me/$SITE{whatsapp}" rel="nofollow" data-goal="wa">${\ icon('whatsapp')} WhatsApp</a></div>
+    <div class="cta__btns"><a class="btn btn--tg btn--lg" href="https://t.me/$SITE{telegram}" rel="nofollow" data-goal="tg">${\ icon('telegram')} Написать в Telegram</a><a class="btn btn--wa btn--lg" href="https://wa.me/$SITE{whatsapp}" rel="nofollow" data-goal="wa">${\ icon('whatsapp')} WhatsApp</a></div>
   </div>
   <div class="cta__art" aria-hidden="true">
     <div class="phone"><div class="phone__scr">
@@ -915,7 +915,6 @@ sub build_catalog {
   </div>
 </section>
 <section class="section section--grey section--tight" id="models"><div class="container">${\ catalog_block(bikes=>\@all, full=>1, h=>'h2')}</div></section>
-<section class="section"><div class="container"><h2 class="h2">Цены на аренду байков в Нячанге</h2><p class="lead">Цены в донгах. 1 ₽ ≈ $SITE{rub_rate} ₫. Доставка, шлемы и дождевики включены.</p>${\ price_table(sort { $a->{p1} <=> $b->{p1} } @BIKES)}</div></section>
 ${\ cta_block()}
 H
   page(path=>'/katalog/', priority=>'0.9', bodyclass=>'catalog-page',
