@@ -542,14 +542,15 @@ sub catalog_block {
 H
   } else {
     $controls = <<"H";
-<div class="filters filters--compact" data-filters>
+<div class="filters" data-filters>
+  <div class="filters__row"><label class="sort">Сортировка
+    <select data-sort><option value="rank">Популярные</option><option value="cheap">Сначала дешевле</option><option value="exp">Сначала дороже</option><option value="cc">По мощности</option></select>
+  </label></div>
+  <nav class="chips" aria-label="Подборки">$o{links}</nav>
   <div class="filters__days">
     <label for="days-all$o{sfx}">${\ icon('calendar')} Срок аренды: <output data-days-all>${\ plural($CARD_DAYS, 'день', 'дня', 'дней')}</output></label>
     <input id="days-all$o{sfx}" type="range" min="1" max="60" value="$CARD_DAYS" data-range-all>
   </div>
-  <label class="sort">Сортировка
-    <select data-sort><option value="rank">Популярные</option><option value="cheap">Сначала дешевле</option><option value="exp">Сначала дороже</option><option value="cc">По мощности</option></select>
-  </label>
 </div>
 H
   }
@@ -921,24 +922,28 @@ sub build_category {
   my $c = shift;
   my @b = filter_bikes($c->{filter});
   my $sections = join '', map { qq{<h2>$_->[0]</h2>${\ fill($_->[1])}} } @{ $c->{sections} };
-  my $others = join '', map { qq{<a class="chip chip--link" href="${\ u("/$_->{slug}/")}">$_->{chip}</a>} } grep { $_->{slug} ne $c->{slug} } @CATEGORIES;
+  # колонка слева: переход между подборками; «Все скутеры» показываем только на её собственной странице
+  my $links = qq{<a class="chip chip--all" href="${\ u('/katalog/')}">Весь каталог <i>${\ scalar @BIKES}</i></a>} . join '', map {
+    my $on = $_->{slug} eq $c->{slug}; my $n = () = filter_bikes($_->{filter});
+    qq{<a class="chip${\ ($on ? ' is-active' : '')}" href="${\ u("/$_->{slug}/")}"${\ ($on ? ' aria-current="page"' : '')}>$_->{chip} <i>$n</i></a>}
+  } grep { $_->{slug} ne 'arenda-skutera' || $c->{slug} eq 'arenda-skutera' } @CATEGORIES;
+  my ($cnt, $cntw) = split /\s|\x{a0}/, models(scalar @b), 2;
   my $minp = min_p(@b);
   my $body = <<"H";
 <section class="section section--top">
   <div class="container">
     <h1 class="h1">$c->{h1}</h1>
     <p class="lead">${\ fill($c->{lead})}</p>
-    <ul class="facts"><li><b>${\ scalar @b}</b><span>моделей</span></li><li><b>от ${\ vnd($minp)}</b><span>в день</span></li><li><b>0 ₫</b><span>доставка</span></li></ul>
-    <div class="chips chips--links">$others</div>
+    <ul class="facts"><li><b>$cnt</b><span>$cntw</span></li><li><b>от ${\ vnd($minp)}</b><span>в день</span></li><li><b>0 ₫</b><span>доставка</span></li></ul>
   </div>
 </section>
-<section class="section section--grey section--tight"><div class="container">${\ catalog_block(bikes=>\@b, full=>0, h=>'h2')}</div></section>
+<section class="section section--tight" id="models"><div class="container">${\ catalog_block(bikes=>\@b, full=>0, links=>$links, h=>'h2')}</div></section>
 <section class="section section--grey"><div class="container">${\ included_html('Что входит в аренду')}</div></section>
 <section class="section"><div class="container text">$sections</div></section>
 <section class="section section--grey"><div class="container faq-wrap"><div><h2 class="h2">Вопросы и ответы</h2></div>${\ faq_html(@{ $c->{faq} })}</div></section>
 ${\ cta_block()}
 H
-  page(path=>"/$c->{slug}/", priority=>'0.9', bodyclass=>'cat-page', title=>$c->{title}, desc=>$c->{desc},
+  page(path=>"/$c->{slug}/", priority=>'0.9', bodyclass=>'catalog-page cat-page', title=>$c->{title}, desc=>$c->{desc},
     crumbs=>[['Главная','/'],['Каталог','/katalog/'],[$c->{h1}, "/$c->{slug}/"]], body=>$body,
     ld=>[ faq_ld(@{ $c->{faq} }), itemlist_ld($c->{h1}, @b),
           { '@type'=>'OfferCatalog', name=>$c->{h1}, itemListElement=>[ map { +{ '@type'=>'Offer', price=>$_->{p7}, priceCurrency=>'VND', itemOffered=>{ '@id'=>abs_url("/arenda/$_->{slug}/#product") } } } @b ] } ]);

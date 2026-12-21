@@ -1202,3 +1202,14 @@ input[type=range]{--stop:calc(11px + var(--k,.1)*(100% - 22px));background:linea
   .about__btns .btn--lg{flex:none;width:100%;min-height:62px}
 }
 @media (min-width:1025px) and (max-width:1250px){.about__btns{padding-top:10px}}
+
+/* страницы подборок: вид как в каталоге, в колонке вместо фильтра классов — ссылки на подборки */
+.cat-page .facts{margin:24px 0 0}
+.cat-page #models{padding-bottom:var(--sec,96px)}
+.catalog-page a.chip{text-decoration:none}
+.catalog-page .chip--all{grid-column:1/-1}
+.catalog-page a.chip:not(.is-active):hover{background:rgba(255,255,255,.16)}
+@media (max-width:1024px){.cat-page .chip--all{grid-column:auto}.cat-page .chip.is-active{order:-1}}
+@media (max-width:1024px){.cat-page #models{padding-bottom:72px}} @media (max-width:680px){.cat-page #models{padding-bottom:56px}}
+@media (min-width:1025px){.cat-page .chip:last-child:nth-child(even){grid-column:1/-1}}
+@media (max-width:680px){.cat-page .facts{flex-wrap:nowrap;gap:8px}.cat-page .facts li{flex:1 1 auto;padding:12px 14px}.cat-page .facts b{font-size:20px;white-space:nowrap}}
