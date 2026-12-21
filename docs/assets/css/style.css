@@ -1190,3 +1190,15 @@ input[type=range]{--stop:calc(11px + var(--k,.1)*(100% - 22px));background:linea
 .pcard__tg{box-shadow:none}.pcard__tg svg{color:#fff}
 .modal__send{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media (max-width:480px){.modal__send .btn{padding:0 10px;font-size:15px;white-space:nowrap}}
+/* «О нас» на компьютере: колонка текста по высоте фото, кнопки на всю её ширину и вровень с низом фото (фото: 4% сверху, 8% снизу от 580px) */
+@media (min-width:1025px){
+  .about__text{align-self:stretch;display:flex;flex-direction:column;padding:23px 0 46px}
+  .about__btns{margin-top:auto;padding-top:24px;flex-wrap:nowrap}
+  .about__btns .btn--lg{flex:1;min-width:0;padding:0 16px}
+}
+@media (min-width:1025px) and (max-width:1250px){
+  .about__text>p{font-size:17px;line-height:1.5}
+  .about__btns{flex-direction:column}
+  .about__btns .btn--lg{flex:none;width:100%;min-height:62px}
+}
+@media (min-width:1025px) and (max-width:1250px){.about__btns{padding-top:10px}}

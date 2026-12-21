@@ -333,7 +333,7 @@ sub booking_modal {
   <form class="modal__box" data-booking-form novalidate>
     <button class="modal__x" type="button" aria-label="Закрыть" data-close>${\ icon('close')}</button>
     <p class="modal__title" id="booking-title">Бронирование байка</p>
-    <p class="modal__sub">Без предоплаты. Подтвердим за 5 минут.</p>
+    <p class="modal__sub">Без предоплаты, оплата при получении</p>
     <label class="field"><span>Байк</span><select name="bike" required>$opts</select></label>
     <div class="field-row">
       <label class="field"><span>Получение</span><input type="date" name="from" required></label>
@@ -640,13 +640,6 @@ sub filter_bikes {
   @b;
 }
 
-sub price_table {
-  my @b = @_;
-  my $rows = join '', map {
-    qq{<tr><td><a href="${\ u("/arenda/$_->{slug}/")}">$_->{name}</a><small>${\ cc_label($_)} · ${\ lic_label($_->{license})}</small></td><td>${\ vnd($_->{p1})}</td><td>${\ vnd($_->{p7})}</td><td><b>${\ vnd($_->{pm})}</b></td></tr>}
-  } @b;
-  qq{<div class="table-wrap"><table class="table table--price"><thead><tr><th>Модель</th><th>1–6 дней, за день</th><th>7–29 дней, за день</th><th>30 дней</th></tr></thead><tbody>$rows</tbody></table></div>};
-}
 
 sub faq_html {
   my @f = @_;
@@ -940,7 +933,6 @@ sub build_category {
   </div>
 </section>
 <section class="section section--grey section--tight"><div class="container">${\ catalog_block(bikes=>\@b, full=>0, h=>'h2')}</div></section>
-<section class="section"><div class="container"><h2 class="h2">Цены: ${\ lc_first($c->{h1})}</h2>${\ price_table(@b)}</div></section>
 <section class="section section--grey"><div class="container">${\ included_html('Что входит в аренду')}</div></section>
 <section class="section"><div class="container text">$sections</div></section>
 <section class="section section--grey"><div class="container faq-wrap"><div><h2 class="h2">Вопросы и ответы</h2></div>${\ faq_html(@{ $c->{faq} })}</div></section>
@@ -1075,7 +1067,7 @@ sub build_faq {
   <p class="lead">Собрали ответы на всё, что спрашивают перед арендой: права, документы, цены, доставка, поломки.</p>
   ${\ faq_html(@all)}
 </div></section>
-${\ cta_block('Остались вопросы?', 'Напишите — живой человек ответит за 5 минут.')}
+${\ cta_block('Остались вопросы?', 'Напишите нам — ответит живой человек')}
 H
   page(path=>'/faq/', priority=>'0.7', title=>'Аренда байка в Нячанге: ответы на частые вопросы — права, цены, доставка',
     desc=>'Ответы на частые вопросы об аренде байка в Нячанге: нужны ли права, какие нужны документы, сколько стоит, как работает доставка и что делать при поломке.',

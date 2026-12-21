@@ -129,7 +129,7 @@ our @PAGES = (
   title=>'Контакты MYBIKE — аренда байков в Нячанге, Telegram, WhatsApp',
   desc=>'Контакты MYBIKE в Нячанге: Telegram, WhatsApp, телефон. Адрес точки выдачи и карта.',
   h1=>'Контакты',
-  lead=>'Пишите в Telegram или WhatsApp — отвечаем за 5 минут.',
+  lead=>'Пишите в Telegram или WhatsApp — ответит живой человек',
   body=>q{
 <div class="grid-3">
 <a class="info-card info-card--link" href="https://t.me/{telegram}" rel="nofollow"><h3>Telegram</h3><p>@{telegram}</p></a>
