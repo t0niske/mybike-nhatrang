@@ -1445,36 +1445,7 @@ input[type=range]{--stop:calc(11px + var(--k,.1)*(100% - 22px));background:linea
 @media (max-width:374px){.bp__facts dt{font-size:13px}.bp__facts dd{font-size:18px}}
 @media (max-width:340px){.bp__facts dt{font-size:12.5px}.bp__facts dd{font-size:16px}}
 @media (min-width:1025px) and (max-height:879px){.bp__specs dt{font-size:12px}.bp__specs dd{font-size:14px}}
-/* призыв внизу страницы байка: оранжевая плашка, справа на светлом поле тот же байк поверх названия модели */
-.bcta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:24px;align-items:stretch;padding:14px;border-radius:36px;background:var(--orange);color:#fff}
-.bcta__text{align-self:center;padding:40px 24px 40px 46px}
-.bcta__t{margin:0;font-family:var(--head);font-weight:700;font-size:clamp(34px,3.7vw,54px);line-height:1.12;text-transform:uppercase;text-wrap:balance}
-.bcta__text p{margin:16px 0 0;max-width:420px;font-size:18px;line-height:1.5;font-weight:600}
-.bcta__btns{display:flex;align-items:center;gap:10px;margin-top:30px}
-.bcta__btns .btn--lg{min-height:62px;padding:0 38px;font-size:18px}
-.bcta__btns .round{flex:none;width:62px;height:62px}.bcta__btns .round svg{width:26px;height:26px}
-.bcta__stage{position:relative;container-type:inline-size;min-height:400px;border-radius:26px;overflow:hidden;background:#F0EEEB}
-.bcta__stage>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;filter:brightness(1.04);transform:translateY(2%) scale(.98)}
-.bcta__stage .bp__word{top:12%}
-.bcta__stage.is-photo .bp__word{display:none}.bcta__stage.is-photo>img{object-fit:cover;mix-blend-mode:normal;filter:none;transform:none}
-@media (max-width:1024px){
-  .bcta{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;padding:12px;border-radius:32px}
-  .bcta__text{padding:30px 14px 30px 26px}.bcta__stage{min-height:340px;border-radius:22px}
-  .bcta__text p{font-size:17px}.bcta__btns{gap:8px}.bcta__btns .btn--lg{min-height:56px;padding:0 24px;font-size:16px;flex:0 1 auto;min-width:0}.bcta__btns .round{width:56px;height:56px}
-  .bcta__stage>img{transform:translateY(5%) scale(1.12)}
-}
-@media (max-width:680px){
-  .bcta{grid-template-columns:minmax(0,1fr);gap:0;padding:8px;border-radius:26px}
-  .bcta__text{order:1;padding:24px 14px 16px}.bcta__t{font-size:32px}
-  .bcta__text p{margin-top:10px;font-size:16px}
-  .bcta__btns{margin-top:20px}.bcta__btns .btn--lg{flex:1;width:auto;min-width:0;padding:0 12px;font-size:17px}
-  .bcta__stage>img{transform:translateY(4%)}
-  .bcta__stage{min-height:0;aspect-ratio:4/3;border-radius:20px}.bcta__stage .bp__word{top:15%}
-}
-@media (max-width:359px){.bcta__t{font-size:28px}.bcta__text{padding:22px 10px 14px}.bcta__btns{gap:6px}.bcta__btns .round{width:48px;height:48px}.bcta__btns .round svg{width:22px;height:22px}.bcta__btns .btn--lg{min-height:48px;padding:0 6px;font-size:15px}}
 @media (max-width:1024px){.bp__facts--m{margin-top:0}}
-@media (min-width:360px) and (max-width:379px){.bcta__btns{gap:6px}.bcta__btns .btn--lg{padding:0 8px;font-size:16px}.bcta__btns .round{width:50px;height:50px}.bcta__btns .btn--lg{min-height:50px}}
-@media (min-width:681px) and (max-width:760px){.bcta__text{padding:26px 8px 26px 18px}.bcta__btns{gap:6px}.bcta__btns .round{width:48px;height:48px}.bcta__btns .btn--lg{min-height:48px;padding:0 18px;font-size:15px}}
 /* галерея: фон у всех фото один; название модели — за байком целиком, на крупных планах его нет, иначе буквы просвечивают */
 .bp__stage.is-rear>img{transform:scale(1.04) translateY(1%)}
 .bp__stage.is-fill>img{object-fit:cover;transform:none}.bp__stage.is-fill .bp__word{display:none}

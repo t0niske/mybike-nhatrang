@@ -1074,12 +1074,7 @@ sub build_bike {
   <div class="rail__track" data-rail-track>$sim</div>
   <div class="rail__more"><a class="btn btn--dark btn--lg" href="${\ u($catlink->[1])}">Смотреть все ${\ icon('arrow')}</a></div>
 </div></div></section>
-<section class="section"><div class="container"><div class="bcta">
-  <div class="bcta__text"><h2 class="bcta__t">Забронируйте $b->{name}</h2><p>Без предоплаты. Привезём к вам бесплатно в удобное время</p>
-    <div class="bcta__btns"><button class="btn btn--dark btn--lg" type="button" data-book="$b->{slug}" data-goal="book_open">Забронировать</button><a class="round round--tg" href="https://t.me/$SITE{telegram}" rel="nofollow" aria-label="Написать в Telegram" data-goal="tg">${\ icon('telegram')}</a><a class="round round--wa" href="https://wa.me/$SITE{whatsapp}" rel="nofollow" aria-label="Написать в WhatsApp" data-goal="wa">${\ icon('whatsapp')}</a></div>
-  </div>
-  <div class="bcta__stage${\ ($empty ? ' is-photo' : '')}">$ghost<img src="${\ img_url($b)}" alt="" width="900" height="600" loading="lazy" decoding="async"></div>
-</div></div></section>
+${\ cta_block("Забронируйте $b->{name} сейчас", 'Без предоплаты. Привезём к вам бесплатно в удобное время.')}
 H
   page(path=>"/arenda/$b->{slug}/", priority=>'0.8', bodyclass=>'bike-page',
     title=>"Аренда $b->{name} в Нячанге — от " . vnd($b->{p7}) . "/день, с доставкой",
