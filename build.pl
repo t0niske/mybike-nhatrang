@@ -1033,7 +1033,7 @@ sub build_bike {
   <div class="container">
     <div class="bp__card" data-product data-bike data-p1="$b->{p1}" data-p7="$b->{p7}" data-pm="$b->{pm}" data-slug="$b->{slug}" data-days="$days">
       <div class="bp__head">
-        <h1 class="bp__title${\ (length $b->{name} > 20 ? ' bp__title--long' : '')}">$b->{name}<span>$b->{type} · ${\ cc_label($b)} · $b->{year} · аренда в Нячанге</span></h1>
+        <h1 class="bp__title${\ (length $b->{name} > 20 ? ' bp__title--long' : '')}">$b->{name}<span>$b->{type} · ${\ cc_label($b)} · $b->{year}<i class="bp__geo"> · аренда в Нячанге</i></span></h1>
         <div class="bp__price"><b data-perday>${\ vnd($per)}</b><span>в день</span><s data-pold${\ ($per < $b->{p1} ? '' : ' hidden')}>${\ vnd($b->{p1})}</s></div>
       </div>
       <div class="bp__photo">
@@ -1052,6 +1052,7 @@ sub build_bike {
         <div class="bp__panel" role="tabpanel" data-panel="2" hidden><ul class="bp__list">$incl</ul></div>
         <div class="bp__panel" role="tabpanel" data-panel="3" hidden><ul class="bp__list"><li>${\ lic_text($b)}</li><li>Документы: фото паспорта со штампом о въезде${\ ($lic ne 'none' ? ', права категории ' . ($lic eq 'A1' ? 'A1/A' : 'A') . ' и МВУ' : '')}. Паспорт остаётся у вас</li><li>Оплата при получении: рубли на карту РФ, донги, доллары, USDT</li>${\ ($b->{cc} ? '<li>Бензин не входит в стоимость, верните байк с тем же уровнем топлива</li>' : '')}</ul></div>
       </div>
+      <dl class="bp__facts bp__facts--m">$facts</dl>
       <div class="bp__buy">
         ${\ term_row($days)}
         <div class="ptiers" role="group" aria-label="Цена за день по сроку">${\ price_tiers($b, $days)}</div>

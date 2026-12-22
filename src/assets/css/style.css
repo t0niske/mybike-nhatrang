@@ -1325,7 +1325,7 @@ input[type=range]{--stop:calc(11px + var(--k,.1)*(100% - 22px));background:linea
 .bp__buy .bike__term{padding:0;border:0}
 .bp__buy .stepper,.bp__buy .ptier:not(.is-on){background:#F0EEEB}.bp__buy .ptier:not(.is-on):hover{background:#E6E3DE}
 .bp__buy .ptiers{gap:8px;margin-top:18px}
-.bp__buy .ptier{padding:9px 12px;border-radius:14px}
+.bp__buy .ptier{padding:9px 16px;border-radius:14px}
 .bp__total{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:18px 0;font-weight:600;color:var(--ink)}
 .bp__total b{font-size:28px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
 .bp__btns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:10px;margin-top:auto}
@@ -1370,7 +1370,7 @@ input[type=range]{--stop:calc(11px + var(--k,.1)*(100% - 22px));background:linea
   .bp__nav{width:38px;height:38px;bottom:8px;right:8px}.bp__nav--prev{left:8px}
   .bp__thumbs{gap:6px;margin-top:8px}.bp__thumb,.bp__thumb::after{border-radius:10px}
   .bp__facts{gap:8px}.bp__facts dd{font-size:16px}.bp__facts dt{font-size:12px}
-  .bp__buy .ptier{padding:8px}
+  .bp__buy .ptiers{gap:6px}.bp__buy .ptier{padding:11px 14px;gap:2px}
   .bp__btns{grid-template-columns:minmax(0,1fr)}.bp__btns .btn--orange{order:-1}
   .bp__tabs{gap:0;justify-content:space-between}.bp__tabs button{font-size:14px;letter-spacing:-.01em}
   .bp__about{font-size:16px}
@@ -1390,7 +1390,7 @@ input[type=range]{--stop:calc(11px + var(--k,.1)*(100% - 22px));background:linea
   .bp__panel{padding:12px 0 16px;line-height:1.5}.bp__facts{margin-top:12px}
   .bp__specs div{padding:3px 0}.bp__specs dt,.bp__specs dd{line-height:1.25}
   .bp__list{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 20px;font-size:14px}.bp__list li{line-height:1.4}
-  .bp__buy{padding-bottom:15px}.bp__buy .ptiers{margin-top:14px}.bp__buy .ptier{padding:7px 12px}
+  .bp__buy{padding-bottom:15px}.bp__buy .ptiers{margin-top:14px}.bp__buy .ptier{padding:7px 16px}
   .bp__total{margin:11px 0}.bp__btns .btn{min-height:52px}.bp__note{margin-top:8px}
 }
 @media (min-width:1025px) and (max-height:724px),(min-width:1025px) and (max-width:1220px) and (max-height:779px){
@@ -1401,13 +1401,34 @@ input[type=range]{--stop:calc(11px + var(--k,.1)*(100% - 22px));background:linea
   .bp__price{margin-top:8px}.bp__price b{font-size:28px}
   .bp__tabs{margin-top:12px}.bp__tabs button{padding-bottom:8px}
   .bp__panel{padding:10px 0 12px;font-size:14px}.bp__facts{margin-top:8px}.bp__facts dd{font-size:16px}.bp__facts dt{font-size:12px}
-  .bp__buy .ptiers{margin-top:12px}.bp__buy .ptier{padding:5px 12px}
+  .bp__buy .ptiers{margin-top:12px}.bp__buy .ptier{padding:5px 14px}
   .bp__total{margin:8px 0}.bp__total b{font-size:24px}.bp__btns .btn{min-height:46px}.bp__buy{padding-bottom:14px}.bp__note{display:none}
 }
 /* телефон и планшет: крошки в одну строку, длинное название байка обрезается многоточием */
 @media (max-width:1024px){
-  .bike-page .crumbs{display:flex;flex-wrap:nowrap;gap:0;white-space:nowrap}.bike-page .crumbs>*{flex:none}
+  .bike-page .crumbs{display:flex;flex-wrap:nowrap;gap:0;white-space:nowrap}.bike-page .crumbs>*{flex:none}.bike-page .crumbs__sep{margin:0 8px}
   .bike-page .crumbs>:last-child{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
-  .bp{padding-top:26px}
+  .bp{padding-top:16px}
 }
-@media (max-width:680px){.bp{padding-top:24px}.bike-page .crumbs{font-size:13px}.bike-page .crumbs__sep{margin:0 6px}}
+@media (max-width:680px){.bp{padding-top:14px}.bike-page .crumbs{font-size:13px}.bike-page .crumbs__sep{margin:0 6px}}
+.bp__geo{font-style:normal}.bp__facts--m{display:none}
+/* телефон и планшет: сначала фото, под ним название и цена в одну строку, характеристики, бронь, вкладки */
+@media (max-width:1024px){
+  .bp__photo{order:0;margin:0 0 22px}
+  .bp__head{order:1;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;align-items:start}
+  .bp__price{display:grid;justify-items:end;gap:2px;margin:0;font-size:14px}
+  .bp__price b{line-height:1.2}.bp__price s{margin:0;font-size:15px}
+  .bp__facts{display:none}
+  .bp__facts--m{order:2;display:grid;margin:20px 0 24px;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .bp__buy{order:3}.bp__info{order:4}
+}
+@media (max-width:680px){
+  .bp__photo{margin-bottom:20px}
+  .bp__head{column-gap:12px}
+  .bp__title{font-size:32px}.bp__title--long{font-size:28px}.bp__title span{margin-top:6px}.bp__geo{display:none}
+  .bp__price b{font-size:26px;line-height:1.3}.bp__price{font-size:13px}.bp__price s{font-size:14px}
+  .bp__facts--m{margin:18px 0 22px;padding:14px 0}
+}
+@media (max-width:359px){.bp__title{font-size:28px}.bp__title--long{font-size:25px}.bp__price b{font-size:22px}}
+@media (max-width:374px){.bp__buy .ptier{padding:10px 11px}.bp__buy .ptier b{font-size:13px;letter-spacing:-.02em}.bp__buy .ptier span{font-size:11px}}
+@media (max-width:340px){.bp__buy .ptiers{gap:5px}.bp__buy .ptier{padding:9px}.bp__buy .ptier b{font-size:12px}}
