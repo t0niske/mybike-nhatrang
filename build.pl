@@ -1024,7 +1024,7 @@ sub build_bike {
   <div class="container">
     <div class="bp__card" data-product data-bike data-p1="$b->{p1}" data-p7="$b->{p7}" data-pm="$b->{pm}" data-slug="$b->{slug}" data-days="$days">
       <div class="bp__head">
-        <h1 class="bp__title">$b->{name}<span>$b->{type} · ${\ cc_label($b)} · $b->{year} · аренда в Нячанге</span></h1>
+        <h1 class="bp__title${\ (length $b->{name} > 20 ? ' bp__title--long' : '')}">$b->{name}<span>$b->{type} · ${\ cc_label($b)} · $b->{year} · аренда в Нячанге</span></h1>
         <div class="bp__price"><b data-perday>${\ vnd($per)}</b><span>в день</span><s data-pold${\ ($per < $b->{p1} ? '' : ' hidden')}>${\ vnd($b->{p1})}</s></div>
       </div>
       <div class="bp__photo">
