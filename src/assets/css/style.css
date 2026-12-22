@@ -1300,3 +1300,34 @@ input[type=range]{--stop:calc(11px + var(--k,.1)*(100% - 22px));background:linea
 }
 @media (min-width:1025px) and (min-height:761px){.catalog-page .seg{display:flex}}
 @media (min-width:681px) and (max-width:1024px){.catalog-page .filters__row{align-items:flex-start}.catalog-page .sort select{min-height:54px}}
+
+/* телефон: в каталоге и подборках карточки в две колонки. Из трёх цен видна та, что подходит к выбранному сроку; срок меняется кнопками − и + */
+@media (min-width:341px) and (max-width:680px){
+  .catalog-page .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .catalog-page #models .bike{padding:6px;border-radius:20px}
+  .catalog-page .bike__img{aspect-ratio:1/1;border-radius:15px}
+  .catalog-page .bike__img img{padding:30px 6px 6px}
+  .catalog-page .bike__badges{top:7px;left:7px;gap:4px}
+  .catalog-page .badge{padding:4px 8px;font-size:10px}
+  .catalog-page .bike__body{padding:10px 5px 4px}
+  .catalog-page .bike__name{font-size:16px;line-height:1.15}
+  .catalog-page .bike__meta{font-size:12px}
+  .catalog-page .bike__feats{gap:4px;margin-top:8px;padding:0 0 10px;border:0}
+  .catalog-page .bike__feats li{padding:3px 7px;font-size:11px;gap:4px}
+  .catalog-page .bike__feats li::before{width:5px;height:5px}
+  .catalog-page .bike__term{margin-top:auto;padding:0;border:0}
+  .catalog-page .bike__term>span{display:none}
+  .catalog-page .stepper{width:100%;justify-content:space-between;padding:3px}
+  .catalog-page .stepper__val{min-width:0}
+  .catalog-page .ptiers{grid-template-columns:minmax(0,1fr);margin-top:12px}
+  .catalog-page .ptier:not(.is-on){display:none}
+  .catalog-page .ptier{padding:7px 10px;cursor:default}
+  .catalog-page .ptier b::after{content:" / день";font-weight:600;font-size:11px;color:#777}
+  .catalog-page .bike__sum{flex-direction:column;align-items:flex-start;gap:1px;margin:10px 0}
+  .catalog-page .bike__sum small{display:none}
+  .catalog-page .bike__sum>span{font-size:12px;color:#666}
+  .catalog-page .bike__sum b{font-size:19px}
+  .catalog-page .bike__book{margin-top:0;min-height:44px;padding:0 6px;border-radius:14px;font-size:14px}
+}
+@media (min-width:341px) and (max-width:680px){.catalog-page #models .ptier.is-on{box-shadow:none}}
+@media (min-width:341px) and (max-width:379px){.catalog-page .bike__feats{gap:3px}.catalog-page .bike__feats li{padding:3px 5px;font-size:10.5px;gap:3px;letter-spacing:-.02em}}
