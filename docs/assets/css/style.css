@@ -1404,10 +1404,10 @@ input[type=range]{--stop:calc(11px + var(--k,.1)*(100% - 22px));background:linea
   .bp__buy .ptiers{margin-top:12px}.bp__buy .ptier{padding:5px 12px}
   .bp__total{margin:8px 0}.bp__total b{font-size:24px}.bp__btns .btn{min-height:46px}.bp__buy{padding-bottom:14px}.bp__note{display:none}
 }
-/* телефон и планшет: крошки в одну строку, название байка в них не повторяем, оно сразу ниже заголовком */
+/* телефон и планшет: крошки в одну строку, длинное название байка обрезается многоточием */
 @media (max-width:1024px){
-  .bike-page .crumbs{white-space:nowrap}
-  .bike-page .crumbs>:last-child,.bike-page .crumbs>.crumbs__sep:nth-last-child(2){display:none}
+  .bike-page .crumbs{display:flex;flex-wrap:nowrap;gap:0;white-space:nowrap}.bike-page .crumbs>*{flex:none}
+  .bike-page .crumbs>:last-child{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
   .bp{padding-top:26px}
 }
-@media (max-width:680px){.bp{padding-top:24px}}
+@media (max-width:680px){.bp{padding-top:24px}.bike-page .crumbs{font-size:13px}.bike-page .crumbs__sep{margin:0 6px}}
