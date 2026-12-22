@@ -634,7 +634,6 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
   .bike__feats li{padding:4px 8px;font-size:11.5px;gap:5px}
   .bike__feats{flex-wrap:nowrap}
   .bike__feats li{white-space:nowrap}
-  .bike__feats li::before{display:none}
   .bike__term{font-size:14px}
   .rail__more{margin-top:28px}
   .rail__more .btn{width:100%}
@@ -1160,12 +1159,11 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
 /* ползунок: заливка доходит ровно до центра кружка (--k от 0 до 1, кружок 22px) */
 input[type=range]{--stop:calc(11px + var(--k,.1)*(100% - 22px));background:linear-gradient(to right,var(--orange) var(--stop),#E2E2E2 var(--stop))}
 .catalog-page .filters__days input{flex:none;height:6px;margin:8px 0;max-width:none;background:linear-gradient(to right,var(--orange) var(--stop),rgba(255,255,255,.2) var(--stop))}
-/* карточки байков: оранжевые только кнопка и «Хит», остальное чёрным */
+/* карточки байков: оранжевые кнопка, «Хит» и скидки, остальное чёрным */
 .bike__feats li::before,.bike__tags li::before{background:var(--ink)}
 .stepper button,.stepper button:disabled{background:var(--ink)}
 .stepper button:hover:not(:disabled){background:#444}
 .stepper__val:hover input,.stepper__val input:focus{border-bottom-color:var(--ink)}
-.ptier i{background:var(--ink)}
 .ptier.is-on{background:#fff;box-shadow:inset 0 0 0 2px var(--ink)}
 .ptier.is-on b,.bike__sum b{color:var(--ink)}
 /* каталог: карточка тёплая, поэтому плашки внутри белые */
@@ -1255,3 +1253,22 @@ input[type=range]{--stop:calc(11px + var(--k,.1)*(100% - 22px));background:linea
 }
 @keyframes fopen{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.catalog-page .is-filtering .filters,.fgroup.is-open .fgroup__b{animation:none}}
+/* плашки в карточке на телефоне: с кружками, если не помещаются — переносятся */
+@media (max-width:680px){.bike__feats{flex-wrap:wrap}.bike__feats li{padding:4px 9px}}
+/* кнопки фильтра: больше воздуха по бокам, колонка чуть шире */
+.catalog-page .chip{padding:0 14px;gap:8px}
+@media (min-width:1025px){
+  .catalog-page .catalog{grid-template-columns:332px minmax(0,1fr)}
+  .catalog-page .filters{padding:22px}
+  .catalog-page .chip{padding:0 10px 0 16px;gap:6px}
+}
+@media (max-width:680px){.catalog-page .chip{padding:0 12px 0 16px}.fsort .fgroup__b button{padding:0 14px}}
+@media (min-width:1025px) and (max-width:1220px){
+  .catalog-page .catalog{grid-template-columns:304px minmax(0,1fr);gap:20px}
+  .catalog-page .grid{gap:16px}
+  .catalog-page .filters{padding:18px}
+  .catalog-page .chip{padding:0 8px 0 14px}
+  .catalog-page .ptier{padding:7px 6px}.catalog-page .ptier b{font-size:13px;letter-spacing:-.02em}.catalog-page .ptier span{font-size:11px}
+  .catalog-page .bike__feats{gap:4px}.catalog-page .bike__feats li{padding:4px 8px;font-size:11.5px;gap:5px}
+}
+@media (max-width:340px){.ptier{padding:7px 5px}.ptier b{font-size:12px;letter-spacing:-.02em}.catalog-page .chip{padding:0 8px 0 12px;font-size:13px}}
