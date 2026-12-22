@@ -1301,11 +1301,9 @@ input[type=range]{--stop:calc(11px + var(--k,.1)*(100% - 22px));background:linea
 @media (min-width:1025px) and (min-height:761px){.catalog-page .seg{display:flex}}
 @media (min-width:681px) and (max-width:1024px){.catalog-page .filters__row{align-items:flex-start}.catalog-page .sort select{min-height:54px}}
 
-/* карточка байка: «Подробнее» светлая, «Забронировать» оранжевая и шире */
+/* карточка байка: «Подробнее» чёрная, «Забронировать» оранжевая и шире */
 .bike__btns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:8px;margin-top:auto}
 .bike__btns .btn{min-height:48px;margin:0;padding:0 8px;border-radius:16px;font-size:15px}
-.bike__more{background:var(--grey);color:var(--ink)}
-.bike__more:hover{background:#E4E4E4}
-.catalog-page #models .bike__more{background:#fff}
-.catalog-page #models .bike__more:hover{background:#E7E4DF}
+.bike__more{background:var(--ink);color:#fff}
+.bike__more:hover{background:#444;color:#fff}
 @media (min-width:1025px) and (max-width:1220px),(max-width:374px){.bike__btns{gap:6px}.bike__btns .btn{padding:0 4px;font-size:14px}}
