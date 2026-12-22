@@ -989,6 +989,12 @@ sub build_bike {
   my $specs = join '', map { qq{<div><dt>$_</dt><dd>${\ esc($spec{$_})}</dd></div>} } @order;
   my $about = join '', map { my $t = $_; $t =~ s/(\d+-\p{L}+)/<span class="nw">$1<\/span>/g; "<p>$t</p>" } @{ $b->{about} };
   my $pros = join '', map { qq{<li>$_</li>} } @{ $b->{pros} };
+  # условия по залогу и повреждениям задаёт владелец байка: поля deposit и damage в data/bikes.pl, пока их нет, стоит общий текст
+  my $rules = join '', map { qq{<div class="rule"><span class="rule__ic">${\ icon($_->[0])}</span><h3>$_->[1]</h3><p>$_->[2]</p></div>} } (
+    ['coin', 'Залог', 'Паспорт остаётся у вас. ' . ($b->{deposit} ? "Денежный залог за этот байк: $b->{deposit}" : 'Денежный залог зависит от модели, сумму назовём до брони')],
+    ['shield', 'Повреждения', $b->{damage} || 'Условия по царапинам и ремонту у каждого байка свои, расскажем о них до брони'],
+    ['wrench', 'Поломка', 'Напишите нам в Telegram или WhatsApp, бесплатно привезём замену в черте города. Если поломка не по вашей вине, ремонт за наш счёт'],
+  );
   # галерея: первое фото студийное (стоит поверх крупного названия модели), остальные — во всю рамку
   my @ph = photos($b);
   my $alt = esc("$b->{name} в аренду в Нячанге");
@@ -1057,6 +1063,7 @@ sub build_bike {
   </div>
 </section>
 <section class="section section--about"><div class="container faq-wrap"><div><h2 class="h2">Подробнее о&nbsp;$b->{name}</h2></div><div class="bp__about">$about<p><b>Кому подойдёт:</b> ${\ lcfirst $b->{suits}}</p><ul class="bp__pros">$pros</ul></div></div></section>
+<section class="section section--rules"><div class="container"><h2 class="h2">Залог, повреждения и поломка</h2><div class="rules">$rules</div></div></section>
 <section class="section"><div class="container faq-wrap"><div><h2 class="h2">Вопросы о $b->{name}</h2></div>${\ faq_html(@faq)}</div></section>
 <section class="section section--grey"><div class="container"><div class="head"><h2 class="h2">Похожие байки</h2><a class="btn btn--dark" href="${\ u($catlink->[1])}">Смотреть все</a></div><div class="grid">$sim</div></div></section>
 ${\ cta_block("Забронируйте $b->{name} сейчас", 'Без предоплаты. Привезём к вам бесплатно в удобное время.')}
