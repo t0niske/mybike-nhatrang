@@ -288,11 +288,6 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
 .calc__sum--big b{font-size:34px}
 .empty{text-align:center;padding:48px;background:#fff;border-radius:var(--r)}
 
-/* ---------- facts ---------- */
-.facts{list-style:none;padding:0;margin:0 0 20px;display:flex;gap:12px;flex-wrap:wrap}
-.facts li{background:var(--grey);border-radius:var(--r-s);padding:14px 20px;display:flex;flex-direction:column}
-.facts b{font-family:var(--head);font-size:26px;color:var(--ink);font-weight:600}
-.facts span{font-size:13px;color:#777}
 
 /* ---------- included ---------- */
 /* карточки: заголовок, описание, иллюстрация внизу (элементы интерфейса или SVG-рисунок) */
@@ -1204,7 +1199,6 @@ input[type=range]{--stop:calc(11px + var(--k,.1)*(100% - 22px));background:linea
 @media (min-width:1025px) and (max-width:1250px){.about__btns{padding-top:10px}}
 
 /* страницы подборок: вид как в каталоге, в колонке вместо фильтра классов — ссылки на подборки */
-.cat-page .facts{margin:24px 0 0}
 .cat-page #models{padding-bottom:var(--sec,96px)}
 .catalog-page a.chip{text-decoration:none}
 .catalog-page .chip--all{grid-column:1/-1}
@@ -1212,4 +1206,3 @@ input[type=range]{--stop:calc(11px + var(--k,.1)*(100% - 22px));background:linea
 @media (max-width:1024px){.cat-page .chip--all{grid-column:auto}.cat-page .chip.is-active{order:-1}}
 @media (max-width:1024px){.cat-page #models{padding-bottom:72px}} @media (max-width:680px){.cat-page #models{padding-bottom:56px}}
 @media (min-width:1025px){.cat-page .chip:last-child:nth-child(even){grid-column:1/-1}}
-@media (max-width:680px){.cat-page .facts{flex-wrap:nowrap;gap:8px}.cat-page .facts li{flex:1 1 auto;padding:12px 14px}.cat-page .facts b{font-size:20px;white-space:nowrap}}

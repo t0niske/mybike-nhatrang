@@ -927,14 +927,11 @@ sub build_category {
     my $on = $_->{slug} eq $c->{slug}; my $n = () = filter_bikes($_->{filter});
     qq{<a class="chip${\ ($on ? ' is-active' : '')}" href="${\ u("/$_->{slug}/")}"${\ ($on ? ' aria-current="page"' : '')}>$_->{chip} <i>$n</i></a>}
   } grep { $_->{slug} ne 'arenda-skutera' || $c->{slug} eq 'arenda-skutera' } @CATEGORIES;
-  my ($cnt, $cntw) = split /\s|\x{a0}/, models(scalar @b), 2;
-  my $minp = min_p(@b);
   my $body = <<"H";
 <section class="section section--top">
   <div class="container">
     <h1 class="h1">$c->{h1}</h1>
     <p class="lead">${\ fill($c->{lead})}</p>
-    <ul class="facts"><li><b>$cnt</b><span>$cntw</span></li><li><b>от ${\ vnd($minp)}</b><span>в день</span></li><li><b>0 ₫</b><span>доставка</span></li></ul>
   </div>
 </section>
 <section class="section section--tight" id="models"><div class="container">${\ catalog_block(bikes=>\@b, full=>0, links=>$links, h=>'h2')}</div></section>
