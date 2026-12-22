@@ -523,7 +523,7 @@ sub catalog_block {
 <div class="filters" id="filters$o{sfx}" data-filters>
 H
   my $group = sub { my ($id, $label, $body) = @_;
-    qq{<div class="fgroup"><button class="fgroup__h" type="button" aria-expanded="false" data-fgroup>$label <b data-fval="$id"></b>${\ icon('chev')}</button><div class="fgroup__b">\n$body\n  </div></div>} };
+    qq{<div class="fgroup"><button class="fgroup__h" type="button" aria-expanded="false" data-fgroup>$label <b data-fval="$id"></b>${\ icon('chev')}</button><div class="fgroup__b">\n<p class="flabel">$label</p>\n$body\n  </div></div>} };
   my $fclose = '<div class="fsort">' . $group->('sort', 'Сортировка', '<button type="button" data-sort-btn="rank">Популярные</button><button type="button" data-sort-btn="cheap">Сначала дешевле</button><button type="button" data-sort-btn="exp">Сначала дороже</button><button type="button" data-sort-btn="cc">По мощности</button>')
     . '</div><button type="button" class="filters__reset" data-reset-all hidden>Сбросить всё</button>';
   chomp $fopen;
@@ -535,8 +535,8 @@ H
 $fopen
   <div class="filters__row">
     <div class="fgroup"><button class="fgroup__h" type="button" aria-expanded="false" data-fgroup>Права категории A <b data-fval="lic"></b>${\ icon('chev')}</button><div class="fgroup__b">
+    <p class="flabel">Права категории A</p>
     <div class="seg" role="group" aria-label="Права категории A">
-      <span class="seg__label">Права категории A</span>
       <button type="button" class="seg__btn is-active" data-lic-btn="all">Не важно</button>
       <button type="button" class="seg__btn" data-lic-btn="none">Нет прав</button>
       <button type="button" class="seg__btn" data-lic-btn="yes">Есть права</button>
@@ -549,7 +549,7 @@ $fopen
   ${\ $group->('group', 'Класс байка', qq(<div class="chips" role="group" aria-label="Класс байка">$chips</div>))}
   <div class="fgroup"><button class="fgroup__h" type="button" aria-expanded="false" data-fgroup>Срок аренды <b data-fval="days"></b>${\ icon('chev')}</button><div class="fgroup__b">
   <div class="filters__days">
-    <label for="days-all$o{sfx}">${\ icon('calendar')} Срок аренды для всех байков: <output data-days-all>${\ plural($CARD_DAYS, 'день', 'дня', 'дней')}</output></label>
+    <label for="days-all$o{sfx}">Срок аренды <output data-days-all>${\ plural($CARD_DAYS, 'день', 'дня', 'дней')}</output></label>
     <input id="days-all$o{sfx}" type="range" min="1" max="60" value="$CARD_DAYS" aria-label="Срок аренды в днях" data-range-all>
   </div>
 
@@ -566,7 +566,7 @@ $fopen
   ${\ $group->('group', 'Подборка', qq(<nav class="chips" aria-label="Подборки">$o{links}</nav>))}
   <div class="fgroup"><button class="fgroup__h" type="button" aria-expanded="false" data-fgroup>Срок аренды <b data-fval="days"></b>${\ icon('chev')}</button><div class="fgroup__b">
   <div class="filters__days">
-    <label for="days-all$o{sfx}">${\ icon('calendar')} Срок аренды: <output data-days-all>${\ plural($CARD_DAYS, 'день', 'дня', 'дней')}</output></label>
+    <label for="days-all$o{sfx}">Срок аренды <output data-days-all>${\ plural($CARD_DAYS, 'день', 'дня', 'дней')}</output></label>
     <input id="days-all$o{sfx}" type="range" min="1" max="60" value="$CARD_DAYS" aria-label="Срок аренды в днях" data-range-all>
   </div>
 
