@@ -768,13 +768,17 @@ sub steps_html {
 }
 
 sub cta_block {
-  my ($title, $text) = @_;
+  my ($title, $text, $bike) = @_;   # $bike — байк страницы: тогда переписка в телефоне про него
   $title //= q{Не знаете, <span class="hl hl--w">какой байк</span> выбрать?};
   $text  //= 'Напишите нам — подберём байк под ваши права, маршруты и бюджет и привезём его по вашему адресу';
   my $nb = "\x{a0}";
-  my $c50 = (grep { $_->{slug} eq 'kymco-candy-50' } @BIKES)[0];
-  my $p7 = $c50 ? vnd($c50->{p7}) : "120${nb}000${nb}₫";
-  my $img = $c50 ? img_url($c50) : '';
+  my $cb = $bike // (grep { $_->{slug} eq 'kymco-candy-50' } @BIKES)[0];
+  my $p7 = vnd($cb->{p7});
+  my $img = img_url($cb);
+  (my $nm = $cb->{name}) =~ s/ (?=\S+$)/$nb/;
+  my ($ask, $ans) = $bike
+    ? ("Свободен $cb->{name} на неделю?", 'Да, свободен. Доставка и 2 шлема входят в цену')
+    : ('Привет! Нужен байк на неделю, прав нет', "Подойдёт $nm: права не нужны, удобно вдвоём");
   # справа телефон, свёрстанный в HTML: переписка с MYBIKE и плавающие карточки
   return <<"H";
 <section class="section"><div class="container"><div class="cta">
@@ -786,9 +790,9 @@ sub cta_block {
       <div class="phone__top"><span>10:24</span><i></i></div>
       <div class="phone__hd"><span class="phone__ava">${\ logo_mark()}</span><div><b>MYBIKE</b><small>онлайн</small></div></div>
       <div class="phone__chat">
-        <p class="pm pm--me">Привет! Нужен байк на неделю, прав нет</p>
-        <p class="pm">Подойдёт Kymco Candy 50: права не нужны, удобно вдвоём</p>
-        <div class="pm pm--card"><img src="$img" alt="Kymco Candy 50" width="900" height="600" loading="lazy" decoding="async"><b>Kymco Candy 50</b><span>$p7 / день от 7 дней</span></div>
+        <p class="pm pm--me">$ask</p>
+        <p class="pm">$ans</p>
+        <div class="pm pm--card"><img src="$img" alt="$cb->{name}" width="900" height="600" loading="lazy" decoding="async"><b>$cb->{name}</b><span>$p7 / день от 7 дней</span></div>
         <p class="pm">Привезём завтра к 10:00?</p>
         <p class="pm pm--me">Да, давайте 👍</p>
       </div>
@@ -1074,7 +1078,7 @@ sub build_bike {
   <div class="rail__track" data-rail-track>$sim</div>
   <div class="rail__more"><a class="btn btn--dark btn--lg" href="${\ u($catlink->[1])}">Смотреть все ${\ icon('arrow')}</a></div>
 </div></div></section>
-${\ cta_block("Забронируйте $b->{name} сейчас", 'Без предоплаты. Привезём к вам бесплатно в удобное время.')}
+${\ cta_block("Забронируйте $b->{name} сейчас", 'Без предоплаты. Привезём к вам бесплатно в удобное время.', $b)}
 H
   page(path=>"/arenda/$b->{slug}/", priority=>'0.8', bodyclass=>'bike-page',
     title=>"Аренда $b->{name} в Нячанге — от " . vnd($b->{p7}) . "/день, с доставкой",
