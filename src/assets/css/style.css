@@ -1432,3 +1432,25 @@ input[type=range]{--stop:calc(11px + var(--k,.1)*(100% - 22px));background:linea
 @media (max-width:359px){.bp__title{font-size:28px}.bp__title--long{font-size:25px}.bp__price b{font-size:22px}}
 @media (max-width:374px){.bp__buy .ptier{padding:10px 11px}.bp__buy .ptier b{font-size:13px;letter-spacing:-.02em}.bp__buy .ptier span{font-size:11px}}
 @media (max-width:340px){.bp__buy .ptiers{gap:5px}.bp__buy .ptier{padding:9px}.bp__buy .ptier b{font-size:12px}}
+/* характеристики под ценой: крайние значения вплотную к левому и правому краю */
+.bp__facts,.bp__facts--m{justify-content:space-between}
+.bp .bp__facts:not(.bp__facts--m){display:flex}
+.bp__facts dt{font-size:14px}.bp__facts dd{font-size:19px}
+.bp__specs dt{font-size:13px}.bp__specs dd{font-size:15px}
+@media (min-width:1025px) and (max-width:1220px){.bp__facts dd{font-size:17px}.bp__facts dt{font-size:13px}}
+@media (max-width:1024px){
+  .bp .bp__facts:not(.bp__facts--m){display:none}
+  .bp .bp__facts--m{display:flex;gap:8px}
+  .bp__facts dt{font-size:15px}.bp__facts dd{font-size:22px}
+  .bp__specs dt{font-size:14px}.bp__specs dd{font-size:16px}.bp__specs div{padding:10px 0}
+  /* цена в две строки: сумма, под ней «в день» и старая цена */
+  .bp__price{grid-template-columns:auto auto;justify-content:end;justify-items:end;align-items:baseline;gap:6px 8px;font-size:16px}
+  .bp__price b{grid-column:1/-1}.bp__price s{font-size:16px}
+}
+@media (max-width:680px){
+  .bp__facts dt{font-size:14px}.bp__facts dd{font-size:20px}
+  .bp__price{gap:4px 8px;font-size:15px}.bp__price s{font-size:15px}
+}
+@media (max-width:374px){.bp__facts dt{font-size:13px}.bp__facts dd{font-size:18px}.bp__price{gap:4px 6px;font-size:14px}.bp__price s{font-size:14px}}
+@media (max-width:340px){.bp__facts dt{font-size:12.5px}.bp__facts dd{font-size:16px}.bp__price{font-size:13px}.bp__price s{font-size:13px}}
+@media (min-width:1025px) and (max-height:879px){.bp__specs dt{font-size:12px}.bp__specs dd{font-size:14px}}
