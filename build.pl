@@ -504,7 +504,7 @@ sub bike_card {
     ${\ term_row($days)}
     <div class="ptiers" role="group" aria-label="Цена за день по сроку">${\ price_tiers($b, $days)}</div>
     <div class="bike__sum"><span><span data-sum-label>Итого за $dw</span><small><span data-perday>${\ vnd(r100(rate($b, $days)))}</span> в день</small></span><b data-total>${\ vnd($tot)}</b></div>
-    <button class="btn btn--orange btn--block bike__book" type="button" data-book="$b->{slug}" data-goal="book_open">Забронировать</button>
+    <div class="bike__btns"><a class="btn bike__more" href="$url" aria-label="Подробнее: ${\ esc($b->{name})}">Подробнее</a><button class="btn btn--orange bike__book" type="button" data-book="$b->{slug}" data-goal="book_open">Забронировать</button></div>
   </div>
 </article>
 H
