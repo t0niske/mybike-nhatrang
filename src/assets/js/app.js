@@ -156,7 +156,6 @@
       cards.slice().sort(function (a, b) { return key(a) - key(b); }).forEach(function (c) { grid.appendChild(c); });
       if (empty) empty.hidden = shown > 0;
       $$('[data-shown]', cat).forEach(function (s) { s.textContent = shown + NB + modelWord(shown); });
-      marks();
       // чипы: блокируем классы, которых нет без прав
       $$('[data-group-btn]', cat).forEach(function (b) {
         var g = b.dataset.groupBtn;
@@ -165,13 +164,18 @@
         b.disabled = !has; b.style.opacity = has ? '' : '.4';
       });
       $$('[data-lic-btn]', cat).forEach(function (b) { b.classList.toggle('is-active', b.dataset.licBtn === state.lic); });
+      marks();
     }
-    // телефон: выбранная сортировка в окне фильтра и число изменённых параметров на кнопке
+    // телефон: выбранные значения в строках фильтра и число изменённых параметров на кнопке
     function marks() {
       $$('[data-sort-btn]', cat).forEach(function (b) { var on = b.dataset.sortBtn === state.sort; b.classList.toggle('is-active', on); b.setAttribute('aria-pressed', on); });
       var r = $('[data-range-all]', cat), n = (state.lic !== 'all') + (state.group !== 'all') + (state.sort !== 'rank') + (r && +r.value !== +r.defaultValue ? 1 : 0);
       var c = $('[data-filters-count]', cat); if (c) { c.textContent = n; c.hidden = !n; }
-      var x = $('[data-reset-all]', cat); if (x) x.disabled = !n;
+      var x = $('[data-reset-all]', cat); if (x) x.hidden = !n;
+      var label = function (sel) { var a = $(sel, cat); return a ? a.firstChild.textContent.trim() : ''; };
+      var vals = { lic: [label('[data-lic-btn].is-active'), state.lic !== 'all'], group: [label('.chip.is-active') || 'Без прав', state.group !== 'all'],
+        days: [r ? days(+r.value) : '', r && +r.value !== +r.defaultValue], sort: [label('[data-sort-btn].is-active'), state.sort !== 'rank'] };
+      $$('[data-fval]', cat).forEach(function (v) { var x = vals[v.dataset.fval]; v.textContent = x[0]; v.classList.toggle('is-set', !!x[1]); });
     }
     function setDays(d) {
       state.days = d;
@@ -200,31 +204,12 @@
     var ra = $('[data-range-all]', cat);
     if (ra) { rangeFill(ra); ra.addEventListener('input', function () { setDays(+ra.value); }); }
 
-    // телефон: окно фильтра
-    var box = $('[data-filters]', cat), opener = $('[data-filters-open]', cat), phone = window.matchMedia('(max-width:680px)');
-    function sheet(open) {
-      if (cat.classList.contains('is-filtering') === open) return;
-      cat.classList.toggle('is-filtering', open);
-      opener.setAttribute('aria-expanded', open);
-      document.body.style.overflow = open ? 'hidden' : '';
-      if (open) { box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'Фильтр'); box.scrollTop = 0; $('.filters__head button', box).focus({ preventScroll: true }); }
-      else { ['role', 'aria-modal', 'aria-label'].forEach(function (a) { box.removeAttribute(a); }); if (phone.matches) opener.focus({ preventScroll: true }); }
-    }
-    if (box && opener) {
-      opener.addEventListener('click', function () { sheet(true); });
-      $$('[data-filters-close]', cat).forEach(function (b) { b.addEventListener('click', function () { sheet(false); }); });
-      document.addEventListener('keydown', function (e) {
-        if (!cat.classList.contains('is-filtering')) return;
-        if (e.key === 'Escape') sheet(false);
-        if (e.key === 'Tab') {   // фокус не уходит под окно
-          var f = $$('button,a,input,select', box).filter(function (x) { return x.offsetParent && !x.disabled; }), a = document.activeElement;
-          if (e.shiftKey && a === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
-          else if (!e.shiftKey && a === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
-        }
-      });
-      phone.addEventListener('change', function () { sheet(false); });
-      window.addEventListener('pageshow', function (e) { if (e.persisted) sheet(false); });
-    }
+    // телефон: «Фильтр» раскрывает список параметров на странице, каждая строка открывается отдельно
+    var opener = $('[data-filters-open]', cat);
+    if (opener) opener.addEventListener('click', function () { opener.setAttribute('aria-expanded', cat.classList.toggle('is-filtering')); });
+    $$('[data-fgroup]', cat).forEach(function (h) {
+      h.addEventListener('click', function () { h.setAttribute('aria-expanded', h.parentNode.classList.toggle('is-open')); });
+    });
 
     cat._set = function (o) { if (o.group) state.group = o.group; if (o.lic) state.lic = o.lic; if (o.days) setDays(o.days); apply(); };
 

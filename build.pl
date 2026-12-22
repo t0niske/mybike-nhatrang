@@ -517,21 +517,16 @@ sub catalog_block {
   my $cards = join '', map { bike_card($_, h=>$o{h}, sfx=>$o{sfx} // '') } @bikes;
   my $full = $o{full};
   my $controls = '';
-  # телефон: параметры спрятаны под кнопкой «Фильтр» и открываются окном снизу; на компьютере это та же колонка слева
+  # телефон: параметры спрятаны под кнопкой «Фильтр» и раскрываются списком строк прямо на странице; на компьютере это та же колонка слева
   my $fopen = <<"H";
-<div class="fbar"><button class="fbar__btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="filters$o{sfx}" data-filters-open>${\ icon('sliders')} Фильтр <i data-filters-count hidden></i></button><span class="fbar__n" data-shown>${\ models(scalar @bikes)}</span></div>
-<div class="fbar__bg" data-filters-close></div>
+<div class="fbar"><button class="fbar__btn" type="button" aria-expanded="false" aria-controls="filters$o{sfx}" data-filters-open>${\ icon('sliders')}${\ icon('close')} Фильтр <i data-filters-count hidden></i></button><span class="fbar__n" data-shown aria-live="polite">${\ models(scalar @bikes)}</span></div>
 <div class="filters" id="filters$o{sfx}" data-filters>
-  <div class="filters__head"><p>Фильтр</p><button type="button" aria-label="Закрыть" data-filters-close>${\ icon('close')}</button></div>
 H
-  my $fclose = <<"H";
-  <div class="fsort" role="group" aria-label="Сортировка">
-    <p class="filters__label">Сортировка</p>
-    <button type="button" data-sort-btn="rank">Популярные</button><button type="button" data-sort-btn="cc">По мощности</button><button type="button" data-sort-btn="cheap">Сначала дешевле</button><button type="button" data-sort-btn="exp">Сначала дороже</button>
-  </div>
-  <div class="filters__foot"><button type="button" class="filters__reset" data-reset-all>Сбросить</button><button type="button" class="btn btn--orange" data-filters-close>Показать <span data-shown>${\ models(scalar @bikes)}</span></button></div>
-H
-  chomp($fopen, $fclose);
+  my $group = sub { my ($id, $label, $body) = @_;
+    qq{<div class="fgroup"><button class="fgroup__h" type="button" aria-expanded="false" data-fgroup>$label <b data-fval="$id"></b>${\ icon('chev')}</button><div class="fgroup__b">\n$body\n  </div></div>} };
+  my $fclose = '<div class="fsort">' . $group->('sort', 'Сортировка', '<button type="button" data-sort-btn="rank">Популярные</button><button type="button" data-sort-btn="cheap">Сначала дешевле</button><button type="button" data-sort-btn="exp">Сначала дороже</button><button type="button" data-sort-btn="cc">По мощности</button>')
+    . '</div><button type="button" class="filters__reset" data-reset-all hidden>Сбросить всё</button>';
+  chomp $fopen;
   if ($full) {
     my %cnt; $cnt{$_->{group}}++ for @bikes;
     my $chips = qq{<button type="button" class="chip is-active" data-group-btn="all">Все <i>${\ scalar @bikes}</i></button>}
@@ -539,22 +534,26 @@ H
     $controls = <<"H";
 $fopen
   <div class="filters__row">
+    <div class="fgroup"><button class="fgroup__h" type="button" aria-expanded="false" data-fgroup>Права категории A <b data-fval="lic"></b>${\ icon('chev')}</button><div class="fgroup__b">
     <div class="seg" role="group" aria-label="Права категории A">
       <span class="seg__label">Права категории A</span>
       <button type="button" class="seg__btn is-active" data-lic-btn="all">Не важно</button>
       <button type="button" class="seg__btn" data-lic-btn="none">Нет прав</button>
       <button type="button" class="seg__btn" data-lic-btn="yes">Есть права</button>
     </div>
+    </div></div>
     <label class="sort">Сортировка
       <select data-sort><option value="rank">Популярные</option><option value="cheap">Сначала дешевле</option><option value="exp">Сначала дороже</option><option value="cc">По мощности</option></select>
     </label>
   </div>
-  <p class="filters__label">Класс байка</p>
-  <div class="chips" role="group" aria-label="Класс байка">$chips</div>
+  ${\ $group->('group', 'Класс байка', qq(<div class="chips" role="group" aria-label="Класс байка">$chips</div>))}
+  <div class="fgroup"><button class="fgroup__h" type="button" aria-expanded="false" data-fgroup>Срок аренды <b data-fval="days"></b>${\ icon('chev')}</button><div class="fgroup__b">
   <div class="filters__days">
     <label for="days-all$o{sfx}">${\ icon('calendar')} Срок аренды для всех байков: <output data-days-all>${\ plural($CARD_DAYS, 'день', 'дня', 'дней')}</output></label>
-    <input id="days-all$o{sfx}" type="range" min="1" max="60" value="$CARD_DAYS" data-range-all>
+    <input id="days-all$o{sfx}" type="range" min="1" max="60" value="$CARD_DAYS" aria-label="Срок аренды в днях" data-range-all>
   </div>
+
+  </div></div>
 $fclose
 </div>
 H
@@ -564,12 +563,14 @@ $fopen
   <div class="filters__row"><label class="sort">Сортировка
     <select data-sort><option value="rank">Популярные</option><option value="cheap">Сначала дешевле</option><option value="exp">Сначала дороже</option><option value="cc">По мощности</option></select>
   </label></div>
-  <p class="filters__label">Подборка</p>
-  <nav class="chips" aria-label="Подборки">$o{links}</nav>
+  ${\ $group->('group', 'Подборка', qq(<nav class="chips" aria-label="Подборки">$o{links}</nav>))}
+  <div class="fgroup"><button class="fgroup__h" type="button" aria-expanded="false" data-fgroup>Срок аренды <b data-fval="days"></b>${\ icon('chev')}</button><div class="fgroup__b">
   <div class="filters__days">
     <label for="days-all$o{sfx}">${\ icon('calendar')} Срок аренды: <output data-days-all>${\ plural($CARD_DAYS, 'день', 'дня', 'дней')}</output></label>
-    <input id="days-all$o{sfx}" type="range" min="1" max="60" value="$CARD_DAYS" data-range-all>
+    <input id="days-all$o{sfx}" type="range" min="1" max="60" value="$CARD_DAYS" aria-label="Срок аренды в днях" data-range-all>
   </div>
+
+  </div></div>
 $fclose
 </div>
 H
