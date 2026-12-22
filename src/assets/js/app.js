@@ -12,6 +12,7 @@
   function rub(n) { return '≈' + NB + num(Math.ceil(n / (CFG.rub || 300) / 10) * 10) + NB + '₽'; }
   function dayWord(n) { var m = n % 100, k = n % 10; return m >= 11 && m <= 14 ? 'дней' : k === 1 ? 'день' : k >= 2 && k <= 4 ? 'дня' : 'дней'; }
   function days(n) { return n + NB + dayWord(n); }
+  function modelWord(n) { var m = n % 100, k = n % 10; return m >= 11 && m <= 14 ? 'моделей' : k === 1 ? 'модель' : k >= 2 && k <= 4 ? 'модели' : 'моделей'; }
   // три ступени цены за день: 1–6 дней, от 7 дней, от 30 дней (цена месяца / 30); итог = цена за день × дни
   function rate(b, d) { return d >= 30 ? b.pm / 30 : d >= 7 ? b.p7 : b.p1; }
   function cost(b, d) { return rate(b, d) * d; }
@@ -154,6 +155,8 @@
       var key = { rank: function (c) { return +c.dataset.rank * 1e7 + +c.dataset.p1; }, cheap: function (c) { return +c.dataset.p1; }, exp: function (c) { return -c.dataset.p1; }, cc: function (c) { return -(+c.dataset.cc || 0.5) * 1e7 - c.dataset.p1; } }[state.sort];
       cards.slice().sort(function (a, b) { return key(a) - key(b); }).forEach(function (c) { grid.appendChild(c); });
       if (empty) empty.hidden = shown > 0;
+      $$('[data-shown]', cat).forEach(function (s) { s.textContent = shown + NB + modelWord(shown); });
+      marks();
       // чипы: блокируем классы, которых нет без прав
       $$('[data-group-btn]', cat).forEach(function (b) {
         var g = b.dataset.groupBtn;
@@ -163,11 +166,19 @@
       });
       $$('[data-lic-btn]', cat).forEach(function (b) { b.classList.toggle('is-active', b.dataset.licBtn === state.lic); });
     }
+    // телефон: выбранная сортировка в окне фильтра и число изменённых параметров на кнопке
+    function marks() {
+      $$('[data-sort-btn]', cat).forEach(function (b) { var on = b.dataset.sortBtn === state.sort; b.classList.toggle('is-active', on); b.setAttribute('aria-pressed', on); });
+      var r = $('[data-range-all]', cat), n = (state.lic !== 'all') + (state.group !== 'all') + (state.sort !== 'rank') + (r && +r.value !== +r.defaultValue ? 1 : 0);
+      var c = $('[data-filters-count]', cat); if (c) { c.textContent = n; c.hidden = !n; }
+      var x = $('[data-reset-all]', cat); if (x) x.disabled = !n;
+    }
     function setDays(d) {
       state.days = d;
       var r = $('[data-range-all]', cat); if (r) { r.value = Math.min(d, +r.max); rangeFill(r); }
       var o = $('[data-days-all]', cat); if (o) o.textContent = days(d);
       cards.forEach(function (c) { updateCard(c, d); });
+      marks();
     }
 
     cat.addEventListener('click', function (e) {
@@ -175,12 +186,45 @@
       if (g) { state.group = g.dataset.groupBtn; apply(); }
       if (l) { state.lic = l.dataset.licBtn; if (state.lic === 'none' && state.group !== 'all' && state.group !== '50' && state.group !== 'e') state.group = 'all'; apply(); }
       if (e.target.closest('[data-reset]')) { state.lic = 'all'; state.group = 'all'; apply(); }
+      var s = e.target.closest('[data-sort-btn]');
+      if (s) { state.sort = s.dataset.sortBtn; if (sort) sort.value = state.sort; apply(); }
+      if (e.target.closest('[data-reset-all]')) {
+        state.lic = 'all'; state.group = 'all'; state.sort = 'rank'; if (sort) sort.value = 'rank';
+        if (ra) setDays(+ra.defaultValue);
+        apply();
+      }
       if (g || l) T.ev('filter', { data: { group: state.group, lic: state.lic } });
     });
     var sort = $('[data-sort]', cat);
     if (sort) sort.addEventListener('change', function () { state.sort = sort.value; apply(); });
     var ra = $('[data-range-all]', cat);
     if (ra) { rangeFill(ra); ra.addEventListener('input', function () { setDays(+ra.value); }); }
+
+    // телефон: окно фильтра
+    var box = $('[data-filters]', cat), opener = $('[data-filters-open]', cat), phone = window.matchMedia('(max-width:680px)');
+    function sheet(open) {
+      if (cat.classList.contains('is-filtering') === open) return;
+      cat.classList.toggle('is-filtering', open);
+      opener.setAttribute('aria-expanded', open);
+      document.body.style.overflow = open ? 'hidden' : '';
+      if (open) { box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'Фильтр'); box.scrollTop = 0; $('.filters__head button', box).focus({ preventScroll: true }); }
+      else { ['role', 'aria-modal', 'aria-label'].forEach(function (a) { box.removeAttribute(a); }); if (phone.matches) opener.focus({ preventScroll: true }); }
+    }
+    if (box && opener) {
+      opener.addEventListener('click', function () { sheet(true); });
+      $$('[data-filters-close]', cat).forEach(function (b) { b.addEventListener('click', function () { sheet(false); }); });
+      document.addEventListener('keydown', function (e) {
+        if (!cat.classList.contains('is-filtering')) return;
+        if (e.key === 'Escape') sheet(false);
+        if (e.key === 'Tab') {   // фокус не уходит под окно
+          var f = $$('button,a,input,select', box).filter(function (x) { return x.offsetParent && !x.disabled; }), a = document.activeElement;
+          if (e.shiftKey && a === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+          else if (!e.shiftKey && a === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+        }
+      });
+      phone.addEventListener('change', function () { sheet(false); });
+      window.addEventListener('pageshow', function (e) { if (e.persisted) sheet(false); });
+    }
 
     cat._set = function (o) { if (o.group) state.group = o.group; if (o.lic) state.lic = o.lic; if (o.days) setDays(o.days); apply(); };
 

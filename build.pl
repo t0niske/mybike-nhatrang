@@ -191,6 +191,7 @@ my %IC = (
   phone   => '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/>',
   mail    => '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/>',
   menu    => '<path d="M3 6h18M3 12h18M3 18h18"/>',
+  sliders => '<path d="M3 7h9M18 7h3M3 17h3M12 17h9"/><circle cx="15" cy="7" r="3"/><circle cx="9" cy="17" r="3"/>',
   close   => '<path d="M18 6 6 18M6 6l12 12"/>',
   star    => '<path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/>',
 );
@@ -516,15 +517,30 @@ sub catalog_block {
   my $cards = join '', map { bike_card($_, h=>$o{h}, sfx=>$o{sfx} // '') } @bikes;
   my $full = $o{full};
   my $controls = '';
+  # телефон: параметры спрятаны под кнопкой «Фильтр» и открываются окном снизу; на компьютере это та же колонка слева
+  my $fopen = <<"H";
+<div class="fbar"><button class="fbar__btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="filters$o{sfx}" data-filters-open>${\ icon('sliders')} Фильтр <i data-filters-count hidden></i></button><span class="fbar__n" data-shown>${\ models(scalar @bikes)}</span></div>
+<div class="fbar__bg" data-filters-close></div>
+<div class="filters" id="filters$o{sfx}" data-filters>
+  <div class="filters__head"><p>Фильтр</p><button type="button" aria-label="Закрыть" data-filters-close>${\ icon('close')}</button></div>
+H
+  my $fclose = <<"H";
+  <div class="fsort" role="group" aria-label="Сортировка">
+    <p class="filters__label">Сортировка</p>
+    <button type="button" data-sort-btn="rank">Популярные</button><button type="button" data-sort-btn="cc">По мощности</button><button type="button" data-sort-btn="cheap">Сначала дешевле</button><button type="button" data-sort-btn="exp">Сначала дороже</button>
+  </div>
+  <div class="filters__foot"><button type="button" class="filters__reset" data-reset-all>Сбросить</button><button type="button" class="btn btn--orange" data-filters-close>Показать <span data-shown>${\ models(scalar @bikes)}</span></button></div>
+H
+  chomp($fopen, $fclose);
   if ($full) {
     my %cnt; $cnt{$_->{group}}++ for @bikes;
     my $chips = qq{<button type="button" class="chip is-active" data-group-btn="all">Все <i>${\ scalar @bikes}</i></button>}
       . join '', map { qq{<button type="button" class="chip" data-group-btn="$_">$GROUP{$_}[0] <i>$cnt{$_}</i></button>} } grep { $cnt{$_} } @GROUP_ORDER;
     $controls = <<"H";
-<div class="filters" data-filters>
+$fopen
   <div class="filters__row">
     <div class="seg" role="group" aria-label="Права категории A">
-      <span class="seg__label">Права категории A:</span>
+      <span class="seg__label">Права категории A</span>
       <button type="button" class="seg__btn is-active" data-lic-btn="all">Не важно</button>
       <button type="button" class="seg__btn" data-lic-btn="none">Нет прав</button>
       <button type="button" class="seg__btn" data-lic-btn="yes">Есть права</button>
@@ -533,24 +549,28 @@ sub catalog_block {
       <select data-sort><option value="rank">Популярные</option><option value="cheap">Сначала дешевле</option><option value="exp">Сначала дороже</option><option value="cc">По мощности</option></select>
     </label>
   </div>
+  <p class="filters__label">Класс байка</p>
   <div class="chips" role="group" aria-label="Класс байка">$chips</div>
   <div class="filters__days">
     <label for="days-all$o{sfx}">${\ icon('calendar')} Срок аренды для всех байков: <output data-days-all>${\ plural($CARD_DAYS, 'день', 'дня', 'дней')}</output></label>
     <input id="days-all$o{sfx}" type="range" min="1" max="60" value="$CARD_DAYS" data-range-all>
   </div>
+$fclose
 </div>
 H
   } else {
     $controls = <<"H";
-<div class="filters" data-filters>
+$fopen
   <div class="filters__row"><label class="sort">Сортировка
     <select data-sort><option value="rank">Популярные</option><option value="cheap">Сначала дешевле</option><option value="exp">Сначала дороже</option><option value="cc">По мощности</option></select>
   </label></div>
+  <p class="filters__label">Подборка</p>
   <nav class="chips" aria-label="Подборки">$o{links}</nav>
   <div class="filters__days">
     <label for="days-all$o{sfx}">${\ icon('calendar')} Срок аренды: <output data-days-all>${\ plural($CARD_DAYS, 'день', 'дня', 'дней')}</output></label>
     <input id="days-all$o{sfx}" type="range" min="1" max="60" value="$CARD_DAYS" data-range-all>
   </div>
+$fclose
 </div>
 H
   }
