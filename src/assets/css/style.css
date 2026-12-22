@@ -601,9 +601,8 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
   .logo__mark{width:28px;height:34px}
   .logo__text{font-size:22px}
   .header__social .round{width:36px;height:36px}
-  .crumbs{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;scrollbar-width:none;padding-top:16px}
-  .crumbs::-webkit-scrollbar{display:none}
-  .crumbs__sep:nth-last-child(2),.crumbs [aria-current]{display:none}
+  .crumbs{display:block;line-height:1.5;padding-top:16px}
+  .crumbs__sep{margin:0 8px}
   .section--top{padding-top:20px}
 
   .section{padding:56px 0}
