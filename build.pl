@@ -1074,7 +1074,7 @@ H
   page(path=>"/arenda/$b->{slug}/", priority=>'0.8', bodyclass=>'bike-page',
     title=>"Аренда $b->{name} в Нячанге — от " . vnd($b->{p7}) . "/день, с доставкой",
     desc=>"Аренда $b->{name} в Нячанге: " . vnd($b->{p1}) . " в день, " . vnd($b->{pm}) . " в месяц. " . lic_label($b->{license}) . ". Бесплатная доставка по вашему адресу, без залога паспорта, 2 шлема в комплекте.",
-    crumbs=>[['Главная','/'], $catlink, [$b->{name}, "/arenda/$b->{slug}/"]], body=>$body,
+    crumbs=>[['Главная','/'], ['Каталог','/katalog/'], ($cat ? $catlink : ()), [$b->{name}, "/arenda/$b->{slug}/"]], body=>$body,
     ld=>[ product_ld($b), faq_ld(@faq) ]);
 }
 sub similar_for {

@@ -1404,3 +1404,10 @@ input[type=range]{--stop:calc(11px + var(--k,.1)*(100% - 22px));background:linea
   .bp__buy .ptiers{margin-top:12px}.bp__buy .ptier{padding:5px 12px}
   .bp__total{margin:8px 0}.bp__total b{font-size:24px}.bp__btns .btn{min-height:46px}.bp__buy{padding-bottom:14px}.bp__note{display:none}
 }
+/* телефон и планшет: крошки в одну строку, название байка в них не повторяем, оно сразу ниже заголовком */
+@media (max-width:1024px){
+  .bike-page .crumbs{white-space:nowrap}
+  .bike-page .crumbs>:last-child,.bike-page .crumbs>.crumbs__sep:nth-last-child(2){display:none}
+  .bp{padding-top:26px}
+}
+@media (max-width:680px){.bp{padding-top:24px}}
