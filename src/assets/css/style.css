@@ -404,14 +404,12 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
 
 /* ---------- product page ---------- */
 /* карточка товара: слева галерея, справа название, цена, вкладки, срок и кнопки */
-.pcard{background:#fff;border-radius:32px;padding:20px 36px 36px;box-shadow:0 20px 60px rgba(0,0,0,.07)}
 .pcard__top{padding-bottom:16px;border-bottom:1px solid var(--line)}
 .pcard__back{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:#777;text-decoration:none}
 .pcard__back svg{width:18px;height:18px;transform:rotate(180deg)}
 .pcard__back:hover{color:var(--orange)}
 .pcard__grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
 .pcard__gallery{padding:28px 36px 0 0;border-right:1px solid var(--line)}
-.pgal{position:relative}
 .pgal__main{position:relative;border-radius:24px;overflow:hidden;background:#F3F3F3}
 .pgal__main img{width:100%;aspect-ratio:3/2;object-fit:cover;mix-blend-mode:multiply}
 .pgal__nav{position:absolute;top:50%;left:12px;width:44px;height:44px;margin-top:-22px;border:0;border-radius:50%;background:rgba(255,255,255,.92);color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.12)}
@@ -430,26 +428,6 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
 .pcard__price span{font-size:15px;color:var(--muted)}
 .pcard__price s{margin-left:6px;font-size:17px;color:#999}
 .pcard__price s[hidden]{display:none}
-.ptabs{display:flex;gap:24px;margin-top:24px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
-.ptabs::-webkit-scrollbar{display:none}
-.ptabs button{position:relative;flex:none;padding:0 0 12px;border:0;background:none;font-size:13px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#999;cursor:pointer}
-.ptabs button.is-on{color:var(--ink)}
-.ptabs button.is-on::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;border-radius:2px;background:var(--orange)}
-.ppanel{padding-top:16px;font-size:15px;line-height:1.6;color:#555}
-.ppanel p{margin:0 0 10px}
-.ppanel .list-check{margin:0}
-.pdesc{max-height:7.6em;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent);mask-image:linear-gradient(180deg,#000 55%,transparent)}
-.pdesc.is-open{max-height:none;-webkit-mask-image:none;mask-image:none}
-.pmore{margin-top:6px;padding:0;border:0;background:none;font-size:14px;font-weight:700;color:var(--orange);text-decoration:underline dotted;text-underline-offset:4px;cursor:pointer}
-.pspecs{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px}
-.pspecs div{display:flex;flex-direction:column;padding-bottom:8px;border-bottom:1px solid var(--line)}
-.pspecs dt{font-size:12px;color:#999}
-.pspecs dd{margin:0;font-weight:700;color:var(--ink)}
-.popts{margin-top:24px}
-.ptotal{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
-.ptotal>div{display:flex;flex-direction:column;font-size:15px;color:var(--muted)}
-.ptotal small{font-size:13px;color:#999}
-.ptotal b{font-size:28px;font-weight:800;color:var(--ink);white-space:nowrap}
 .pcard__btns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:auto;padding-top:28px}
 .pcard__btns .btn{min-height:56px}
 .pcard__tg{box-shadow:inset 0 0 0 1.5px var(--ink)}
@@ -513,7 +491,6 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
 
 /* ---------- responsive ---------- */
 @media (min-width:1025px){
-  .pcard{padding:16px 36px 28px}
   .pcard__top{padding-bottom:8px}
   .pcard__gallery{padding-top:20px}
   .pcard__info{padding-top:20px}
@@ -521,14 +498,6 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
   .pcard__title span{margin-top:6px}
   .pcard__price{margin-top:8px}
   .pcard__price b{font-size:28px}
-  .ptabs{margin-top:12px}
-  .ptabs button{padding-bottom:10px}
-  .ppanel{padding-top:10px}
-  .pdesc{max-height:3.3em}
-  .popts{margin-top:8px}
-  .popts .ptier{padding:5px 8px}
-  .ptotal{margin-top:8px;padding-top:8px}
-  .ptotal b{font-size:22px}
   .pcard__btns{padding-top:14px}
   .pcard__btns .btn{min-height:50px}
   .pcard__note{margin-top:6px;font-size:12px}
@@ -650,10 +619,8 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
   .chips--links{flex-wrap:wrap;margin:8px 0 0;padding:0;overflow:visible}
   .filters__days input{min-width:0;width:100%}
   .keyspecs{grid-template-columns:1fr 1fr}
-  .pcard{padding:14px 16px 20px;border-radius:24px}
   .pgal__main{border-radius:18px}
   .pgal__thumbs{gap:8px}
-  .pspecs{grid-template-columns:minmax(0,1fr)}
   .pcard__btns{grid-template-columns:minmax(0,1fr)}
   .pcard__btns .btn:last-child{order:-1}
   .cta{padding:32px 24px}
@@ -1307,3 +1274,95 @@ input[type=range]{--stop:calc(11px + var(--k,.1)*(100% - 22px));background:linea
 .bike__more{background:var(--ink);color:#fff}
 .bike__more:hover{background:#444;color:#fff}
 @media (min-width:1025px) and (max-width:1220px),(max-width:374px){.bike__btns{gap:6px}.bike__btns .btn{padding:0 4px;font-size:14px}}
+
+/* ---------- страница байка ---------- */
+/* светлая карточка: слева байк поверх крупного названия модели, справа белая плашка с ценой, вкладками и бронью */
+.bp{padding:24px 0 72px}
+.bp__card{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:14px;padding:14px;border-radius:36px;background:#F3F1EE}
+.bp__card::before{content:"";grid-column:2;grid-row:1/4;background:#fff;border-radius:26px}
+.bp__head,.bp__info,.bp__buy{grid-column:2;position:relative;padding:0 36px}
+.bp__head{grid-row:1;padding-top:28px}.bp__info{grid-row:2}.bp__buy{grid-row:3;padding-bottom:28px;display:flex;flex-direction:column}
+.bp__photo{grid-column:1;grid-row:1/4;align-self:start;min-height:680px;display:flex;flex-direction:column;min-width:0}
+.bp__title{font-family:var(--head);font-weight:700;font-size:clamp(36px,3.6vw,50px);line-height:1.08;text-transform:uppercase;color:var(--ink)}
+.bp__title span{display:block;margin-top:12px;font-family:var(--body);font-weight:500;font-size:15px;line-height:1.4;text-transform:none;color:var(--muted)}
+.bp__price{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin-top:18px;color:var(--muted)}
+.bp__price b{font-size:34px;font-weight:800;line-height:1.1;letter-spacing:-.02em;color:var(--ink);white-space:nowrap}
+.bp__price s{margin-left:8px;font-size:17px;color:#999}.bp__price s[hidden]{display:none}
+.bp__stage{position:relative;container-type:inline-size;flex:1;min-height:430px;border-radius:26px;overflow:hidden}
+.bp__stage>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;filter:brightness(1.04);transform:scale(1.04) translateY(4%)}
+.bp__word{position:absolute;left:0;right:0;top:13%;text-align:center;font-family:var(--head);font-weight:700;line-height:1;letter-spacing:-.02em;white-space:nowrap;color:#DED8CD}
+.bp__stage .bike__badges{top:14px;left:14px;z-index:1}
+.badge--ink{background:var(--ink);color:#fff}
+.bp__stage.is-photo{background:#fff}.bp__stage.is-photo .bp__word{display:none}
+.bp__stage.is-photo>img{object-fit:cover;mix-blend-mode:normal;filter:none;transform:none}
+.bp__nav{position:absolute;z-index:1;bottom:14px;right:14px;width:44px;height:44px;border:0;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.1);transition:background .2s,color .2s}
+.bp__nav:hover{background:var(--ink);color:#fff}
+.bp__nav svg{width:20px;height:20px}.bp__nav--prev{right:auto;left:14px}.bp__nav--prev svg{transform:rotate(180deg)}
+.bp__thumbs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:12px}
+.bp__thumb{padding:0;border:0;border-radius:14px;overflow:hidden;background:#fff;cursor:pointer;box-shadow:inset 0 0 0 2px transparent;position:relative}
+.bp__thumb img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.bp__thumb::after{content:"";position:absolute;inset:0;border-radius:14px;transition:box-shadow .2s}
+.bp__thumb.is-on::after{box-shadow:inset 0 0 0 2px var(--ink)}
+.bp__facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 16px;margin:16px 0 0}
+.bp__facts div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
+.bp__facts dt{font-size:13px;line-height:1.4;color:var(--muted)}
+.bp__facts dd{margin:0;font-size:18px;font-weight:800;line-height:1.3;color:var(--ink);white-space:nowrap}
+.bp__tabs{display:flex;gap:24px;margin-top:22px;border-bottom:1px solid var(--line)}
+.bp__tabs button{position:relative;padding:0 0 12px;border:0;background:none;font-size:15px;font-weight:700;color:#8A8A8A;white-space:nowrap;cursor:pointer;transition:color .2s}
+.bp__tabs button:hover,.bp__tabs button.is-on{color:var(--ink)}
+.bp__tabs button.is-on::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--ink)}
+.bp__panel{padding:16px 0 22px;font-size:15px;line-height:1.6;color:#555}
+.bp__panel p{margin:0}
+.bp__specs{margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 20px}
+.nw{white-space:nowrap}
+.bike-page .h2{text-wrap:balance}
+.bp__specs div{padding:8px 0;border-bottom:1px solid var(--line)}
+.bp__specs dt{font-size:12px;line-height:1.3;color:var(--muted)}
+.bp__specs dd{margin:0;font-size:14px;font-weight:700;line-height:1.35;color:var(--ink)}
+.bp__list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.bp__list li{position:relative;padding-left:18px;line-height:1.5}
+.bp__list li::before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--ink)}
+.bp__buy .bike__term{padding:0;border:0}
+.bp__buy .ptiers{gap:8px;margin-top:18px}
+.bp__buy .ptier{padding:9px 12px;border-radius:14px}
+.bp__total{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:18px 0;font-weight:600;color:var(--ink)}
+.bp__total b{font-size:28px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.bp__btns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:10px;margin-top:auto}
+.bp__btns .btn{padding:0 12px;min-height:56px;border-radius:18px}
+.bp__note{margin:12px 0 0;font-size:13px;text-align:center;color:var(--muted)}
+.section--about{padding-top:0}
+.bp__about{font-size:17px;line-height:1.65}
+.bp__about p{margin:0 0 14px}
+.bp__pros{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.bp__pros li{padding:9px 16px;border-radius:var(--r-pill);background:#F3F1EE;font-size:15px;font-weight:600;color:var(--ink)}
+@media (min-width:1025px) and (max-width:1220px){.bp__head,.bp__info,.bp__buy{padding-left:26px;padding-right:26px}.bp__tabs{gap:16px}.bp__tabs button{font-size:14px}.bp__facts{gap:8px 12px}.bp__facts dd{font-size:17px}.bp__specs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* планшет и телефон: сначала название и цена, потом фото, срок с бронью и вкладки */
+@media (max-width:1024px){
+  .bp{padding:18px 0 56px}
+  .bp__card{display:flex;flex-direction:column;padding:0;background:none;border-radius:0}
+  .bp__card::before{display:none}
+  .bp__head,.bp__info,.bp__buy{padding:0}
+  .bike-page .faq-wrap{gap:0}
+  .bp__photo{order:1;align-self:stretch;min-height:0;margin:20px 0 26px;padding:12px;border-radius:28px;background:#F3F1EE}
+  .bp__buy{order:2}.bp__info{order:3}
+  .bp__stage{flex:none;min-height:0;aspect-ratio:4/3}
+  .bp__tabs{margin-top:34px}.bp__panel{padding-bottom:0}
+}
+@media (max-width:680px){
+  .bp{padding:14px 0 48px}
+  .bp__title{font-size:36px}.bp__title span{margin-top:8px;font-size:14px}
+  .bp__price{margin-top:12px}.bp__price b{font-size:28px}
+  .bp__photo{margin:18px 0 22px;padding:8px;border-radius:24px}
+  .bp__stage{aspect-ratio:5/4;border-radius:18px}
+  .bp__word{top:22%}.bp__stage>img{transform:scale(1.06) translateY(6%)}
+  .bp__specs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bp__stage .bike__badges{top:10px;left:10px}
+  .bp__nav{width:38px;height:38px;bottom:8px;right:8px}.bp__nav--prev{left:8px}
+  .bp__thumbs{gap:6px;margin-top:8px}.bp__thumb,.bp__thumb::after{border-radius:10px}
+  .bp__facts{gap:8px}.bp__facts dd{font-size:16px}.bp__facts dt{font-size:12px}
+  .bp__buy .ptier{padding:8px}
+  .bp__btns{grid-template-columns:minmax(0,1fr)}.bp__btns .btn--orange{order:-1}
+  .bp__tabs{gap:0;justify-content:space-between}.bp__tabs button{font-size:14px;letter-spacing:-.01em}
+  .bp__about{font-size:16px}
+}
+@media (max-width:359px){.bp__tabs button{font-size:12.5px}.bp__facts dd{font-size:14px}.bp__title{font-size:32px}}

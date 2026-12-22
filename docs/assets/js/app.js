@@ -363,12 +363,13 @@
 
   // ---------- страница байка ----------
   var prod = $('[data-product]');
-  if (prod) {   // срок и цены считает общий код карточек (data-bike); здесь — галерея, вкладки, «Читать далее»
+  if (prod) {   // срок и цены считает общий код карточек (data-bike); здесь — галерея и вкладки
     // галерея: стрелки и миниатюры
     var gal = $('[data-gal]', prod), ph = gal ? gal.dataset.photos.split(' ') : [], cur = 0;
     var show = function (i) {
       cur = (i + ph.length) % ph.length;
       $('[data-gal-main]', prod).src = ph[cur];
+      gal.classList.toggle('is-photo', cur > 0);   // первое фото стоит поверх названия модели, остальные заполняют рамку
       $$('[data-gal-thumb]', prod).forEach(function (t) { t.classList.toggle('is-on', +t.dataset.galThumb === cur); });
     };
     prod.addEventListener('click', function (e) {
@@ -379,8 +380,13 @@
         $$('[data-tab]', prod).forEach(function (t) { var on = t === tab; t.classList.toggle('is-on', on); t.setAttribute('aria-selected', on); });
         $$('[data-panel]', prod).forEach(function (p) { p.hidden = p.dataset.panel !== tab.dataset.tab; });
       }
-      if (e.target.closest('[data-more-btn]')) { var m = $('[data-more]', prod), open = m.classList.toggle('is-open'); e.target.textContent = open ? 'Свернуть' : 'Читать далее'; }
     });
+    // телефон: фото листаются пальцем
+    if (gal && ph.length > 1) {
+      var tx = 0, ty = 0;
+      gal.addEventListener('touchstart', function (e) { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
+      gal.addEventListener('touchend', function (e) { var dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty; if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) show(cur + (dx < 0 ? 1 : -1)); });
+    }
   }
 
   // ---------- модалка бронирования ----------

@@ -10,6 +10,7 @@ use File::Copy qw(copy);
 use File::Find;
 use JSON::PP;
 use POSIX qw(strftime ceil);
+use List::Util qw(min);
 use Digest::MD5;
 binmode STDOUT, q{:encoding(UTF-8)};
 
@@ -107,11 +108,12 @@ sub lic_text {
 }
 sub cc_label { my $b = shift; $b->{cc} ? "$b->{cc} см³" : 'Электро' }
 # в поле img можно указать несколько фото через запятую или пробел: первое — главное, остальные — в галерее страницы байка
-# фото байка: поле img (несколько через запятую); если пусто или заглушка — файл src/assets/img/bikes/<slug>.jpg, если он есть
+# фото байка: поле img (несколько через запятую); если пусто или заглушка — файлы src/assets/img/bikes/<slug>.jpg, <slug>-2.jpg, <slug>-3.jpg …
 sub photos {
   my $b = shift; my @p = grep { length && $_ ne 'placeholder.png' } split /[\s,]+/, $b->{img} // '';
   return @p if @p;
-  return ("$b->{slug}.jpg") if $b->{slug} && -f "$Bin/src/assets/img/bikes/$b->{slug}.jpg";
+  my $dir = "$Bin/src/assets/img/bikes";
+  return ("$b->{slug}.jpg", grep { -f "$dir/$_" } map { "$b->{slug}-$_.jpg" } 2..8) if $b->{slug} && -f "$dir/$b->{slug}.jpg";
   ('placeholder.png');
 }
 sub img { (photos(shift))[0] }
@@ -140,7 +142,7 @@ sub typo {
     next if $parts[$i] =~ /^</;
     my $j = $i + 1; $j++ while $j < $#parts && $parts[$j] eq '';
     next unless $parts[$j] =~ m{^<(?:/|br\b)};
-    next if $parts[$i] =~ /(?:\.\.|(?<![\p{L}])(?:т\.\s?[дпе]|др|пр|см|г|гг|ул|руб|тыс|млн|н\.\s?э)\.)\s*$/;
+    next if $parts[$i] =~ /(?:\.\.|(?<![\p{L}])(?:т\.\s?[дпе]|др|пр|см|г|гг|ул|руб|тыс|млн|н\.\s?э|л\.\s?с)\.)\s*$/;
     $parts[$i] =~ s/(?<=[\p{L}\d»)\x{a0}"%³])\.(\s*)$/$1/;
     # «…<a>ссылка</a>.» — точка отдельным кусочком после закрывающего тега
     my $k = $i - 1; $k-- while $k > 0 && $parts[$k] eq '';
@@ -979,67 +981,82 @@ sub build_bike {
   );
   my %spec = (
     'Тип'=>$b->{type}, 'Объём двигателя'=>cc_label($b), 'Мощность'=>$b->{power}, 'Год выпуска'=>$b->{year},
-    'Коробка'=>$b->{gearbox}, 'Макс. скорость'=>"$b->{speed} км/ч", 'Бак / батарея'=>$b->{tank}, 'Расход / запас хода'=>$b->{fuel},
-    'Вес'=>$b->{weight}, 'Мест'=>$b->{seats}, 'Багажник'=>$b->{trunk}, 'ABS'=>($b->{abs} ? 'Есть' : 'Нет'), 'Права'=>lic_label($b->{license}),
+    'Коробка'=>$b->{gearbox}, 'Макс. скорость'=>"$b->{speed} км/ч", ($b->{cc} ? ('Бак'=>$b->{tank}, 'Расход топлива'=>$b->{fuel}) : ('Батарея'=>$b->{tank}, 'Запас хода'=>$b->{fuel} =~ s/^Запас хода //r)),
+    'Вес'=>$b->{weight}, 'Мест'=>$b->{seats}, 'Багажник'=>$b->{trunk}, 'ABS'=>($b->{abs} ? 'Есть' : 'Нет'), 'Права'=>($b->{license} eq 'none' ? 'Не нужны' : $b->{license} eq 'A1' ? 'Категория A1 или A' : 'Категория A'),
   );
-  my @order = ('Тип','Объём двигателя','Мощность','Год выпуска','Коробка','Макс. скорость','Бак / батарея','Расход / запас хода','Вес','Мест','Багажник','ABS','Права');
+  # тип, объём и год уже стоят под названием, здесь не повторяем
+  my @order = ('Мощность','Макс. скорость','Коробка', ($b->{cc} ? ('Бак','Расход топлива') : ('Батарея','Запас хода')), 'Вес','Мест','Багажник','ABS','Права');
   my $specs = join '', map { qq{<div><dt>$_</dt><dd>${\ esc($spec{$_})}</dd></div>} } @order;
-  my $about = join '', map { "<p>$_</p>" } @{ $b->{about} };
+  my $about = join '', map { my $t = $_; $t =~ s/(\d+-\p{L}+)/<span class="nw">$1<\/span>/g; "<p>$t</p>" } @{ $b->{about} };
   my $pros = join '', map { qq{<li>$_</li>} } @{ $b->{pros} };
-  # галерея: главное фото, стрелки и миниатюры — если фото больше одного
+  # галерея: первое фото студийное (стоит поверх крупного названия модели), остальные — во всю рамку
   my @ph = photos($b);
   my $alt = esc("$b->{name} в аренду в Нячанге");
-  my $thumbs = @ph > 1 ? qq{<div class="pgal__thumbs">${\ join '', map { qq{<button type="button" class="pgal__thumb${\ ($_ ? '' : ' is-on')}" data-gal-thumb="$_" aria-label="Фото ${\ ($_ + 1)}"><img src="${\ photo_url($ph[$_])}" alt="" width="160" height="120" loading="lazy"></button>} } 0 .. $#ph}</div>} : '';
-  my $arrows = @ph > 1 ? qq{<button type="button" class="pgal__nav pgal__nav--prev" data-gal-step="-1" aria-label="Предыдущее фото">${\ icon('arrow')}</button><button type="button" class="pgal__nav" data-gal-step="1" aria-label="Следующее фото">${\ icon('arrow')}</button>} : '';
-  my $gallery = qq{<div class="pgal" data-gal data-photos="${\ esc(join ' ', map { photo_url($_) } @ph)}"><div class="pgal__main"><img src="${\ img_url($b)}" alt="$alt" width="540" height="400" fetchpriority="high" data-gal-main><span class="bike__badges">${\ ($b->{license} eq 'none' ? '<span class="badge badge--green">Без прав</span>' : '')}${\ ($b->{abs} ? '<span class="badge">ABS</span>' : '')}</span></div>$arrows</div>$thumbs};
+  my $thumbs = @ph > 1 ? qq{<div class="bp__thumbs">${\ join '', map { qq{<button type="button" class="bp__thumb${\ ($_ ? '' : ' is-on')}" data-gal-thumb="$_" aria-label="Фото ${\ ($_ + 1)}"><img src="${\ photo_url($ph[$_])}" alt="" width="150" height="100" loading="lazy"></button>} } 0 .. $#ph}</div>} : '';
+  my $arrows = @ph > 1 ? qq{<button type="button" class="bp__nav bp__nav--prev" data-gal-step="-1" aria-label="Предыдущее фото">${\ icon('arrow')}</button><button type="button" class="bp__nav" data-gal-step="1" aria-label="Следующее фото">${\ icon('arrow')}</button>} : '';
+  my $badges = ($b->{license} eq 'none' ? '<span class="badge badge--green">Без прав</span>' : '') . ($b->{popular} && $b->{rank} <= 2 ? '<span class="badge badge--orange">Хит</span>' : '') . ($b->{abs} ? '<span class="badge badge--ink">ABS</span>' : '');
+  # крупное название модели за байком: размер подбирается по ширине букв, чтобы строка заняла всю рамку
+  (my $word = $b->{name}) =~ s/^\Q$b->{brand}\E\s+//; $word = uc $word;
+  my %em; @em{split //, 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 '} = (.551,.588,.563,.586,.447,.434,.582,.61,.301,.349,.567,.443,.704,.561,.586,.571,.586,.6,.514,.445,.588,.526,.697,.515,.493,.433,.55,.385,.514,.514,.524,.509,.538,.439,.521,.538,.256);   # ширины букв Oswald 700
+  my $em = 0; $em += ($em{$_} // .55) - .02 for split //, $word;
+  my $fs = sprintf '%.1f', min(95 / $em, 33);
+  my $empty = $ph[0] eq 'placeholder.png';   # своего фото ещё нет: общая заглушка без названия на фоне
+  my $ghost = qq{<span class="bp__word" style="font-size:${fs}cqi" aria-hidden="true">$word</span>};
+  my $facts = join '', map { "<div><dt>$_->[1]</dt><dd>$_->[0]</dd></div>" } grep { $_->[0] } (
+    [$b->{power} =~ /([\d,]+) л\.с\./ ? "$1 л.с." : $b->{power} =~ /([\d,]+ кВт)/ ? $1 : '', 'мощность'],
+    ["$b->{speed} км/ч", 'скорость'],
+    $b->{cc} ? [$b->{tank}, 'бак'] : [$b->{fuel} =~ /(\d+ км)/ ? $1 : '', 'запас хода'],
+    $b->{trunk} =~ /(\d+ л)\b/ ? [$1, 'багажник'] : [$b->{weight}, 'вес'],
+  );
+  s/(\d) (?=\S)/$1\x{a0}/g for $facts;
   my $days = $CARD_DAYS;
   my $per = r100(rate($b, $days));
   my @similar = similar_for($b->{slug}, $b->{group}, $b->{p1});
   my $sim = join '', map { bike_card($_, h=>'h3', sfx=>'-s') } @similar;
   my ($cat) = grep { my $f = $_->{filter}; $f->{groups} && @{ $f->{groups} } == 1 && $f->{groups}[0] eq $b->{group} } @CATEGORIES;
-  my $catlink = $cat ? [$cat->{h1}, "/$cat->{slug}/"] : ['Каталог', '/katalog/'];
+  my $catlink = $cat ? [$cat->{chip}, "/$cat->{slug}/"] : ['Каталог', '/katalog/'];
   my $tot = cost($b, $days);
   my $lic = $b->{license};
-  my $incl = join '', map { "<li>$_</li>" } 'Доставка и возврат по Нячангу — бесплатно', '2 шлема и 2 дождевика', 'Держатель для телефона и замок', 'Документы на байк и страхование ответственности', 'Бесплатная замена при поломке', 'Поддержка на русском в Telegram и WhatsApp';
+  my $incl = join '', map { "<li>$_</li>" } 'Доставка и возврат по Нячангу', '2 шлема и 2 дождевика', 'Держатель для телефона и замок', 'Документы на байк и страхование ответственности', 'Замена при поломке', 'Поддержка на русском в Telegram и WhatsApp';
   my $dw = plural($days, 'день', 'дня', 'дней');
   my $body = <<"H";
-<section class="section section--top">
+<section class="bp">
   <div class="container">
-    <div class="pcard" data-product data-bike data-p1="$b->{p1}" data-p7="$b->{p7}" data-pm="$b->{pm}" data-slug="$b->{slug}" data-days="$days">
-      <div class="pcard__top"><a class="pcard__back" href="${\ u($catlink->[1])}">${\ icon('arrow')} ${\ ($cat ? "Назад к подборке «$cat->{chip}»" : 'Назад в каталог')}</a></div>
-      <div class="pcard__grid">
-        <div class="pcard__gallery">$gallery</div>
-        <div class="pcard__info">
-          <h1 class="pcard__title">$b->{name}<span>$b->{type} · ${\ cc_label($b)} · $b->{year} · аренда в Нячанге</span></h1>
-          <div class="pcard__price"><b data-perday>${\ vnd($per)}</b><span>/ день</span><s data-pold${\ ($per < $b->{p1} ? '' : ' hidden')}>${\ vnd($b->{p1})}</s></div>
-          <div class="ptabs" role="tablist">
-            <button type="button" role="tab" class="is-on" aria-selected="true" data-tab="0">Описание</button>
-            <button type="button" role="tab" aria-selected="false" data-tab="1">Характеристики</button>
-            <button type="button" role="tab" aria-selected="false" data-tab="2">Что входит</button>
-            <button type="button" role="tab" aria-selected="false" data-tab="3">Условия</button>
-          </div>
-          <div class="ppanel" role="tabpanel" data-panel="0">
-            <div class="pdesc" data-more><p><b>$b->{short}</b></p>$about<p><b>Кому подойдёт:</b> $b->{suits}</p><ul class="list-check">$pros</ul></div>
-            <button type="button" class="pmore" data-more-btn>Читать далее</button>
-          </div>
-          <div class="ppanel" role="tabpanel" data-panel="1" hidden><dl class="pspecs">$specs</dl></div>
-          <div class="ppanel" role="tabpanel" data-panel="2" hidden><ul class="list-check">$incl</ul></div>
-          <div class="ppanel" role="tabpanel" data-panel="3" hidden><ul class="list-check"><li>${\ lic_text($b)}</li><li>Документы: фото паспорта со штампом о въезде${\ ($lic ne 'none' ? ', права категории ' . ($lic eq 'A1' ? 'A1/A' : 'A') . ' и МВУ' : '')}. Паспорт остаётся у вас</li><li>Минимальный срок — 1 день. С 7 дней цена за день ниже, от 30 дней — самая выгодная</li><li>Оплата при получении: рубли на карту РФ, донги, доллары, USDT</li><li>Бензин не входит в стоимость — верните байк с тем же уровнем топлива</li></ul></div>
-          <div class="popts">
-            ${\ term_row($days)}
-            <div class="ptiers" role="group" aria-label="Цена за день по сроку">${\ price_tiers($b, $days)}</div>
-            <div class="ptotal"><div><span data-sum-label>Итого за $dw</span></div><b data-total>${\ vnd($tot)}</b></div>
-          </div>
-          <div class="pcard__btns">
-            <a class="btn btn--tg pcard__tg" href="https://t.me/$SITE{telegram}" rel="nofollow" data-goal="tg">${\ icon('telegram')} Спросить в Telegram</a>
-            <button class="btn btn--orange" type="button" data-book="$b->{slug}" data-goal="book_open">Забронировать</button>
-          </div>
-          <p class="pcard__note">Без предоплаты · привезём к вам бесплатно</p>
+    <div class="bp__card" data-product data-bike data-p1="$b->{p1}" data-p7="$b->{p7}" data-pm="$b->{pm}" data-slug="$b->{slug}" data-days="$days">
+      <div class="bp__head">
+        <h1 class="bp__title">$b->{name}<span>$b->{type} · ${\ cc_label($b)} · $b->{year} · аренда в Нячанге</span></h1>
+        <div class="bp__price"><b data-perday>${\ vnd($per)}</b><span>в день</span><s data-pold${\ ($per < $b->{p1} ? '' : ' hidden')}>${\ vnd($b->{p1})}</s></div>
+      </div>
+      <div class="bp__photo">
+        <div class="bp__stage${\ ($empty ? ' is-photo' : '')}" data-gal data-photos="${\ esc(join ' ', map { photo_url($_) } @ph)}">$ghost<img src="${\ img_url($b)}" alt="$alt" width="900" height="600" fetchpriority="high" data-gal-main><span class="bike__badges">$badges</span>$arrows</div>
+        $thumbs
+      </div>
+      <div class="bp__info">
+        <div class="bp__tabs" role="tablist">
+          <button type="button" role="tab" class="is-on" aria-selected="true" data-tab="0">О байке</button>
+          <button type="button" role="tab" aria-selected="false" data-tab="1">Характеристики</button>
+          <button type="button" role="tab" aria-selected="false" data-tab="2">Входит</button>
+          <button type="button" role="tab" aria-selected="false" data-tab="3">Условия</button>
         </div>
+        <div class="bp__panel" role="tabpanel" data-panel="0"><p>$b->{short}</p><dl class="bp__facts">$facts</dl></div>
+        <div class="bp__panel" role="tabpanel" data-panel="1" hidden><dl class="bp__specs">$specs</dl></div>
+        <div class="bp__panel" role="tabpanel" data-panel="2" hidden><ul class="bp__list">$incl</ul></div>
+        <div class="bp__panel" role="tabpanel" data-panel="3" hidden><ul class="bp__list"><li>${\ lic_text($b)}</li><li>Документы: фото паспорта со штампом о въезде${\ ($lic ne 'none' ? ', права категории ' . ($lic eq 'A1' ? 'A1/A' : 'A') . ' и МВУ' : '')}. Паспорт остаётся у вас</li><li>Оплата при получении: рубли на карту РФ, донги, доллары, USDT</li>${\ ($b->{cc} ? '<li>Бензин не входит в стоимость, верните байк с тем же уровнем топлива</li>' : '')}</ul></div>
+      </div>
+      <div class="bp__buy">
+        ${\ term_row($days)}
+        <div class="ptiers" role="group" aria-label="Цена за день по сроку">${\ price_tiers($b, $days)}</div>
+        <div class="bp__total"><span data-sum-label>Итого за $dw</span><b data-total>${\ vnd($tot)}</b></div>
+        <div class="bp__btns">
+          <a class="btn btn--tg" href="https://t.me/$SITE{telegram}" rel="nofollow" data-goal="tg" aria-label="Спросить в Telegram">${\ icon('telegram')} Telegram</a>
+          <button class="btn btn--orange" type="button" data-book="$b->{slug}" data-goal="book_open">Забронировать</button>
+        </div>
+        <p class="bp__note">Без предоплаты, привезём к вам бесплатно</p>
       </div>
     </div>
   </div>
 </section>
+<section class="section section--about"><div class="container faq-wrap"><div><h2 class="h2">Подробнее о&nbsp;$b->{name}</h2></div><div class="bp__about">$about<p><b>Кому подойдёт:</b> ${\ lcfirst $b->{suits}}</p><ul class="bp__pros">$pros</ul></div></div></section>
 <section class="section"><div class="container faq-wrap"><div><h2 class="h2">Вопросы о $b->{name}</h2></div>${\ faq_html(@faq)}</div></section>
 <section class="section section--grey"><div class="container"><div class="head"><h2 class="h2">Похожие байки</h2><a class="btn btn--dark" href="${\ u($catlink->[1])}">Смотреть все</a></div><div class="grid">$sim</div></div></section>
 ${\ cta_block("Забронируйте $b->{name} сейчас", 'Без предоплаты. Привезём к вам бесплатно в удобное время.')}
