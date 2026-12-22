@@ -1361,7 +1361,6 @@ input[type=range]{--stop:calc(11px + var(--k,.1)*(100% - 22px));background:linea
 @media (max-width:680px){
   .bp{padding:14px 0 48px}
   .bp__title{font-size:36px}.bp__title span{margin-top:8px;font-size:14px}
-  .bp__price{margin-top:12px}.bp__price b{font-size:28px}
   .bp__photo{margin:18px 0 22px;padding:8px;border-radius:24px}
   .bp__stage{aspect-ratio:5/4;border-radius:18px}
   .bp__word{top:22%}.bp__stage>img{transform:scale(1.06) translateY(6%)}
@@ -1408,28 +1407,24 @@ input[type=range]{--stop:calc(11px + var(--k,.1)*(100% - 22px));background:linea
 @media (max-width:1024px){
   .bike-page .crumbs{display:flex;flex-wrap:nowrap;gap:0;white-space:nowrap}.bike-page .crumbs>*{flex:none}.bike-page .crumbs__sep{margin:0 8px}
   .bike-page .crumbs>:last-child{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
-  .bp{padding-top:16px}
+  .bp{padding-top:26px}
 }
-@media (max-width:680px){.bp{padding-top:14px}.bike-page .crumbs{font-size:13px}.bike-page .crumbs__sep{margin:0 6px}}
+@media (max-width:680px){.bp{padding-top:24px}.bike-page .crumbs{font-size:13px}.bike-page .crumbs__sep{margin:0 6px}}
 .bp__geo{font-style:normal}.bp__facts--m{display:none}
-/* телефон и планшет: сначала фото, под ним название и цена в одну строку, характеристики, бронь, вкладки */
+/* телефон и планшет: название над фото, под фото характеристики, бронь, вкладки; цена только в плашках срока и в «Итого» */
 @media (max-width:1024px){
-  .bp__photo{order:0;margin:0 0 22px}
-  .bp__head{order:1;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;align-items:start}
-  .bp__price{display:grid;justify-items:end;gap:2px;margin:0;font-size:14px}
-  .bp__price b{line-height:1.2}.bp__price s{margin:0;font-size:15px}
+  .bp__head{order:0}.bp__price{display:none}
+  .bp__photo{order:1;margin:20px 0 22px}
   .bp__facts{display:none}
   .bp__facts--m{order:2;display:grid;margin:20px 0 24px;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
   .bp__buy{order:3}.bp__info{order:4}
 }
 @media (max-width:680px){
-  .bp__photo{margin-bottom:20px}
-  .bp__head{column-gap:12px}
-  .bp__title{font-size:32px}.bp__title--long{font-size:28px}.bp__title span{margin-top:6px}.bp__geo{display:none}
-  .bp__price b{font-size:26px;line-height:1.3}.bp__price{font-size:13px}.bp__price s{font-size:14px}
+  .bp__photo{margin:16px 0 20px}
+  .bp__title--long{font-size:28px}.bp__title span{margin-top:6px}
   .bp__facts--m{margin:18px 0 22px;padding:14px 0}
 }
-@media (max-width:359px){.bp__title{font-size:28px}.bp__title--long{font-size:25px}.bp__price b{font-size:22px}}
+@media (max-width:359px){.bp__title{font-size:30px}.bp__title--long{font-size:25px}.bp__geo{display:none}}
 @media (max-width:374px){.bp__buy .ptier{padding:10px 11px}.bp__buy .ptier b{font-size:13px;letter-spacing:-.02em}.bp__buy .ptier span{font-size:11px}}
 @media (max-width:340px){.bp__buy .ptiers{gap:5px}.bp__buy .ptier{padding:9px}.bp__buy .ptier b{font-size:12px}}
 /* характеристики под ценой: крайние значения вплотную к левому и правому краю */
@@ -1443,14 +1438,54 @@ input[type=range]{--stop:calc(11px + var(--k,.1)*(100% - 22px));background:linea
   .bp .bp__facts--m{display:flex;gap:8px}
   .bp__facts dt{font-size:15px}.bp__facts dd{font-size:22px}
   .bp__specs dt{font-size:14px}.bp__specs dd{font-size:16px}.bp__specs div{padding:10px 0}
-  /* цена в две строки: сумма, под ней «в день» и старая цена */
-  .bp__price{grid-template-columns:auto auto;justify-content:end;justify-items:end;align-items:baseline;gap:6px 8px;font-size:16px}
-  .bp__price b{grid-column:1/-1}.bp__price s{font-size:16px}
 }
 @media (max-width:680px){
   .bp__facts dt{font-size:14px}.bp__facts dd{font-size:20px}
-  .bp__price{gap:4px 8px;font-size:15px}.bp__price s{font-size:15px}
 }
-@media (max-width:374px){.bp__facts dt{font-size:13px}.bp__facts dd{font-size:18px}.bp__price{gap:4px 6px;font-size:14px}.bp__price s{font-size:14px}}
-@media (max-width:340px){.bp__facts dt{font-size:12.5px}.bp__facts dd{font-size:16px}.bp__price{font-size:13px}.bp__price s{font-size:13px}}
+@media (max-width:374px){.bp__facts dt{font-size:13px}.bp__facts dd{font-size:18px}}
+@media (max-width:340px){.bp__facts dt{font-size:12.5px}.bp__facts dd{font-size:16px}}
 @media (min-width:1025px) and (max-height:879px){.bp__specs dt{font-size:12px}.bp__specs dd{font-size:14px}}
+/* призыв внизу страницы байка: оранжевая плашка, справа на светлом поле тот же байк поверх названия модели */
+.bcta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:24px;align-items:stretch;padding:14px;border-radius:36px;background:var(--orange);color:#fff}
+.bcta__text{align-self:center;padding:40px 24px 40px 46px}
+.bcta__t{margin:0;font-family:var(--head);font-weight:700;font-size:clamp(34px,3.7vw,54px);line-height:1.12;text-transform:uppercase;text-wrap:balance}
+.bcta__text p{margin:16px 0 0;max-width:420px;font-size:18px;line-height:1.5;font-weight:600}
+.bcta__btns{display:flex;align-items:center;gap:10px;margin-top:30px}
+.bcta__btns .btn--lg{min-height:62px;padding:0 38px;font-size:18px}
+.bcta__btns .round{flex:none;width:62px;height:62px}.bcta__btns .round svg{width:26px;height:26px}
+.bcta__stage{position:relative;container-type:inline-size;min-height:400px;border-radius:26px;overflow:hidden;background:#F0EEEB}
+.bcta__stage>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;filter:brightness(1.04);transform:translateY(2%) scale(.98)}
+.bcta__stage .bp__word{top:12%}
+.bcta__stage.is-photo .bp__word{display:none}.bcta__stage.is-photo>img{object-fit:cover;mix-blend-mode:normal;filter:none;transform:none}
+@media (max-width:1024px){
+  .bcta{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;padding:12px;border-radius:32px}
+  .bcta__text{padding:30px 14px 30px 26px}.bcta__stage{min-height:340px;border-radius:22px}
+  .bcta__text p{font-size:17px}.bcta__btns{gap:8px}.bcta__btns .btn--lg{min-height:56px;padding:0 24px;font-size:16px;flex:0 1 auto;min-width:0}.bcta__btns .round{width:56px;height:56px}
+  .bcta__stage>img{transform:translateY(5%) scale(1.12)}
+}
+@media (max-width:680px){
+  .bcta{grid-template-columns:minmax(0,1fr);gap:0;padding:8px;border-radius:26px}
+  .bcta__text{order:1;padding:24px 14px 16px}.bcta__t{font-size:32px}
+  .bcta__text p{margin-top:10px;font-size:16px}
+  .bcta__btns{margin-top:20px}.bcta__btns .btn--lg{flex:1;width:auto;min-width:0;padding:0 12px;font-size:17px}
+  .bcta__stage>img{transform:translateY(4%)}
+  .bcta__stage{min-height:0;aspect-ratio:4/3;border-radius:20px}.bcta__stage .bp__word{top:15%}
+}
+@media (max-width:359px){.bcta__t{font-size:28px}.bcta__text{padding:22px 10px 14px}.bcta__btns{gap:6px}.bcta__btns .round{width:48px;height:48px}.bcta__btns .round svg{width:22px;height:22px}.bcta__btns .btn--lg{min-height:48px;padding:0 6px;font-size:15px}}
+@media (max-width:1024px){.bp__facts--m{margin-top:0}}
+@media (min-width:360px) and (max-width:379px){.bcta__btns{gap:6px}.bcta__btns .btn--lg{padding:0 8px;font-size:16px}.bcta__btns .round{width:50px;height:50px}.bcta__btns .btn--lg{min-height:50px}}
+@media (min-width:681px) and (max-width:760px){.bcta__text{padding:26px 8px 26px 18px}.bcta__btns{gap:6px}.bcta__btns .round{width:48px;height:48px}.bcta__btns .btn--lg{min-height:48px;padding:0 18px;font-size:15px}}
+/* галерея: фон у всех фото один; название модели — за байком целиком, на крупных планах его нет, иначе буквы просвечивают */
+.bp__stage.is-rear>img{transform:scale(1.04) translateY(1%)}
+.bp__stage.is-fill>img{object-fit:cover;transform:none}.bp__stage.is-fill .bp__word{display:none}
+/* «Хит», ABS, «Без прав» стоят в строке под названием, а не на фото */
+.bp__top{display:flex;flex-wrap:wrap;align-items:center;gap:0 12px}
+.bp__title{display:contents}
+.bp__name{flex:0 0 100%;font-weight:700}
+.bp__badges{display:flex;gap:6px;margin-top:10px}
+.bp__badges .badge{padding:5px 10px;font-size:11px;line-height:1.3}
+.bp__badges .badge:not([class*="badge--"]){background:var(--grey)}
+@media (min-width:1025px) and (max-height:879px){.bp__badges{margin-top:6px}}
+@media (min-width:1025px) and (max-height:724px){.bp__badges{margin-top:4px}.bp__badges .badge{padding:3px 9px}}
+@media (max-width:680px){.bp__geo{display:none}.bp__badges{margin-top:6px}.bp__top{column-gap:10px}}
+@media (max-width:359px){.bp__top{column-gap:8px}.bp__badges .badge{padding:4px 8px;font-size:10.5px}}

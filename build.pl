@@ -1033,11 +1033,11 @@ sub build_bike {
   <div class="container">
     <div class="bp__card" data-product data-bike data-p1="$b->{p1}" data-p7="$b->{p7}" data-pm="$b->{pm}" data-slug="$b->{slug}" data-days="$days">
       <div class="bp__head">
-        <h1 class="bp__title${\ (length $b->{name} > 20 ? ' bp__title--long' : '')}">$b->{name}<span>$b->{type} · ${\ cc_label($b)} · $b->{year}<i class="bp__geo"> · аренда в Нячанге</i></span></h1>
+        <div class="bp__top"><h1 class="bp__title${\ (length $b->{name} > 20 ? ' bp__title--long' : '')}"><b class="bp__name">$b->{name}</b> <span>$b->{type} · ${\ cc_label($b)} · $b->{year}<i class="bp__geo"> · аренда в Нячанге</i></span></h1>${\ ($badges ? qq{<div class="bp__badges">$badges</div>} : '')}</div>
         <div class="bp__price"><b data-perday>${\ vnd($per)}</b><span>в день</span><s data-pold${\ ($per < $b->{p1} ? '' : ' hidden')}>${\ vnd($b->{p1})}</s></div>
       </div>
       <div class="bp__photo">
-        <div class="bp__stage${\ ($empty ? ' is-photo' : '')}" data-gal data-photos="${\ esc(join ' ', map { photo_url($_) } @ph)}">$ghost<img src="${\ img_url($b)}" alt="$alt" width="900" height="600" fetchpriority="high" data-gal-main><span class="bike__badges">$badges</span>$arrows</div>
+        <div class="bp__stage${\ ($empty ? ' is-photo' : '')}" data-gal data-photos="${\ esc(join ' ', map { photo_url($_) } @ph)}">$ghost<img src="${\ img_url($b)}" alt="$alt" width="900" height="600" fetchpriority="high" data-gal-main>$arrows</div>
         $thumbs
       </div>
       <div class="bp__info">
@@ -1069,8 +1069,17 @@ sub build_bike {
 <section class="section section--about"><div class="container faq-wrap"><div><h2 class="h2">Подробнее о&nbsp;$b->{name}</h2></div><div class="bp__about">$about<p><b>Кому подойдёт:</b> ${\ lcfirst $b->{suits}}</p><ul class="bp__pros">$pros</ul></div></div></section>
 <section class="section section--rules"><div class="container"><h2 class="h2">Залог, повреждения и поломка</h2><div class="rules">$rules</div></div></section>
 <section class="section"><div class="container faq-wrap"><div><h2 class="h2">Вопросы о $b->{name}</h2></div>${\ faq_html(@faq)}</div></section>
-<section class="section section--grey"><div class="container"><div class="head"><h2 class="h2">Похожие байки</h2><a class="btn btn--dark" href="${\ u($catlink->[1])}">Смотреть все</a></div><div class="grid">$sim</div></div></section>
-${\ cta_block("Забронируйте $b->{name} сейчас", 'Без предоплаты. Привезём к вам бесплатно в удобное время.')}
+<section class="section section--grey"><div class="container"><div class="rail" data-rail>
+  <div class="head"><h2 class="h2">Похожие байки</h2><div class="rail__nav"><button class="rail__btn rail__btn--prev" type="button" data-rail-prev aria-label="Предыдущие модели">${\ icon('arrow')}</button><button class="rail__btn" type="button" data-rail-next aria-label="Следующие модели">${\ icon('arrow')}</button></div></div>
+  <div class="rail__track" data-rail-track>$sim</div>
+  <div class="rail__more"><a class="btn btn--dark btn--lg" href="${\ u($catlink->[1])}">Смотреть все ${\ icon('arrow')}</a></div>
+</div></div></section>
+<section class="section"><div class="container"><div class="bcta">
+  <div class="bcta__text"><h2 class="bcta__t">Забронируйте $b->{name}</h2><p>Без предоплаты. Привезём к вам бесплатно в удобное время</p>
+    <div class="bcta__btns"><button class="btn btn--dark btn--lg" type="button" data-book="$b->{slug}" data-goal="book_open">Забронировать</button><a class="round round--tg" href="https://t.me/$SITE{telegram}" rel="nofollow" aria-label="Написать в Telegram" data-goal="tg">${\ icon('telegram')}</a><a class="round round--wa" href="https://wa.me/$SITE{whatsapp}" rel="nofollow" aria-label="Написать в WhatsApp" data-goal="wa">${\ icon('whatsapp')}</a></div>
+  </div>
+  <div class="bcta__stage${\ ($empty ? ' is-photo' : '')}">$ghost<img src="${\ img_url($b)}" alt="" width="900" height="600" loading="lazy" decoding="async"></div>
+</div></div></section>
 H
   page(path=>"/arenda/$b->{slug}/", priority=>'0.8', bodyclass=>'bike-page',
     title=>"Аренда $b->{name} в Нячанге — от " . vnd($b->{p7}) . "/день, с доставкой",
@@ -1084,7 +1093,7 @@ sub similar_for {
   my @s = grep { !$seen{$_->{slug}}++ }
     (sort({ $a->{rank} <=> $b->{rank} } grep { $_->{group} eq $group && $_->{slug} ne $slug } @BIKES),
      sort({ abs($a->{p1} - $bp) <=> abs($b->{p1} - $bp) } grep { $_->{group} ne $group } @BIKES));
-  @s[0..2];
+  @s[0..5];
 }
 sub urlenc { my $s = shift; utf8::encode($s); $s =~ s/([^A-Za-z0-9\-_.~])/sprintf('%%%02X', ord $1)/ge; $s }
 

@@ -369,7 +369,7 @@
     var show = function (i) {
       cur = (i + ph.length) % ph.length;
       $('[data-gal-main]', prod).src = ph[cur];
-      gal.classList.toggle('is-photo', cur > 0);   // первое фото стоит поверх названия модели, остальные заполняют рамку
+      gal.classList.toggle('is-rear', cur === 1); gal.classList.toggle('is-fill', cur > 1);   // фон общий для всех фото; первые два — байк целиком на фоне названия, дальше крупные планы во всю рамку
       $$('[data-gal-thumb]', prod).forEach(function (t) { t.classList.toggle('is-on', +t.dataset.galThumb === cur); });
     };
     prod.addEventListener('click', function (e) {
