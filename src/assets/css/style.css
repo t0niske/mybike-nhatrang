@@ -1206,3 +1206,4 @@ input[type=range]{--stop:calc(11px + var(--k,.1)*(100% - 22px));background:linea
 @media (max-width:1024px){.cat-page .chip--all{grid-column:auto}.cat-page .chip.is-active{order:-1}}
 @media (max-width:1024px){.cat-page #models{padding-bottom:72px}} @media (max-width:680px){.cat-page #models{padding-bottom:56px}}
 @media (min-width:1025px){.cat-page .chip:last-child:nth-child(even){grid-column:1/-1}}
+.catalog-page .section--top .lead{text-wrap:balance}
