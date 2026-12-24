@@ -1470,21 +1470,12 @@ input[type=range]{--stop:calc(11px + var(--k,.1)*(100% - 22px));background:linea
 .bk__change select{position:absolute;inset:-12px -12px -12px -16px;width:calc(100% + 28px);opacity:0;cursor:pointer;font-size:16px}
 .bk__change:focus-within{outline:2px solid var(--ink);outline-offset:6px;border-radius:4px}
 .bk__bike.is-photo .bk__word{display:none}.bk__bike.is-photo .bk__img{top:0;height:calc(100% - 144px);object-fit:cover;mix-blend-mode:normal;filter:none;transform:none}
-.bk__form{display:flex;flex-direction:column;gap:18px;min-width:0;padding:20px 22px 14px}
+.bk__form{display:flex;flex-direction:column;gap:12px;min-width:0;padding:20px 22px 14px}
 .bk__hd{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .bk .modal__title{font-size:28px;line-height:1.15}.bk .modal__x{position:static;flex:none;background:#F0EEEB}
-.bk__row{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:16px;font-weight:600}
 .bk small{display:block;margin-top:2px;font-size:13px;font-weight:500;color:var(--muted)}
-.bk__date{position:relative;flex:none;padding:12px 18px;border-radius:var(--r-pill);background:#F0EEEB;font-weight:800;white-space:nowrap;cursor:pointer}
-.bk__date input{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;opacity:0;cursor:pointer;font-size:16px;-webkit-appearance:none;appearance:none}
-.bk__date:focus-within{box-shadow:inset 0 0 0 2px var(--ink)}
-.bk .stepper{flex:none;background:#F0EEEB}.bk .stepper button{width:38px;height:38px}.bk .stepper__val,.bk .stepper__val input{font-size:16px}
-.bk__place{display:block}.bk__place span{display:block;margin-bottom:8px;font-size:16px;font-weight:600}
-.bk__place input{width:100%;min-width:0;height:56px;padding:0 18px;border:0;border-radius:16px;background:#F0EEEB;font:inherit;font-size:16px;font-weight:500;color:var(--ink)}
-.bk__place input::placeholder{color:#77736d;opacity:1}.bk__place input:focus{outline:0;box-shadow:inset 0 0 0 2px var(--ink)}
 .bk__total{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding-top:18px;border-top:1px solid var(--line);font-size:16px;font-weight:600}
 .bk__total b{font-size:30px;font-weight:800;line-height:1.1;letter-spacing:-.02em;white-space:nowrap}
-.bk .modal__send .btn{min-height:56px;padding:0 10px;border-radius:18px;font-size:16px}
 .bk .modal__note{margin:-6px 0 0;text-align:center}
 @media (max-width:820px){   /* телефон и узкий планшет: байк — короткой карточкой под заголовком */
   .modal__box.bk{display:flex;flex-direction:column;gap:16px;max-width:520px;padding:22px 20px}
@@ -1497,8 +1488,34 @@ input[type=range]{--stop:calc(11px + var(--k,.1)*(100% - 22px));background:linea
   .bk__change{position:relative;right:auto;bottom:auto;flex:none}
 }
 @media (max-width:680px){.modal__box.bk{border-radius:28px 28px 0 0;max-height:94vh;max-height:94dvh;padding-bottom:calc(20px + env(safe-area-inset-bottom))}}
-@media (max-width:374px){.modal__box.bk{gap:13px;padding:18px 16px}.bk__bike{gap:8px;padding-right:12px}.bk__img,.bk__bike.is-photo .bk__img{width:76px;height:58px}.bk__name b{font-size:16px}.bk__date{padding:11px 14px}.bk__total b{font-size:26px}.bk__place input{height:52px}}
-@media (max-width:680px) and (max-height:700px){.modal__box.bk{gap:10px;padding:14px 16px 12px}.bk .modal__title{font-size:24px}.bk .modal__x{width:36px;height:36px}.bk__bike{padding:6px 12px 6px 6px}.bk__img,.bk__bike.is-photo .bk__img{width:66px;height:48px}.bk .stepper button{width:34px;height:34px}.bk__date{padding:9px 14px}.bk__place span{margin-bottom:5px}.bk__place input{height:46px}.bk__total{padding-top:10px}.bk .modal__send .btn{min-height:50px}.bk .modal__note{margin-top:-2px}}
-@media (max-width:680px) and (max-height:590px){.modal__box.bk{gap:7px;padding:10px 16px 8px;max-height:98vh;max-height:98dvh}.bk__place input{height:42px}.bk .modal__send .btn{min-height:46px}.bk__total b{font-size:24px}}
+@media (max-width:374px){.modal__box.bk{gap:13px;padding:18px 16px}.bk__bike{gap:8px;padding-right:12px}.bk__img,.bk__bike.is-photo .bk__img{width:76px;height:58px}.bk__name b{font-size:16px}.bk__total b{font-size:26px}}
 @media (max-width:820px){.modal__box .bk__bike{padding-right:26px}}
 @media (max-width:374px){.modal__box .bk__bike{padding-right:20px}}
+/* поля окна: плашки одной высоты, подпись внутри; ниже выбор мессенджера и одна кнопка */
+.bk__two,.bk__via{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.bk__t{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:66px;padding:10px 18px;border-radius:18px;background:#F0EEEB;cursor:pointer}
+.bk .bk__t small{margin:0;line-height:1.35}.bk__t b{font-size:17px;font-weight:800;line-height:1.35;white-space:nowrap}
+.bk__date input{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;opacity:0;cursor:pointer;font-size:16px;-webkit-appearance:none;appearance:none}
+.bk__t:not(.bk__days):focus-within{box-shadow:inset 0 0 0 2px var(--ink)}
+@media (hover:hover){.bk__date:hover{background:#E6E3DE}}
+.bk__days{flex-direction:row;align-items:center;justify-content:space-between;padding:10px;cursor:default}
+.bk__days button{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:var(--ink);color:#fff;font-size:22px;font-weight:700;line-height:1;display:grid;place-items:center;cursor:pointer;transition:background .2s,opacity .2s}
+.bk__days button:hover:not(:disabled){background:#444}.bk__days button:disabled{opacity:.35;cursor:default}
+.bk__days label{flex:1;text-align:center;cursor:text}.bk__days label span{display:flex;align-items:baseline;justify-content:center;gap:3px}
+.bk__days input{width:1ch;padding:0;border:0;background:transparent;text-align:center;font:800 17px/1.35 var(--body);color:var(--ink);-moz-appearance:textfield;appearance:textfield}
+.bk__days input::-webkit-inner-spin-button,.bk__days input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.bk__days input:focus{outline:0;box-shadow:0 2px 0 var(--ink)}
+.bk__place input{width:100%;min-width:0;padding:0;border:0;background:transparent;font:500 16px/1.4 var(--body);color:var(--ink);text-overflow:ellipsis}
+.bk__place input:focus{outline:0}.bk__place input::placeholder{color:#77736d;opacity:1}
+.bk__total{padding-top:14px;margin-top:2px}
+.bk__m{position:relative;cursor:pointer}.bk__m input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.bk__m span{display:flex;align-items:center;justify-content:center;gap:9px;height:54px;border-radius:18px;background:#F0EEEB;font-size:16px;font-weight:700}
+.bk__m i{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff}.bk__m i svg{width:16px;height:16px}
+.bk__m--tg i{background:#229ED9}.bk__m--wa i{background:#1FAB61}
+.bk__m input:checked+span{background:#fff;box-shadow:inset 0 0 0 2px var(--ink)}.bk__m input:focus-visible+span{outline:2px solid var(--ink);outline-offset:3px}
+.bk__go{width:100%;min-height:58px;border-radius:18px;font-size:17px}.bk .modal__note{margin:0}
+@media (max-width:820px){.modal__box.bk{gap:12px}}
+@media (max-width:374px){.bk__t{padding:9px 14px}.bk__days{padding:8px}.bk__t b,.bk__days input{font-size:16px}.bk__two,.bk__via{gap:8px}}
+@media (max-width:680px) and (max-height:760px){.modal__box.bk{gap:9px;padding:14px 18px 12px}.bk .modal__title{font-size:24px}.bk .modal__x{width:36px;height:36px}.modal__box .bk__bike{padding-top:6px;padding-bottom:6px;padding-left:8px}.bk__img,.bk__bike.is-photo .bk__img{width:72px;height:52px}.bk__t{min-height:58px;padding-top:6px;padding-bottom:6px}.bk__days button{width:42px;height:42px}.bk__m span{height:48px}.bk__go{min-height:52px}.bk__total{padding-top:10px;margin:0}}
+@media (max-width:680px) and (max-height:655px){.modal__box.bk{gap:7px;padding:8px 16px;max-height:98vh;max-height:98dvh}.bk__img,.bk__bike.is-photo .bk__img{height:42px;width:62px}.bk__t{min-height:49px;padding-top:3px;padding-bottom:3px}.bk__days button{width:40px;height:40px}.bk__m span{height:42px}.bk__go{min-height:46px}.bk__total{padding-top:6px}.bk__total b{font-size:24px}}
+@media (min-width:821px) and (max-height:680px){.bk__form{gap:9px;padding-top:8px;padding-bottom:4px}.bk__t{min-height:58px;padding-top:6px;padding-bottom:6px}.bk__bike{min-height:0}.bk__m span{height:46px}.bk__go{min-height:50px}.bk__total{padding-top:8px;margin:0}}

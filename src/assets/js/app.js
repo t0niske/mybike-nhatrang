@@ -406,8 +406,12 @@
     el.days.style.width = String(n).length + 'ch';
     $('[data-bk-dword]', form).textContent = dayWord(n);
     $$('[data-bk-step]', form).forEach(function (s) { s.disabled = +s.dataset.bkStep < 0 ? n <= 1 : n >= MAX_DAYS; });
-    $('[data-bk-date]', form).textContent = WD[new Date(el.from.value).getUTCDay()] + ', ' + dayMonth(el.from.value);
-    $('[data-bk-back]', form).textContent = 'Возврат ' + dayMonth(plusDays(el.from.value, n));
+    el.back.min = plusDays(el.from.value, 1); el.back.max = plusDays(el.from.value, MAX_DAYS); el.back.value = plusDays(el.from.value, n);
+    $('[data-bk-dow]', form).textContent = 'Получение, ' + WD[new Date(el.from.value).getUTCDay()];
+    $('[data-bk-dow2]', form).textContent = 'Возврат, ' + WD[new Date(el.back.value).getUTCDay()];
+    $('[data-bk-date]', form).textContent = dayMonth(el.from.value);
+    $('[data-bk-back]', form).textContent = dayMonth(el.back.value);
+    $('[data-bk-app]', form).textContent = el.via.value === 'wa' ? 'WhatsApp' : 'Telegram';
     if (img.getAttribute('src') !== opt.dataset.img) img.src = opt.dataset.img;
     box.classList.toggle('is-photo', opt.dataset.ph !== undefined);
     word.textContent = opt.dataset.word; word.style.fontSize = opt.dataset.fs + 'cqi';
@@ -445,7 +449,9 @@
   if (form) {
     form.elements.bike.addEventListener('change', function () { bkUpdate(); });
     form.elements.from.addEventListener('change', function () { bkUpdate(); });
-    form.elements.from.addEventListener('click', function () { try { this.showPicker(); } catch (err) {} });   // на компьютере календарь открывается по клику в любое место
+    form.elements.back.addEventListener('change', function () { bkUpdate(diffDays(form.elements.from.value, this.value) || (this.value ? 1 : undefined)); });   // срок по дате возврата
+    ['from', 'back'].forEach(function (k) { form.elements[k].addEventListener('click', function () { try { this.showPicker(); } catch (err) {} }); });   // на компьютере календарь открывается по клику в любое место
+    $$('[name="via"]', form).forEach(function (r) { r.addEventListener('change', function () { bkUpdate(); }); });
     form.elements.days.addEventListener('focus', function () { this.select(); });
     form.elements.days.addEventListener('input', function () { var v = +this.value; if (v >= 1) { bk.days = Math.min(MAX_DAYS, Math.round(v)); bkUpdate(); } });
     form.elements.days.addEventListener('change', function () { bkUpdate(+this.value); });
@@ -453,8 +459,7 @@
     form.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.matches('input')) { e.preventDefault(); e.target.blur(); } });   // Enter в поле не отправляет заявку
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      var via = (e.submitter && e.submitter.value) || 'tg';
-      var el = form.elements, opt = el.bike.selectedOptions[0];
+      var el = form.elements, via = el.via.value || 'tg', opt = el.bike.selectedOptions[0];
       bkUpdate();
       var d = bk.days, back = plusDays(el.from.value, d), place = el.place.value.trim();
       var name = opt.dataset.name, total = cost(data(opt), d);
@@ -473,7 +478,7 @@
           if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(msg).then(copied, function () {});
         } catch (err) {}
       }
-      goal('booking_sent');
+      goal('book_' + via); goal('booking_sent');
       T.lead({ bike_id: el.bike.value, date_from: el.from.value, date_to: back, days: d, total: Math.round(total), price_final: Math.round(total), name: null, contact: null, place: place || null, via: via, history: [{ ts: new Date().toISOString(), who: 'сайт', text: 'Заявка с сайта' }] });
       T.ev('lead', { bike_id: el.bike.value, data: { via: via, days: d, total: Math.round(total) } });
       window.open(url, '_blank', 'noopener');

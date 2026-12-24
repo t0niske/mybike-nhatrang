@@ -356,15 +356,19 @@ sub booking_modal {
     </div>
     <div class="bk__form">
       <div class="bk__hd"><p class="modal__title" id="booking-title">Бронирование</p><button class="modal__x" type="button" aria-label="Закрыть" data-close>${\ icon('close')}</button></div>
-      <div class="bk__row"><span>Получение</span><label class="bk__date"><span data-bk-date></span><input type="date" name="from" required aria-label="Дата получения"></label></div>
-      <div class="bk__row"><span>Срок аренды<small data-bk-back></small></span><div class="stepper"><button type="button" data-bk-step="-1" aria-label="Меньше дней">−</button><label class="stepper__val"><input type="number" inputmode="numeric" min="1" max="$MAX_DAYS" name="days" value="$CARD_DAYS" aria-label="Срок аренды, дней"><span data-bk-dword>дней</span></label><button type="button" data-bk-step="1" aria-label="Больше дней">+</button></div></div>
-      <label class="bk__place"><span>Куда привезти</span><input type="text" name="place" placeholder="Адрес или название места" autocomplete="street-address" enterkeyhint="done"></label>
-      <div class="bk__total" aria-live="polite"><span><span data-bk-label></span><small data-bk-rub></small></span><b data-bk-sum></b></div>
-      <div class="modal__send">
-        <button class="btn btn--tg" type="submit" name="via" value="tg" data-goal="book_tg" aria-label="Отправить заявку в Telegram">${\ icon('telegram')} Telegram</button>
-        <button class="btn btn--wa" type="submit" name="via" value="wa" data-goal="book_wa" aria-label="Отправить заявку в WhatsApp">${\ icon('whatsapp')} WhatsApp</button>
+      <div class="bk__two">
+        <label class="bk__t bk__date"><small data-bk-dow></small><b data-bk-date></b><input type="date" name="from" required aria-label="Дата получения"></label>
+        <label class="bk__t bk__date"><small data-bk-dow2></small><b data-bk-back></b><input type="date" name="back" required aria-label="Дата возврата"></label>
       </div>
-      <p class="modal__note">Откроется чат с готовой заявкой, без предоплаты</p>
+      <div class="bk__t bk__days"><button type="button" data-bk-step="-1" aria-label="Меньше дней">−</button><label><small>Срок аренды</small><span><input type="number" inputmode="numeric" min="1" max="$MAX_DAYS" name="days" value="$CARD_DAYS" aria-label="Срок аренды, дней"><b data-bk-dword>дней</b></span></label><button type="button" data-bk-step="1" aria-label="Больше дней">+</button></div>
+      <label class="bk__t bk__place"><small>Куда привезти</small><input type="text" name="place" placeholder="Адрес или название места" autocomplete="street-address" enterkeyhint="done"></label>
+      <div class="bk__total" aria-live="polite"><span><span data-bk-label></span><small data-bk-rub></small></span><b data-bk-sum></b></div>
+      <div class="bk__via" role="radiogroup" aria-label="Где продолжить общение">
+        <label class="bk__m bk__m--tg"><input type="radio" name="via" value="tg" checked><span><i>${\ icon('telegram')}</i>Telegram</span></label>
+        <label class="bk__m bk__m--wa"><input type="radio" name="via" value="wa"><span><i>${\ icon('whatsapp')}</i>WhatsApp</span></label>
+      </div>
+      <button class="btn btn--orange bk__go" type="submit">Забронировать</button>
+      <p class="modal__note">Откроется <span data-bk-app>Telegram</span>, останется нажать «Отправить»</p>
     </div>
   </form>
 </div>
