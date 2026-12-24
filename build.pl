@@ -328,33 +328,44 @@ sub footer_html {
 H
 }
 
+# крупное название модели без марки и размер шрифта, при котором строка занимает всю рамку
+sub ghost_word {
+  my $b = shift;
+  (my $word = $b->{name}) =~ s/^\Q$b->{brand}\E\s+//; $word = uc $word;
+  my %em; @em{split //, 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 '} = (.551,.588,.563,.586,.447,.434,.582,.61,.301,.349,.567,.443,.704,.561,.586,.571,.586,.6,.514,.445,.588,.526,.697,.515,.493,.433,.55,.385,.514,.514,.524,.509,.538,.439,.521,.538,.256);   # ширины букв Oswald 700
+  my $em = 0; $em += ($em{$_} // .55) - .02 for split //, $word;
+  ($word, sprintf '%.1f', min(95 / $em, 33));
+}
+
 sub booking_modal {
   my @sorted = sort { $a->{p1} <=> $b->{p1} } @BIKES;
   my $opts = join '', map {
-    qq{<option value="$_->{slug}" data-p1="$_->{p1}" data-p7="$_->{p7}" data-pm="$_->{pm}">$_->{name} — от ${\ vnd($_->{p7})}/день</option>}
+    my ($word, $fs) = ghost_word($_);
+    my $ph = (photos($_))[0] eq 'placeholder.png' ? ' data-ph' : '';
+    qq{<option value="$_->{slug}" data-p1="$_->{p1}" data-p7="$_->{p7}" data-pm="$_->{pm}" data-name="${\ esc($_->{name})}" data-img="${\ img_url($_)}" data-word="$word" data-fs="$fs" data-sub="$_->{type}${\ (cc_label($_) =~ m{\d} ? q{ · } . cc_label($_) : q{})} · $_->{year}"$ph>$_->{name} — от ${\ vnd($_->{p7})}/день</option>}
   } @sorted;
   return <<"H";
 <div class="modal" id="booking" role="dialog" aria-modal="true" aria-labelledby="booking-title" hidden data-modal>
   <div class="modal__backdrop" data-close></div>
-  <form class="modal__box" data-booking-form novalidate>
-    <button class="modal__x" type="button" aria-label="Закрыть" data-close>${\ icon('close')}</button>
-    <p class="modal__title" id="booking-title">Бронирование байка</p>
-    <p class="modal__sub">Без предоплаты, оплата при получении</p>
-    <label class="field"><span>Байк</span><select name="bike" required>$opts</select></label>
-    <div class="field-row">
-      <label class="field"><span>Получение</span><input type="date" name="from" required></label>
-      <label class="field"><span>Возврат</span><input type="date" name="to" required></label>
+  <form class="modal__box bk" data-booking-form novalidate tabindex="-1">
+    <div class="bk__bike" data-bk-bike>
+      <span class="bk__word" aria-hidden="true" data-bk-word></span>
+      <img class="bk__img" alt="" width="900" height="600" data-bk-img>
+      <div class="bk__name"><b data-bk-name></b><span class="bk__sub" data-bk-sub></span><span class="bk__per" data-bk-per></span></div>
+      <label class="bk__change"><span>Сменить</span><select name="bike" required aria-label="Сменить байк">$opts</select></label>
     </div>
-    <label class="field"><span>Куда привезти</span><input type="text" name="place" placeholder="Адрес в Нячанге" autocomplete="street-address"></label>
-    <label class="field"><span>Ваше имя</span><input type="text" name="name" placeholder="Как к вам обращаться" autocomplete="given-name"></label>
-    <label class="field"><span>Telegram или телефон <small>(необязательно)</small></span><input type="text" name="contact" placeholder="\@username или +7…" autocomplete="tel"></label>
-    <div class="modal__total" data-modal-total></div>
-    <p class="modal__label">Куда отправить заявку</p>
-    <div class="modal__send">
-      <button class="btn btn--tg" type="submit" name="via" value="tg" data-goal="book_tg">${\ icon('telegram')} В Telegram</button>
-      <button class="btn btn--wa" type="submit" name="via" value="wa" data-goal="book_wa">${\ icon('whatsapp')} В WhatsApp</button>
+    <div class="bk__form">
+      <div class="bk__hd"><p class="modal__title" id="booking-title">Бронирование</p><button class="modal__x" type="button" aria-label="Закрыть" data-close>${\ icon('close')}</button></div>
+      <div class="bk__row"><span>Получение</span><label class="bk__date"><span data-bk-date></span><input type="date" name="from" required aria-label="Дата получения"></label></div>
+      <div class="bk__row"><span>Срок аренды<small data-bk-back></small></span><div class="stepper"><button type="button" data-bk-step="-1" aria-label="Меньше дней">−</button><label class="stepper__val"><input type="number" inputmode="numeric" min="1" max="$MAX_DAYS" name="days" value="$CARD_DAYS" aria-label="Срок аренды, дней"><span data-bk-dword>дней</span></label><button type="button" data-bk-step="1" aria-label="Больше дней">+</button></div></div>
+      <label class="bk__place"><span>Куда привезти</span><input type="text" name="place" placeholder="Адрес или название места" autocomplete="street-address" enterkeyhint="done"></label>
+      <div class="bk__total" aria-live="polite"><span><span data-bk-label></span><small data-bk-rub></small></span><b data-bk-sum></b></div>
+      <div class="modal__send">
+        <button class="btn btn--tg" type="submit" name="via" value="tg" data-goal="book_tg" aria-label="Отправить заявку в Telegram">${\ icon('telegram')} Telegram</button>
+        <button class="btn btn--wa" type="submit" name="via" value="wa" data-goal="book_wa" aria-label="Отправить заявку в WhatsApp">${\ icon('whatsapp')} WhatsApp</button>
+      </div>
+      <p class="modal__note">Откроется чат с готовой заявкой, без предоплаты</p>
     </div>
-    <p class="modal__note">Откроется чат с готовым текстом заявки — просто нажмите «Отправить».</p>
   </form>
 </div>
 <div class="toast" data-toast hidden></div>
@@ -1009,10 +1020,7 @@ sub build_bike {
   my $arrows = @ph > 1 ? qq{<button type="button" class="bp__nav bp__nav--prev" data-gal-step="-1" aria-label="Предыдущее фото">${\ icon('arrow')}</button><button type="button" class="bp__nav" data-gal-step="1" aria-label="Следующее фото">${\ icon('arrow')}</button>} : '';
   my $badges = ($b->{license} eq 'none' ? '<span class="badge badge--green">Без прав</span>' : '') . ($b->{popular} && $b->{rank} <= 2 ? '<span class="badge badge--orange">Хит</span>' : '') . ($b->{abs} ? '<span class="badge badge--ink">ABS</span>' : '');
   # крупное название модели за байком: размер подбирается по ширине букв, чтобы строка заняла всю рамку
-  (my $word = $b->{name}) =~ s/^\Q$b->{brand}\E\s+//; $word = uc $word;
-  my %em; @em{split //, 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 '} = (.551,.588,.563,.586,.447,.434,.582,.61,.301,.349,.567,.443,.704,.561,.586,.571,.586,.6,.514,.445,.588,.526,.697,.515,.493,.433,.55,.385,.514,.514,.524,.509,.538,.439,.521,.538,.256);   # ширины букв Oswald 700
-  my $em = 0; $em += ($em{$_} // .55) - .02 for split //, $word;
-  my $fs = sprintf '%.1f', min(95 / $em, 33);
+  my ($word, $fs) = ghost_word($b);
   my $empty = $ph[0] eq 'placeholder.png';   # своего фото ещё нет: общая заглушка без названия на фоне
   my $ghost = qq{<span class="bp__word" style="font-size:${fs}cqi" aria-hidden="true">$word</span>};
   my $facts = join '', map { "<div><dt>$_->[1]</dt><dd>$_->[0]</dd></div>" } grep { $_->[0] } (

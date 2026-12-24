@@ -341,7 +341,7 @@
     return d > 0 ? Math.min(d, 365) : 0;
   }
   function iso(d) { return d.toISOString().slice(0, 10); }
-  function addDays(n) { var d = new Date(); d.setDate(d.getDate() + n); return iso(d); }
+  function addDays(n) { var d = new Date(); return iso(new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate() + n))); }   // по местной дате: утром во Вьетнаме по UTC ещё вчера
 
   // ---------- поиск в hero ----------
   var search = $('[data-search]');
@@ -393,26 +393,39 @@
   var modal = $('[data-modal]'), form = $('[data-booking-form]'), toast = $('[data-toast]');
   var lastFocus;
   function showToast(msg) { toast.textContent = msg; toast.hidden = false; clearTimeout(toast._t); toast._t = setTimeout(function () { toast.hidden = true; }, 5000); }
-  function modalTotal() {
-    var opt = form.elements.bike.selectedOptions[0];
-    var d = diffDays(form.elements.from.value, form.elements.to.value);
-    var box = $('[data-modal-total]');
-    if (!opt || !d) { box.innerHTML = ''; return; }
-    var t = cost(data(opt), d);
-    box.innerHTML = 'Итого за ' + days(d) + ': <b>' + vnd(t) + '</b> <span class="muted">' + rub(t) + '</span>';
+  var WD = ['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'], MN = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
+  function dayMonth(s) { var d = new Date(s); return d.getUTCDate() + NB + MN[d.getUTCMonth()]; }
+  function plusDays(s, n) { var d = new Date(s); d.setUTCDate(d.getUTCDate() + n); return iso(d); }
+  var bk = { days: 7 };   // срок в окне бронирования; дата возврата считается от него
+  function bkUpdate(d) {
+    var el = form.elements, opt = el.bike.selectedOptions[0];
+    if (d !== undefined) bk.days = Math.max(1, Math.min(MAX_DAYS, Math.round(d) || 1));
+    if (!el.from.value || el.from.value < addDays(0)) el.from.value = addDays(1);
+    var n = bk.days, b = data(opt), t = cost(b, n), box = $('[data-bk-bike]', form), img = $('[data-bk-img]', form), word = $('[data-bk-word]', form);
+    if (document.activeElement !== el.days || d !== undefined) el.days.value = n;
+    el.days.style.width = String(n).length + 'ch';
+    $('[data-bk-dword]', form).textContent = dayWord(n);
+    $$('[data-bk-step]', form).forEach(function (s) { s.disabled = +s.dataset.bkStep < 0 ? n <= 1 : n >= MAX_DAYS; });
+    $('[data-bk-date]', form).textContent = WD[new Date(el.from.value).getUTCDay()] + ', ' + dayMonth(el.from.value);
+    $('[data-bk-back]', form).textContent = 'Возврат ' + dayMonth(plusDays(el.from.value, n));
+    if (img.getAttribute('src') !== opt.dataset.img) img.src = opt.dataset.img;
+    box.classList.toggle('is-photo', opt.dataset.ph !== undefined);
+    word.textContent = opt.dataset.word; word.style.fontSize = opt.dataset.fs + 'cqi';
+    $('[data-bk-name]', form).textContent = opt.dataset.name;
+    $('[data-bk-sub]', form).textContent = opt.dataset.sub;
+    $('[data-bk-per]', form).textContent = vnd(r100(rate(b, n))) + ' в день';
+    $('[data-bk-label]', form).textContent = 'Итого за ' + days(n);
+    $('[data-bk-rub]', form).textContent = rub(t);
+    $('[data-bk-sum]', form).textContent = vnd(t);
   }
   function openModal(slug, cardDays) {
     lastFocus = document.activeElement;
     if (slug) form.elements.bike.value = slug;
-    var pf2 = $('[data-pfrom]'), pt2 = $('[data-pto]'), sf = $('[data-from]'), st = $('[data-to]');
-    form.elements.from.value = (pf2 && pf2.value) || (sf && sf.value) || form.elements.from.value || addDays(1);
-    form.elements.to.value = (pt2 && pt2.value) || (st && st.value) || form.elements.to.value || addDays(4);
-    if (cardDays) { var to = new Date(form.elements.from.value); to.setDate(to.getDate() + cardDays); form.elements.to.value = iso(to); }   // срок из карточки
     form.elements.from.min = addDays(0);
     modal.hidden = false; document.body.style.overflow = 'hidden';
-    modalTotal();
+    bkUpdate(cardDays || bk.days);
     T.ev('book_open', { bike_id: form.elements.bike.value });
-    setTimeout(function () { form.elements.from.focus(); }, 50);
+    form.scrollTop = 0; form.focus({ preventScroll: true });   // не в поле: иначе на телефоне сразу выезжает клавиатура
   }
   function closeModal() { modal.hidden = true; document.body.style.overflow = ''; if (lastFocus) lastFocus.focus(); }
   document.addEventListener('click', function (e) {
@@ -420,22 +433,36 @@
     if (b) { var card = b.closest('[data-bike]'); e.preventDefault(); openModal(b.dataset.book, card && +card.dataset.days); }
     if (e.target.closest('[data-close]')) closeModal();
   });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modal && !modal.hidden) closeModal(); });
+  document.addEventListener('keydown', function (e) { 
+    if (!modal || modal.hidden) return;
+    if (e.key === 'Escape') closeModal();
+    if (e.key === 'Tab') {   // фокус не уходит на страницу под окном
+      var f = $$('button:not(:disabled),input,select', form), a = document.activeElement;
+      if (e.shiftKey && (a === f[0] || a === form)) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && a === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+    }
+  });
   if (form) {
-    ['change', 'input'].forEach(function (ev) { form.addEventListener(ev, modalTotal); });
+    form.elements.bike.addEventListener('change', function () { bkUpdate(); });
+    form.elements.from.addEventListener('change', function () { bkUpdate(); });
+    form.elements.from.addEventListener('click', function () { try { this.showPicker(); } catch (err) {} });   // на компьютере календарь открывается по клику в любое место
+    form.elements.days.addEventListener('focus', function () { this.select(); });
+    form.elements.days.addEventListener('input', function () { var v = +this.value; if (v >= 1) { bk.days = Math.min(MAX_DAYS, Math.round(v)); bkUpdate(); } });
+    form.elements.days.addEventListener('change', function () { bkUpdate(+this.value); });
+    form.addEventListener('click', function (e) { var s = e.target.closest('[data-bk-step]'); if (s) bkUpdate(bk.days + +s.dataset.bkStep); });
+    form.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.matches('input')) { e.preventDefault(); e.target.blur(); } });   // Enter в поле не отправляет заявку
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var via = (e.submitter && e.submitter.value) || 'tg';
       var el = form.elements, opt = el.bike.selectedOptions[0];
-      var d = diffDays(el.from.value, el.to.value);
-      if (!d) { showToast('Укажите даты получения и возврата'); el.to.focus(); return; }
-      var name = opt.textContent.split(' — ')[0], total = cost(data(opt), d);
+      bkUpdate();
+      var d = bk.days, back = plusDays(el.from.value, d), place = el.place.value.trim();
+      var name = opt.dataset.name, total = cost(data(opt), d);
       var msg = 'Здравствуйте! Хочу забронировать байк.\n' +
         '🛵 ' + name + '\n' +
-        '📅 ' + el.from.value.split('-').reverse().join('.') + ' — ' + el.to.value.split('-').reverse().join('.') + ' (' + d + ' дн.)\n' +
+        '📅 ' + el.from.value.split('-').reverse().join('.') + ' — ' + back.split('-').reverse().join('.') + ' (' + days(d).replace(NB, ' ') + ')\n' +
         '💰 ' + num(total) + ' ₫ (' + rub(total).replace(NB, ' ') + ')\n' +
-        (el.place.value ? '📍 ' + el.place.value + '\n' : '') +
-        (el.name.value ? '👤 ' + el.name.value + '\n' : '') +
+        (place ? '📍 ' + place + '\n' : '') +
         'Заявка с сайта ' + location.host;
       var url;
       if (via === 'wa') url = 'https://wa.me/' + CFG.wa + '?text=' + encodeURIComponent(msg);
@@ -447,7 +474,7 @@
         } catch (err) {}
       }
       goal('booking_sent');
-      T.lead({ bike_id: el.bike.value, date_from: el.from.value, date_to: el.to.value, days: d, total: Math.round(total), price_final: Math.round(total), name: el.name.value.trim() || null, contact: el.contact.value.trim() || null, place: el.place.value.trim() || null, via: via, history: [{ ts: new Date().toISOString(), who: 'сайт', text: 'Заявка с сайта' }] });
+      T.lead({ bike_id: el.bike.value, date_from: el.from.value, date_to: back, days: d, total: Math.round(total), price_final: Math.round(total), name: null, contact: null, place: place || null, via: via, history: [{ ts: new Date().toISOString(), who: 'сайт', text: 'Заявка с сайта' }] });
       T.ev('lead', { bike_id: el.bike.value, data: { via: via, days: d, total: Math.round(total) } });
       window.open(url, '_blank', 'noopener');
       closeModal();
