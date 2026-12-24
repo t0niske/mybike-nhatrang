@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="/mybike-nhatrang/assets/css/style.css?v=c825a58394">
+<link rel="stylesheet" href="/mybike-nhatrang/assets/css/style.css?v=407e0eb171">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://t0niske.github.io/mybike-nhatrang/#org","@type":["AutoRental","LocalBusiness"],"address":{"@type":"PostalAddress","addressCountry":"VN","addressLocality":"Nha Trang","addressRegion":"Khánh Hòa","streetAddress":"ул. Чан Фу"},"alternateName":"MYBIKE — аренда байков в Нячанге","areaServed":[{"@type":"Place","name":"Нячанг"},{"@type":"Place","name":"Камрань"},{"@type":"Place","name":"Кханьхоа"}],"currenciesAccepted":"VND, RUB, USD, USDT","description":"Аренда скутеров, мотоциклов и электроскутеров в Нячанге без залога паспорта. Бесплатная доставка по вашему адресу с первого дня аренды.","email":"hello@mybike-nhatrang.ru","geo":{"@type":"GeoCoordinates","latitude":12.2388,"longitude":109.1967},"image":"https://t0niske.github.io/mybike-nhatrang/assets/img/bikes/placeholder.png","knowsLanguage":["ru","en","vi"],"logo":"https://t0niske.github.io/mybike-nhatrang/assets/img/logo.svg","name":"MYBIKE","paymentAccepted":"Cash, Bank transfer, Cryptocurrency","priceRange":"100000–1300000 VND","sameAs":["https://t.me/mybike_nhatrang","https://vk.com/mybike_nhatrang"],"telephone":"+84000000000","url":"https://t0niske.github.io/mybike-nhatrang/"},{"@id":"https://t0niske.github.io/mybike-nhatrang/#site","@type":"WebSite","inLanguage":"ru","name":"MYBIKE","publisher":{"@id":"https://t0niske.github.io/mybike-nhatrang/#org"},"url":"https://t0niske.github.io/mybike-nhatrang/"},{"@id":"https://t0niske.github.io/mybike-nhatrang/arenda/yamaha-nmax-155/#product","@type":"Product","additionalProperty":[{"@type":"PropertyValue","name":"Объём двигателя","value":"155 см³"},{"@type":"PropertyValue","name":"Права","value":"Права A"},{"@type":"PropertyValue","name":"Год","value":2024}],"brand":{"@type":"Brand","name":"Yamaha"},"category":"Скутер","description":"Главный конкурент PCX: двухканальный ABS, VVA и комфортная посадка.","image":"https://t0niske.github.io/mybike-nhatrang/assets/img/bikes/placeholder.png","name":"Аренда Yamaha NMAX 155 в Нячанге","offers":{"@type":"AggregateOffer","availability":"https://schema.org/InStock","highPrice":260000,"lowPrice":126666,"offerCount":3,"priceCurrency":"VND","seller":{"@id":"https://t0niske.github.io/mybike-nhatrang/#org"},"url":"https://t0niske.github.io/mybike-nhatrang/arenda/yamaha-nmax-155/"},"sku":"yamaha-nmax-155"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","acceptedAnswer":{"@type":"Answer","text":"Нужны национальные права категории A и международное водительское удостоверение (МВУ). Нет прав? Посмотрите байки без прав."},"name":"Нужны ли права для аренды Yamaha NMAX 155?"},{"@type":"Question","acceptedAnswer":{"@type":"Answer","text":"При аренде на 1–6 дней — 260 000 ₫ в день, на 7–29 дней — 210 000 ₫ в день, на месяц — 3 800 000 ₫. Доставка, 2 шлема и дождевики включены."},"name":"Сколько стоит аренда Yamaha NMAX 155 в Нячанге?"},{"@type":"Question","acceptedAnswer":{"@type":"Answer","text":"Нет. Паспорт остаётся у вас — для договора нужно только фото паспорта со штампом о въезде."},"name":"Нужно ли оставлять паспорт в залог за Yamaha NMAX 155?"},{"@type":"Question","acceptedAnswer":{"@type":"Answer","text":"Да, Yamaha NMAX 155 двухместный, в комплекте два шлема."},"name":"Можно ли ездить на Yamaha NMAX 155 вдвоём?"},{"@type":"Question","acceptedAnswer":{"@type":"Answer","text":"Около 2,3 л/100 км, бак 7,1 л."},"name":"Какой расход топлива у Yamaha NMAX 155?"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://t0niske.github.io/mybike-nhatrang/","name":"Главная","position":1},{"@type":"ListItem","item":"https://t0niske.github.io/mybike-nhatrang/katalog/","name":"Каталог","position":2},{"@type":"ListItem","item":"https://t0niske.github.io/mybike-nhatrang/bajki-150-160cc/","name":"150–160cc","position":3},{"@type":"ListItem","item":"https://t0niske.github.io/mybike-nhatrang/arenda/yamaha-nmax-155/","name":"Yamaha NMAX 155","position":4}]}]}</script>
 
 </head>
@@ -235,20 +235,29 @@
         <label class="bk__t bk__date"><small data-bk-dow2></small><b data-bk-back></b><input type="date" name="back" required aria-label="Дата возврата"></label>
       </div>
       <div class="bk__t bk__days"><button type="button" data-bk-step="-1" aria-label="Меньше дней">−</button><label><small>Срок аренды</small><span><input type="number" inputmode="numeric" min="1" max="365" name="days" value="7" aria-label="Срок аренды, дней"><b data-bk-dword>дней</b></span></label><button type="button" data-bk-step="1" aria-label="Больше дней">+</button></div>
-      <label class="bk__t bk__place"><small>Куда привезти</small><input type="text" name="place" placeholder="Адрес или название места" autocomplete="street-address" enterkeyhint="done"></label>
-      <div class="bk__total" aria-live="polite"><span><span data-bk-label></span><small data-bk-rub></small></span><b data-bk-sum></b></div>
-      <div class="bk__via" role="radiogroup" aria-label="Где продолжить общение">
+      <label class="bk__t bk__place"><small>Куда привезти</small><input type="text" name="place" placeholder="Адрес или название места" maxlength="280" autocomplete="street-address" enterkeyhint="done"></label>
+      <p class="bk__ask" id="bk-ask">Где вам удобнее ответить</p>
+      <div class="bk__via" role="radiogroup" aria-labelledby="bk-ask">
         <label class="bk__m bk__m--tg"><input type="radio" name="via" value="tg" checked><span><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.8 15.6 9.6 19c.4 0 .6-.2.8-.4l2-1.9 4.1 3c.8.4 1.3.2 1.5-.7L20.9 5c.3-1.2-.4-1.6-1.2-1.3L2.9 10.2c-1.1.4-1.1 1.1-.2 1.4l4.3 1.3 9.9-6.3c.5-.3.9-.1.6.2z"/></svg></i>Telegram</span></label>
         <label class="bk__m bk__m--wa"><input type="radio" name="via" value="wa"><span><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 1.9 1.1 1 2 1.3 2.3 1.4.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></svg></i>WhatsApp</span></label>
       </div>
+      <label class="bk__t bk__place" data-bk-phone><small data-bk-phlabel>Номер телефона</small><input type="tel" name="contact" maxlength="60" autocomplete="tel" enterkeyhint="done" required></label>
+      <div class="bk__total" aria-live="polite"><span><span data-bk-label></span><small data-bk-rub></small></span><b data-bk-sum></b></div>
       <button class="btn btn--orange bk__go" type="submit">Забронировать</button>
-      <p class="modal__note">Откроется <span data-bk-app>Telegram</span>, останется нажать «Отправить»</p>
+      <p class="modal__note">Отправляя, вы соглашаетесь с <a href="/mybike-nhatrang/politika-konfidencialnosti/" target="_blank" rel="noopener">обработкой данных</a></p>
+      <div class="bk__done" data-bk-done role="status" hidden>
+        <i class="bk__ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></i>
+        <b data-bk-dtitle></b><p data-bk-dtext></p>
+        <div class="bk__sum" data-bk-dsum></div>
+        <a class="btn" target="_blank" rel="noopener" data-bk-chat></a>
+        <button class="bk__later" type="button" data-close>Закрыть</button>
+      </div>
     </div>
   </form>
 </div>
 <div class="toast" data-toast hidden></div>
 
 <script>window.MYBIKE={"base":"/mybike-nhatrang","rub":300,"sb":{"key":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxiY2dkdnVibXRiZXBmbXZnZ3Z4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI1ODgzMzUsImV4cCI6MjEwODE2NDMzNX0.-WQSEz0w_2JGjI95fzTeGNhIyJSpfOPYiGjIwUXJDjM","url":"https://lbcgdvubmtbepfmvggvx.supabase.co"},"tg":"mybike_nhatrang","wa":"84000000000"};</script>
-<script src="/mybike-nhatrang/assets/js/app.js?v=c825a58394" defer></script>
+<script src="/mybike-nhatrang/assets/js/app.js?v=407e0eb171" defer></script>
 </body>
 </html>

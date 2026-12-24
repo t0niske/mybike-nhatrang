@@ -361,14 +361,23 @@ sub booking_modal {
         <label class="bk__t bk__date"><small data-bk-dow2></small><b data-bk-back></b><input type="date" name="back" required aria-label="Дата возврата"></label>
       </div>
       <div class="bk__t bk__days"><button type="button" data-bk-step="-1" aria-label="Меньше дней">−</button><label><small>Срок аренды</small><span><input type="number" inputmode="numeric" min="1" max="$MAX_DAYS" name="days" value="$CARD_DAYS" aria-label="Срок аренды, дней"><b data-bk-dword>дней</b></span></label><button type="button" data-bk-step="1" aria-label="Больше дней">+</button></div>
-      <label class="bk__t bk__place"><small>Куда привезти</small><input type="text" name="place" placeholder="Адрес или название места" autocomplete="street-address" enterkeyhint="done"></label>
-      <div class="bk__total" aria-live="polite"><span><span data-bk-label></span><small data-bk-rub></small></span><b data-bk-sum></b></div>
-      <div class="bk__via" role="radiogroup" aria-label="Где продолжить общение">
+      <label class="bk__t bk__place"><small>Куда привезти</small><input type="text" name="place" placeholder="Адрес или название места" maxlength="280" autocomplete="street-address" enterkeyhint="done"></label>
+      <p class="bk__ask" id="bk-ask">Где вам удобнее ответить</p>
+      <div class="bk__via" role="radiogroup" aria-labelledby="bk-ask">
         <label class="bk__m bk__m--tg"><input type="radio" name="via" value="tg" checked><span><i>${\ icon('telegram')}</i>Telegram</span></label>
         <label class="bk__m bk__m--wa"><input type="radio" name="via" value="wa"><span><i>${\ icon('whatsapp')}</i>WhatsApp</span></label>
       </div>
+      <label class="bk__t bk__place" data-bk-phone><small data-bk-phlabel>Номер телефона</small><input type="tel" name="contact" maxlength="60" autocomplete="tel" enterkeyhint="done" required></label>
+      <div class="bk__total" aria-live="polite"><span><span data-bk-label></span><small data-bk-rub></small></span><b data-bk-sum></b></div>
       <button class="btn btn--orange bk__go" type="submit">Забронировать</button>
-      <p class="modal__note">Откроется <span data-bk-app>Telegram</span>, останется нажать «Отправить»</p>
+      <p class="modal__note">Отправляя, вы соглашаетесь с <a href="${\ u('/politika-konfidencialnosti/')}" target="_blank" rel="noopener">обработкой данных</a></p>
+      <div class="bk__done" data-bk-done role="status" hidden>
+        <i class="bk__ok">${\ icon('check')}</i>
+        <b data-bk-dtitle></b><p data-bk-dtext></p>
+        <div class="bk__sum" data-bk-dsum></div>
+        <a class="btn" target="_blank" rel="noopener" data-bk-chat></a>
+        <button class="bk__later" type="button" data-close>Закрыть</button>
+      </div>
     </div>
   </form>
 </div>

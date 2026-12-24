@@ -42,11 +42,12 @@
     var base = CFG.base || '', path = location.pathname.indexOf(base) === 0 ? location.pathname.slice(base.length) || '/' : location.pathname;
     function send(table, row) {
       if (CFG.sb) {
-        fetch(CFG.sb.url + '/rest/v1/' + table, { method: 'POST', keepalive: true, headers: { apikey: CFG.sb.key, Authorization: 'Bearer ' + CFG.sb.key, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify(row) }).catch(function () {});
+        return fetch(CFG.sb.url + '/rest/v1/' + table, { method: 'POST', keepalive: true, headers: { apikey: CFG.sb.key, Authorization: 'Bearer ' + CFG.sb.key, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify(row) }).then(function (r) { return r.ok; }, function () { return false; });
       } else {
         var k = table === 'leads' ? 'mybike_site_leads' : 'mybike_site_events', a = store(k, []);
         a.push(row); if (a.length > 3000) a = a.slice(-3000);
         try { localStorage.setItem(k, JSON.stringify(a)); } catch (e) {}
+        return Promise.resolve(false);
       }
     }
     return {
@@ -55,7 +56,7 @@
         send('events', Object.assign({ ts: new Date().toISOString(), sid: sid, type: type, path: path, bike_id: null, source: src.source, medium: src.medium, campaign: src.campaign || '', referrer: src.referrer || '', device: dev, data: null }, extra || {}));
       },
       lead: function (row) {
-        send('leads', Object.assign({ created_at: new Date().toISOString(), status: 'new', sid: sid, source: src.source, medium: src.medium, campaign: src.campaign || '', referrer: src.referrer || '', page: path, device: dev }, row));
+        return send('leads', Object.assign({ created_at: new Date().toISOString(), status: 'new', sid: sid, source: src.source, medium: src.medium, campaign: src.campaign || '', referrer: src.referrer || '', page: path, device: dev }, row));
       },
     };
   })();
@@ -411,7 +412,10 @@
     $('[data-bk-dow2]', form).textContent = 'Возврат, ' + WD[new Date(el.back.value).getUTCDay()];
     $('[data-bk-date]', form).textContent = dayMonth(el.from.value);
     $('[data-bk-back]', form).textContent = dayMonth(el.back.value);
-    $('[data-bk-app]', form).textContent = el.via.value === 'wa' ? 'WhatsApp' : 'Telegram';
+    var tg = el.via.value !== 'wa';   // в Telegram можно ответить и по нику
+    $('[data-bk-phlabel]', form).textContent = tg ? 'Телефон или ник в Telegram' : 'Номер телефона в WhatsApp';
+    el.contact.placeholder = tg ? '+7 900 000-00-00 или @nick' : '+7 900 000-00-00';
+    el.contact.inputMode = tg ? 'text' : 'tel';
     if (img.getAttribute('src') !== opt.dataset.img) img.src = opt.dataset.img;
     box.classList.toggle('is-photo', opt.dataset.ph !== undefined);
     word.textContent = opt.dataset.word; word.style.fontSize = opt.dataset.fs + 'cqi';
@@ -422,8 +426,36 @@
     $('[data-bk-rub]', form).textContent = rub(t);
     $('[data-bk-sum]', form).textContent = vnd(t);
   }
+  // телефон → +цифры (8 900… → +7 900…, вьетнамский 0… → +84…), ник → @nick; пусто, если не похоже ни на то ни на другое
+  function cleanContact(v, tg) {
+    v = v.trim();
+    var nick = v.replace(/^(https?:\/\/)?t\.me\//i, '').replace(/^@/, '');
+    if (tg && /^[a-z]\w{3,31}$/i.test(nick)) return '@' + nick;
+    if (/[^\d\s()+.\-]/.test(v)) return '';
+    var d = v.replace(/\D/g, '');
+    if (v[0] !== '+') {
+      if (d.length === 11 && d[0] === '8') d = '7' + d.slice(1);
+      else if (d.length === 10 && d[0] === '9') d = '7' + d;
+      else if (d.length === 10 && d[0] === '0') d = '84' + d.slice(1);
+    }
+    return d.length >= 10 && d.length <= 15 ? '+' + d : '';
+  }
+  function bkError(on) { $('[data-bk-phone]', form).classList.toggle('is-bad', on); form.elements.contact.setAttribute('aria-invalid', on); }
+  function bkBusy(on) { var g = $('.bk__go', form); g.disabled = on; g.textContent = on ? 'Отправляем' : 'Забронировать'; }
+  // последний экран: заявка дошла либо (база недоступна) её остаётся отправить готовым сообщением
+  function bkDone(ok, via, chat, contact, sum, url) {
+    var app = via === 'wa' ? 'WhatsApp' : 'Telegram', our = chat === 'wa' ? 'WhatsApp' : 'Telegram', a = $('[data-bk-chat]', form);
+    $('[data-bk-dtitle]', form).textContent = ok ? 'Заявка отправлена' : 'Остался один шаг';
+    $('[data-bk-dtext]', form).textContent = ok ? 'Напишем вам в ' + app + ' на ' + contact + ' и подтвердим бронь' : 'Заявка уже написана, отправьте её нам в ' + our + (our === app ? '' : ', а ответим в ' + app);
+    $('[data-bk-dsum]', form).textContent = sum;
+    a.href = url; a.className = 'btn ' + (chat === 'wa' ? 'btn--wa' : 'btn--tg');
+    a.textContent = ok ? 'Написать нам в ' + our : 'Отправить в ' + our;
+    form.classList.toggle('is-sent', ok); form.classList.add('is-done');
+    var done = $('[data-bk-done]', form); done.hidden = false; form.scrollTop = 0; form.focus({ preventScroll: true });
+  }
   function openModal(slug, cardDays) {
     lastFocus = document.activeElement;
+    form.classList.remove('is-done', 'is-sent'); $('[data-bk-done]', form).hidden = true; bkBusy(false); bkError(false);
     if (slug) form.elements.bike.value = slug;
     form.elements.from.min = addDays(0);
     modal.hidden = false; document.body.style.overflow = 'hidden';
@@ -441,7 +473,7 @@
     if (!modal || modal.hidden) return;
     if (e.key === 'Escape') closeModal();
     if (e.key === 'Tab') {   // фокус не уходит на страницу под окном
-      var f = $$('button:not(:disabled),input,select', form), a = document.activeElement;
+      var f = $$('a[href],button:not(:disabled),input,select', form).filter(function (x) { return x.getClientRects().length; }), a = document.activeElement;
       if (e.shiftKey && (a === f[0] || a === form)) { e.preventDefault(); f[f.length - 1].focus(); }
       else if (!e.shiftKey && a === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
     }
@@ -451,7 +483,12 @@
     form.elements.from.addEventListener('change', function () { bkUpdate(); });
     form.elements.back.addEventListener('change', function () { bkUpdate(diffDays(form.elements.from.value, this.value) || (this.value ? 1 : undefined)); });   // срок по дате возврата
     ['from', 'back'].forEach(function (k) { form.elements[k].addEventListener('click', function () { try { this.showPicker(); } catch (err) {} }); });   // на компьютере календарь открывается по клику в любое место
-    $$('[name="via"]', form).forEach(function (r) { r.addEventListener('change', function () { bkUpdate(); }); });
+    $$('[name="via"]', form).forEach(function (r) { r.addEventListener('change', function () { bkUpdate(); bkError(false); }); });
+    form.elements.contact.addEventListener('input', function () { bkError(false); });
+    $('[data-bk-chat]', form).addEventListener('click', function () {   // Telegram не всегда подставляет текст, поэтому он ещё и в буфере
+      if (bk.msg && /t\.me/.test(this.href)) try { navigator.clipboard.writeText(bk.msg).then(function () { showToast('Текст заявки скопирован — если он не подставился, вставьте его в чат'); }, function () {}); } catch (err) {}
+      goal('book_chat');
+    });
     form.elements.days.addEventListener('focus', function () { this.select(); });
     form.elements.days.addEventListener('input', function () { var v = +this.value; if (v >= 1) { bk.days = Math.min(MAX_DAYS, Math.round(v)); bkUpdate(); } });
     form.elements.days.addEventListener('change', function () { bkUpdate(+this.value); });
@@ -461,6 +498,8 @@
       e.preventDefault();
       var el = form.elements, via = el.via.value || 'tg', opt = el.bike.selectedOptions[0];
       bkUpdate();
+      var contact = cleanContact(el.contact.value, via === 'tg');
+      if (!contact) { bkError(true); showToast(via === 'tg' ? 'Укажите телефон или ник в Telegram, чтобы мы могли ответить' : 'Укажите номер телефона с кодом страны, чтобы мы могли ответить'); el.contact.focus(); return; }
       var d = bk.days, back = plusDays(el.from.value, d), place = el.place.value.trim();
       var name = opt.dataset.name, total = cost(data(opt), d);
       var msg = 'Здравствуйте! Хочу забронировать байк.\n' +
@@ -468,21 +507,19 @@
         '📅 ' + el.from.value.split('-').reverse().join('.') + ' — ' + back.split('-').reverse().join('.') + ' (' + days(d).replace(NB, ' ') + ')\n' +
         '💰 ' + num(total) + ' ₫ (' + rub(total).replace(NB, ' ') + ')\n' +
         (place ? '📍 ' + place + '\n' : '') +
+        '✉️ Ответить в ' + (via === 'wa' ? 'WhatsApp' : 'Telegram') + ': ' + contact + '\n' +
         'Заявка с сайта ' + location.host;
-      var url;
-      if (via === 'wa') url = 'https://wa.me/' + CFG.wa + '?text=' + encodeURIComponent(msg);
-      else {
-        url = 'https://t.me/' + CFG.tg + '?text=' + encodeURIComponent(msg);
-        var copied = function () { showToast('Текст заявки скопирован — если он не подставился, вставьте его в чат'); };
-        try {
-          if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(msg).then(copied, function () {});
-        } catch (err) {}
-      }
+      var chat = via === 'wa' && !/0{6}/.test(CFG.wa) ? 'wa' : 'tg';   // пока вместо номера WhatsApp заглушка, чат открывается в Telegram
+      var url = (chat === 'wa' ? 'https://wa.me/' + CFG.wa : 'https://t.me/' + CFG.tg) + '?text=' + encodeURIComponent(msg);
+      bk.msg = msg;
       goal('book_' + via); goal('booking_sent');
-      T.lead({ bike_id: el.bike.value, date_from: el.from.value, date_to: back, days: d, total: Math.round(total), price_final: Math.round(total), name: null, contact: null, place: place || null, via: via, history: [{ ts: new Date().toISOString(), who: 'сайт', text: 'Заявка с сайта' }] });
+      bkBusy(true);
+      var saved = T.lead({ bike_id: el.bike.value, date_from: el.from.value, date_to: back, days: d, total: Math.round(total), price_final: Math.round(total), name: null, contact: contact, place: place || null, via: via, history: [{ ts: new Date().toISOString(), who: 'сайт', text: 'Заявка с сайта' }] });
       T.ev('lead', { bike_id: el.bike.value, data: { via: via, days: d, total: Math.round(total) } });
-      window.open(url, '_blank', 'noopener');
-      closeModal();
+      var late = new Promise(function (r) { setTimeout(function () { r(false); }, 7000); });   // база молчит — не держим человека
+      Promise.race([saved, late]).then(function (ok) {
+        bkDone(ok === true, via, chat, contact, name + '\n' + dayMonth(el.from.value) + ' — ' + dayMonth(back) + ', ' + vnd(total), url);
+      });
     });
   }
 })();
