@@ -375,10 +375,10 @@ sub booking_modal {
           <label class="bk__m bk__m--wa"><input type="radio" name="via" value="wa"><span>${\ icon('whatsapp')}WhatsApp</span></label>
         </div>
         <input class="bk__in" type="tel" name="contact" maxlength="60" autocomplete="tel" enterkeyhint="done" required>
+        <label class="bk__self bk__agree"><input type="checkbox" name="agree" required><i>${\ icon('check')}</i><span>Даю <a href="${\ u('/politika-konfidencialnosti/')}#soglasie" target="_blank" rel="noopener">согласие на обработку персональных данных</a> по <a href="${\ u('/politika-konfidencialnosti/')}" target="_blank" rel="noopener">политике конфиденциальности</a></span></label>
       </div>
       <div class="bk__total" aria-live="polite"><span><span data-bk-label></span><small data-bk-range></small></span><b data-bk-sum></b></div>
       <button class="btn btn--orange bk__go" type="submit">Дальше</button>
-      <p class="modal__note" data-bk-note hidden>Отправляя, вы соглашаетесь с <a href="${\ u('/politika-konfidencialnosti/')}" target="_blank" rel="noopener">обработкой данных</a></p>
       <div class="bk__done" data-bk-done role="status" hidden>
         <i class="bk__ok">${\ icon('check')}</i>
         <b data-bk-dtitle></b><p data-bk-dtext></p>

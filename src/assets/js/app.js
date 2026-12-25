@@ -446,7 +446,6 @@
     bk.step = n; form.dataset.step = n;
     $$('[data-bk-pane]', form).forEach(function (p) { p.hidden = +p.dataset.bkPane !== n; });
     $$('.bk__prog li', form).forEach(function (li, i) { li.classList.toggle('is-on', i < n); if (i === n - 1) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current'); });
-    $('[data-bk-note]', form).hidden = n !== 3;
     $('.bk__go', form).textContent = n === 3 ? 'Забронировать' : 'Дальше';
     form.scrollTop = 0;
     if (quiet) return;
@@ -470,6 +469,7 @@
     return d.length >= 10 && d.length <= 15 ? '+' + d : '';
   }
   function bkError(on) { var c = form.elements.contact; c.classList.toggle('is-bad', on); c.setAttribute('aria-invalid', on); }
+  function bkAgree(bad) { var a = form.elements.agree; a.parentNode.classList.toggle('is-bad', bad); a.setAttribute('aria-invalid', bad); }
   function bkBusy(on) { var g = $('.bk__go', form); g.disabled = on; if (on) g.textContent = 'Отправляем'; }
   // последний экран: заявка дошла либо (база недоступна) её остаётся отправить готовым сообщением
   function bkDone(ok, via, chat, contact, sum, url) {
@@ -484,7 +484,7 @@
   }
   function openModal(slug, cardDays) {
     lastFocus = document.activeElement;
-    form.classList.remove('is-done', 'is-sent'); $('[data-bk-done]', form).hidden = true; bkBusy(false); bkError(false);
+    form.classList.remove('is-done', 'is-sent'); $('[data-bk-done]', form).hidden = true; bkBusy(false); bkError(false); bkAgree(false);
     if (slug) form.elements.bike.value = slug;
     modal.hidden = false; document.body.style.overflow = 'hidden';
     bk.pick = false; bkUpdate(cardDays || bk.days);
@@ -529,6 +529,7 @@
     });
     $$('[name="via"]', form).forEach(function (r) { r.addEventListener('change', function () { bkUpdate(); bkError(false); }); });
     form.elements.contact.addEventListener('input', function () { bkError(false); });
+    form.elements.agree.addEventListener('change', function () { bkAgree(false); });
     $('[data-bk-chat]', form).addEventListener('click', function () {   // Telegram не всегда подставляет текст, поэтому он ещё и в буфере
       if (bk.msg && /t\.me/.test(this.href)) try { navigator.clipboard.writeText(bk.msg).then(function () { showToast('Текст заявки скопирован — если он не подставился, вставьте его в чат'); }, function () {}); } catch (err) {}
       goal('book_chat');
@@ -542,6 +543,8 @@
       bkUpdate();
       var contact = cleanContact(el.contact.value, via === 'tg');
       if (!contact) { bkError(true); showToast(via === 'tg' ? 'Укажите телефон или ник в Telegram, чтобы мы могли ответить' : 'Укажите номер телефона с кодом страны, чтобы мы могли ответить'); el.contact.focus(); return; }
+      bkError(false);
+      if (!el.agree.checked) { bkAgree(true); showToast('Отметьте согласие на обработку персональных данных'); el.agree.focus(); return; }
       var d = bk.days, back = plusDays(el.from.value, d), place = el.self.checked ? 'Заберу сам' : el.place.value.trim();
       var name = opt.dataset.name, total = cost(data(opt), d);
       var msg = 'Здравствуйте! Хочу забронировать байк.\n' +
@@ -556,7 +559,7 @@
       bk.msg = msg;
       goal('book_' + via); goal('booking_sent');
       bkBusy(true);
-      var saved = T.lead({ bike_id: el.bike.value, date_from: el.from.value, date_to: back, days: d, total: Math.round(total), price_final: Math.round(total), name: null, contact: contact, place: place || null, via: via, history: [{ ts: new Date().toISOString(), who: 'сайт', text: 'Заявка с сайта' }] });
+      var saved = T.lead({ bike_id: el.bike.value, date_from: el.from.value, date_to: back, days: d, total: Math.round(total), price_final: Math.round(total), name: null, contact: contact, place: place || null, via: via, history: [{ ts: new Date().toISOString(), who: 'сайт', text: 'Заявка с сайта, согласие на обработку персональных данных дано' }] });
       T.ev('lead', { bike_id: el.bike.value, data: { via: via, days: d, total: Math.round(total) } });
       var late = new Promise(function (r) { setTimeout(function () { r(false); }, 7000); });   // база молчит — не держим человека
       Promise.race([saved, late]).then(function (ok) {
