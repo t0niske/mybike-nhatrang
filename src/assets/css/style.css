@@ -1538,7 +1538,7 @@ input[type=range]{--stop:calc(11px + var(--k,.1)*(100% - 22px));background:linea
 @media (max-width:680px){.modal__box.bk{max-width:none;border-radius:28px 28px 0 0;max-height:96vh;max-height:96dvh;padding-bottom:calc(18px + env(safe-area-inset-bottom))}}
 @media (max-width:374px){.modal__box.bk{padding-left:16px;padding-right:16px}.bk__bike{left:16px;right:64px;gap:10px}.bk__h p{font-size:26px}.bk__total b{font-size:25px}.bk__cal i{width:42px;height:42px}.bk__m span{font-size:15px}}
 /* невысокие экраны: всё помещается без прокрутки */
-@media (max-height:680px){.bk__h{margin:14px 0 16px}.bk__cal button{height:40px}.bk__cal i{width:40px;height:40px}.bk__total{padding-top:14px}.modal__box.bk{--bh:52px}.bk__go{margin-top:10px}.bk__bike{min-height:0}}
+@media (max-height:600px){.bk__h{margin:14px 0 16px}.bk__cal button{height:40px}.bk__cal i{width:40px;height:40px}.bk__total{padding-top:14px}.modal__box.bk{--bh:52px}.bk__go{margin-top:10px}.bk__bike{min-height:0}}
 @media (max-height:580px){.bk__prog{margin-top:8px}.bk__h{margin:10px 0 14px}.bk__cal{row-gap:2px}.bk__cal button{height:36px}.bk__cal i{width:36px;height:36px}.bk__cal small{font-size:10px}.bk__total{padding-top:8px}.modal__box.bk{--bh:48px}.bk__go{margin-top:8px}}
 @media (max-width:820px) and (max-height:580px){.modal__box.bk{padding-top:10px;padding-bottom:12px}.bk__bike{top:10px}}
 /* последний экран */
