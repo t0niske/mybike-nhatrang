@@ -426,8 +426,8 @@
     el.contact.inputMode = tg ? 'text' : 'tel';
     if (self !== el.place.disabled) {   // «Заберу сам»: адрес не нужен, но введённый не теряем
       if (self) bk.place = el.place.value;
-      el.place.disabled = self; el.place.value = self ? '' : bk.place;
-      el.place.placeholder = self ? 'Напишем, где забрать байк' : 'Адрес или название места';
+      el.place.disabled = self; el.place.value = self ? el.place.dataset.pickup + '\nТочный адрес пришлём в переписке' : bk.place;
+      $('[data-bk-where]', form).textContent = self ? 'Где забрать байк' : 'Куда привезти байк';
     }
     if (img.getAttribute('src') !== opt.dataset.img) img.src = opt.dataset.img;
     box.classList.toggle('is-photo', opt.dataset.ph !== undefined);
@@ -440,17 +440,14 @@
     $('[data-bk-sum]', form).textContent = bk.pick ? '' : vnd(cost(b, n));
     $('.bk__go', form).disabled = bk.pick;
   }
-  // смена шага; высота окна меняется плавно, чтобы под полями не оставалось пустого места
+  // смена шага; высота окна у всех шагов одна
   function bkStep(n, quiet) {
-    var h0 = form.offsetHeight;
     bk.step = n; form.dataset.step = n;
     $$('[data-bk-pane]', form).forEach(function (p) { p.hidden = +p.dataset.bkPane !== n; });
     $$('.bk__prog li', form).forEach(function (li, i) { li.classList.toggle('is-on', i < n); if (i === n - 1) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current'); });
     $('.bk__go', form).textContent = n === 3 ? 'Забронировать' : 'Дальше';
     form.scrollTop = 0;
     if (quiet) return;
-    var h1 = form.offsetHeight;
-    if (h0 !== h1 && form.animate && !matchMedia('(prefers-reduced-motion:reduce)').matches) form.animate([{ height: h0 + 'px', overflow: 'hidden' }, { height: h1 + 'px', overflow: 'hidden' }], { duration: 220, easing: 'ease-out' });
     var pane = $('[data-bk-pane="' + n + '"]', form), field = $('.bk__in:not(:disabled)', pane);   // на телефоне в поле сами не встаём: клавиатура закроет окно
     (field && matchMedia('(hover:hover) and (pointer:fine)').matches ? field : $('.bk__h p', pane)).focus({ preventScroll: true });
   }
@@ -479,12 +476,13 @@
     $('[data-bk-dsum]', form).textContent = sum;
     a.href = url; a.className = 'btn ' + (chat === 'wa' ? 'btn--wa' : 'btn--tg');
     a.textContent = ok ? 'Написать нам в ' + our : 'Отправить в ' + our;
+    var body = $('.bk__form', form); body.style.minHeight = body.offsetHeight + 'px';   // последний экран той же высоты, что и шаги
     form.classList.toggle('is-sent', ok); form.classList.add('is-done');
     var done = $('[data-bk-done]', form); done.hidden = false; form.scrollTop = 0; form.focus({ preventScroll: true });
   }
   function openModal(slug, cardDays) {
     lastFocus = document.activeElement;
-    form.classList.remove('is-done', 'is-sent'); $('[data-bk-done]', form).hidden = true; bkBusy(false); bkError(false); bkAgree(false);
+    form.classList.remove('is-done', 'is-sent'); $('.bk__form', form).style.minHeight = ''; $('[data-bk-done]', form).hidden = true; bkBusy(false); bkError(false); bkAgree(false);
     if (slug) form.elements.bike.value = slug;
     modal.hidden = false; document.body.style.overflow = 'hidden';
     bk.pick = false; bkUpdate(cardDays || bk.days);
@@ -502,7 +500,7 @@
     if (!modal || modal.hidden) return;
     if (e.key === 'Escape') closeModal();
     if (e.key === 'Tab') {   // фокус не уходит на страницу под окном
-      var f = $$('a[href],button:not(:disabled),input,select', form).filter(function (x) { return x.getClientRects().length; }), a = document.activeElement;
+      var f = $$('a[href],button:not(:disabled),input,select,textarea', form).filter(function (x) { return x.getClientRects().length && getComputedStyle(x).visibility !== 'hidden'; }), a = document.activeElement;
       if (e.shiftKey && (a === f[0] || a === form)) { e.preventDefault(); f[f.length - 1].focus(); }
       else if (!e.shiftKey && a === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
     }
@@ -534,7 +532,7 @@
       if (bk.msg && /t\.me/.test(this.href)) try { navigator.clipboard.writeText(bk.msg).then(function () { showToast('Текст заявки скопирован — если он не подставился, вставьте его в чат'); }, function () {}); } catch (err) {}
       goal('book_chat');
     });
-    form.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.matches('input')) { e.preventDefault(); e.target.blur(); } });   // Enter в поле не отправляет заявку
+    form.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.matches('input,textarea')) { e.preventDefault(); e.target.blur(); } });   // Enter в поле не отправляет заявку
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       if (bk.pick) return;
@@ -545,7 +543,7 @@
       if (!contact) { bkError(true); showToast(via === 'tg' ? 'Укажите телефон или ник в Telegram, чтобы мы могли ответить' : 'Укажите номер телефона с кодом страны, чтобы мы могли ответить'); el.contact.focus(); return; }
       bkError(false);
       if (!el.agree.checked) { bkAgree(true); showToast('Отметьте согласие на обработку персональных данных'); el.agree.focus(); return; }
-      var d = bk.days, back = plusDays(el.from.value, d), place = el.self.checked ? 'Заберу сам' : el.place.value.trim();
+      var d = bk.days, back = plusDays(el.from.value, d), place = el.self.checked ? 'Заберу сам' : el.place.value.trim().replace(/\s*\n\s*/g, ', ');
       var name = opt.dataset.name, total = cost(data(opt), d);
       var msg = 'Здравствуйте! Хочу забронировать байк.\n' +
         '🛵 ' + name + '\n' +

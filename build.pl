@@ -357,6 +357,7 @@ sub booking_modal {
     <div class="bk__form">
       <div class="bk__hd"><button class="bk__i bk__back" type="button" aria-label="Назад" data-bk-prev>${\ icon('chev')}</button><p class="bk__cap" id="booking-title">Бронирование</p><button class="bk__i" type="button" aria-label="Закрыть" data-close>${\ icon('close')}</button></div>
       <ol class="bk__prog"><li>Даты</li><li>Адрес</li><li>Контакт</li></ol>
+      <div class="bk__panes">
       <div class="bk__pane" data-bk-pane="1">
         <div class="bk__h"><p tabindex="-1">Выберите даты</p><button class="bk__i bk__back" type="button" aria-label="Раньше" data-bk-page="-1">${\ icon('chev')}</button><button class="bk__i bk__fwd" type="button" aria-label="Позже" data-bk-page="1">${\ icon('chev')}</button></div>
         <div class="bk__wd" aria-hidden="true"><i>пн</i><i>вт</i><i>ср</i><i>чт</i><i>пт</i><i>сб</i><i>вс</i></div>
@@ -364,8 +365,8 @@ sub booking_modal {
         <input type="hidden" name="from">
       </div>
       <div class="bk__pane" data-bk-pane="2" hidden>
-        <div class="bk__h"><p tabindex="-1">Куда привезти байк</p></div>
-        <input class="bk__in" type="text" name="place" placeholder="Адрес или название места" aria-label="Адрес или название места" maxlength="280" autocomplete="street-address" enterkeyhint="done">
+        <div class="bk__h"><p tabindex="-1" data-bk-where>Куда привезти байк</p></div>
+        <textarea class="bk__in bk__in--big" name="place" placeholder="Адрес или название места" aria-label="Адрес или название места" maxlength="280" autocomplete="street-address" enterkeyhint="done" data-pickup="${\ esc($SITE{address} =~ s/^Вьетнам, //r)}"></textarea>
         <label class="bk__self"><input type="checkbox" name="self"><i>${\ icon('check')}</i><span>Заберу сам</span></label>
       </div>
       <div class="bk__pane" data-bk-pane="3" hidden>
@@ -376,6 +377,7 @@ sub booking_modal {
         </div>
         <input class="bk__in" type="tel" name="contact" maxlength="60" autocomplete="tel" enterkeyhint="done" required>
         <label class="bk__self bk__agree"><input type="checkbox" name="agree" required><i>${\ icon('check')}</i><span>Даю <a href="${\ u('/politika-konfidencialnosti/')}#soglasie" target="_blank" rel="noopener">согласие на обработку персональных данных</a> по <a href="${\ u('/politika-konfidencialnosti/')}" target="_blank" rel="noopener">политике конфиденциальности</a></span></label>
+      </div>
       </div>
       <div class="bk__total" aria-live="polite"><span><span data-bk-label></span><small data-bk-range></small></span><b data-bk-sum></b></div>
       <button class="btn btn--orange bk__go" type="submit">Дальше</button>
