@@ -355,22 +355,30 @@ sub booking_modal {
       <label class="bk__change"><span>Сменить</span><select name="bike" required aria-label="Сменить байк">$opts</select></label>
     </div>
     <div class="bk__form">
-      <div class="bk__hd"><p class="modal__title" id="booking-title">Бронирование</p><button class="modal__x" type="button" aria-label="Закрыть" data-close>${\ icon('close')}</button></div>
-      <div class="bk__two">
-        <label class="bk__t bk__date"><small data-bk-dow></small><b data-bk-date></b><input type="date" name="from" required aria-label="Дата получения"></label>
-        <label class="bk__t bk__date"><small data-bk-dow2></small><b data-bk-back></b><input type="date" name="back" required aria-label="Дата возврата"></label>
+      <div class="bk__hd"><button class="bk__i bk__back" type="button" aria-label="Назад" data-bk-prev>${\ icon('chev')}</button><p class="bk__cap" id="booking-title">Бронирование</p><button class="bk__i" type="button" aria-label="Закрыть" data-close>${\ icon('close')}</button></div>
+      <ol class="bk__prog"><li>Даты</li><li>Адрес</li><li>Контакт</li></ol>
+      <div class="bk__pane" data-bk-pane="1">
+        <div class="bk__h"><p tabindex="-1">Выберите даты</p><button class="bk__i bk__back" type="button" aria-label="Раньше" data-bk-page="-1">${\ icon('chev')}</button><button class="bk__i bk__fwd" type="button" aria-label="Позже" data-bk-page="1">${\ icon('chev')}</button></div>
+        <div class="bk__wd" aria-hidden="true"><i>пн</i><i>вт</i><i>ср</i><i>чт</i><i>пт</i><i>сб</i><i>вс</i></div>
+        <div class="bk__cal" role="group" aria-label="Даты получения и возврата" data-bk-cal></div>
+        <input type="hidden" name="from">
       </div>
-      <div class="bk__t bk__days"><button type="button" data-bk-step="-1" aria-label="Меньше дней">−</button><label><small>Срок аренды</small><span><input type="number" inputmode="numeric" min="1" max="$MAX_DAYS" name="days" value="$CARD_DAYS" aria-label="Срок аренды, дней"><b data-bk-dword>дней</b></span></label><button type="button" data-bk-step="1" aria-label="Больше дней">+</button></div>
-      <label class="bk__t bk__place"><small>Куда привезти</small><input type="text" name="place" placeholder="Адрес или название места" maxlength="280" autocomplete="street-address" enterkeyhint="done"></label>
-      <p class="bk__ask" id="bk-ask">Где вам удобнее ответить</p>
-      <div class="bk__via" role="radiogroup" aria-labelledby="bk-ask">
-        <label class="bk__m bk__m--tg"><input type="radio" name="via" value="tg" checked><span><i>${\ icon('telegram')}</i>Telegram</span></label>
-        <label class="bk__m bk__m--wa"><input type="radio" name="via" value="wa"><span><i>${\ icon('whatsapp')}</i>WhatsApp</span></label>
+      <div class="bk__pane" data-bk-pane="2" hidden>
+        <div class="bk__h"><p tabindex="-1">Куда привезти байк</p></div>
+        <input class="bk__in" type="text" name="place" placeholder="Адрес или название места" aria-label="Адрес или название места" maxlength="280" autocomplete="street-address" enterkeyhint="done">
+        <label class="bk__self"><input type="checkbox" name="self"><i>${\ icon('check')}</i><span>Заберу сам</span></label>
       </div>
-      <label class="bk__t bk__place" data-bk-phone><small data-bk-phlabel>Номер телефона</small><input type="tel" name="contact" maxlength="60" autocomplete="tel" enterkeyhint="done" required></label>
-      <div class="bk__total" aria-live="polite"><span><span data-bk-label></span><small data-bk-rub></small></span><b data-bk-sum></b></div>
-      <button class="btn btn--orange bk__go" type="submit">Забронировать</button>
-      <p class="modal__note">Отправляя, вы соглашаетесь с <a href="${\ u('/politika-konfidencialnosti/')}" target="_blank" rel="noopener">обработкой данных</a></p>
+      <div class="bk__pane" data-bk-pane="3" hidden>
+        <div class="bk__h"><p tabindex="-1" id="bk-ask">Куда вам ответить</p></div>
+        <div class="bk__via" role="radiogroup" aria-labelledby="bk-ask">
+          <label class="bk__m bk__m--tg"><input type="radio" name="via" value="tg" checked><span>${\ icon('telegram')}Telegram</span></label>
+          <label class="bk__m bk__m--wa"><input type="radio" name="via" value="wa"><span>${\ icon('whatsapp')}WhatsApp</span></label>
+        </div>
+        <input class="bk__in" type="tel" name="contact" maxlength="60" autocomplete="tel" enterkeyhint="done" required>
+      </div>
+      <div class="bk__total" aria-live="polite"><span><span data-bk-label></span><small data-bk-range></small></span><b data-bk-sum></b></div>
+      <button class="btn btn--orange bk__go" type="submit">Дальше</button>
+      <p class="modal__note" data-bk-note hidden>Отправляя, вы соглашаетесь с <a href="${\ u('/politika-konfidencialnosti/')}" target="_blank" rel="noopener">обработкой данных</a></p>
       <div class="bk__done" data-bk-done role="status" hidden>
         <i class="bk__ok">${\ icon('check')}</i>
         <b data-bk-dtitle></b><p data-bk-dtext></p>
