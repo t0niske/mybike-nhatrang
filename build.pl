@@ -831,7 +831,7 @@ sub cta_block {
         <p class="pm pm--me">Да, давайте 👍</p>
       </div>
     </div></div>
-    <div class="cta__chip cta__chip--a"><span>${\ icon('check')}</span><div><small>Без предоплаты</small><b>Оплата при получении</b></div></div>
+    <div class="cta__chip cta__chip--a"><span>${\ icon('card')}</span><div><small>Оплата</small><b>Рублями или донгами</b></div></div>
     <div class="cta__chip cta__chip--b"><span>${\ icon('truck')}</span><div><small>Доставка</small><b>По вашему адресу</b></div></div>
   </div>
 </div></div></section>
@@ -907,7 +907,7 @@ sub build_home {
   my @all = sort { $a->{rank} <=> $b->{rank} || $a->{p1} <=> $b->{p1} } @BIKES;
   # к основным вопросам добавляем два про бронь со страницы FAQ — сетка вопросов ровная, 5 рядов по 2
   my %seen = map { $_->[0] => 1 } @FAQ_MAIN;
-  my @home_faq = (@FAQ_MAIN, grep { !$seen{$_->[0]} && $_->[0] =~ /^(?:Нужна ли предоплата для брони|Можно ли отменить бронь)\?$/ } map { @{ $_->{faq} } } grep { $_->{faq} } @PAGES);
+  my @home_faq = (@FAQ_MAIN, grep { !$seen{$_->[0]} && $_->[0] =~ /^(?:Можно ли вернуть байк в другом месте|Можно ли отменить бронь)\?$/ } map { @{ $_->{faq} } } grep { $_->{faq} } @PAGES);
   my ($popular, @pop) = popular_block(@all);
   # блок отзывов на главной скрыт, пока нет настоящих отзывов
   my $reviews = join '', map { qq{<figure class="review"><div class="review__stars">${\ join '', map { icon('star') } 1..5}</div><blockquote>$_->[2]</blockquote><figcaption><b>$_->[0]</b><span>$_->[1]</span></figcaption></figure>} } @REVIEWS;
@@ -1085,7 +1085,7 @@ sub build_bike {
         <div class="bp__panel" role="tabpanel" data-panel="0"><p>$b->{short}</p><dl class="bp__facts">$facts</dl></div>
         <div class="bp__panel" role="tabpanel" data-panel="1" hidden><dl class="bp__specs">$specs</dl></div>
         <div class="bp__panel" role="tabpanel" data-panel="2" hidden><ul class="bp__list">$incl</ul></div>
-        <div class="bp__panel" role="tabpanel" data-panel="3" hidden><ul class="bp__list"><li>${\ lic_text($b)}</li><li>Документы: фото паспорта со штампом о въезде${\ ($lic ne 'none' ? ', права категории ' . ($lic eq 'A1' ? 'A1/A' : 'A') . ' и МВУ' : '')}. Паспорт остаётся у вас</li><li>Оплата при получении: рубли на карту РФ, донги, доллары, USDT</li>${\ ($b->{cc} ? '<li>Бензин не входит в стоимость, верните байк с тем же уровнем топлива</li>' : '')}</ul></div>
+        <div class="bp__panel" role="tabpanel" data-panel="3" hidden><ul class="bp__list"><li>${\ lic_text($b)}</li><li>Документы: фото паспорта со штампом о въезде${\ ($lic ne 'none' ? ', права категории ' . ($lic eq 'A1' ? 'A1/A' : 'A') . ' и МВУ' : '')}. Паспорт остаётся у вас</li><li>Оплата: рубли на карту РФ, донги, доллары, USDT</li>${\ ($b->{cc} ? '<li>Бензин не входит в стоимость, верните байк с тем же уровнем топлива</li>' : '')}</ul></div>
       </div>
       <dl class="bp__facts bp__facts--m">$facts</dl>
       <div class="bp__buy">
@@ -1096,7 +1096,7 @@ sub build_bike {
           <a class="btn btn--tg" href="https://t.me/$SITE{telegram}" rel="nofollow" data-goal="tg" aria-label="Спросить в Telegram">${\ icon('telegram')} Telegram</a>
           <button class="btn btn--orange" type="button" data-book="$b->{slug}" data-goal="book_open">Забронировать</button>
         </div>
-        <p class="bp__note">Без предоплаты, привезём к вам бесплатно</p>
+        <p class="bp__note">Привезём к вам бесплатно</p>
       </div>
     </div>
   </div>
@@ -1109,7 +1109,7 @@ sub build_bike {
   <div class="rail__track" data-rail-track>$sim</div>
   <div class="rail__more"><a class="btn btn--dark btn--lg" href="${\ u($catlink->[1])}">Смотреть все ${\ icon('arrow')}</a></div>
 </div></div></section>
-${\ cta_block("Забронируйте $b->{name} сейчас", 'Без предоплаты. Привезём к вам бесплатно в удобное время.', $b)}
+${\ cta_block("Забронируйте $b->{name} сейчас", 'Привезём к вам бесплатно в удобное время', $b)}
 H
   page(path=>"/arenda/$b->{slug}/", priority=>'0.8', bodyclass=>'bike-page',
     title=>"Аренда $b->{name} в Нячанге — от " . vnd($b->{p7}) . "/день, с доставкой",
