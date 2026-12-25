@@ -565,4 +565,30 @@
       });
     });
   }
+
+  // «Как арендовать»: байк стоит в центре экрана, под ним едет дорога; прокрутка двигает только transform и clip-path
+  var ride = $('[data-ride]');
+  if (ride) {
+    var rider = $('[data-rider]', ride), rimg = $('img', rider), trail = $('[data-trail]', ride), still = matchMedia('(prefers-reduced-motion:reduce)').matches, tick = false;
+    var drive = function () {
+      tick = false;
+      var rr = ride.getBoundingClientRect(), br = rider.getBoundingClientRect();
+      if (rr.bottom < -200) return;
+      var y = br.top - rr.top, mid = y + rimg.offsetHeight / 2;
+      trail.style.clipPath = 'inset(0 0 ' + Math.max(0, rr.height - mid) + 'px 0)';
+      if (still) return;
+      var gone = y - rider._y0, big = innerWidth > 1000 ? .6 : .25, k = Math.max(0, 1 - gone / (innerHeight * .7));   // в начале дрон ниже, байк крупнее
+      var amp = rimg.offsetWidth * .1 * (1 - k), a = gone / 330;
+      rimg.style.transform = 'translateX(' + (Math.sin(a) * amp).toFixed(1) + 'px) rotate(' + (-Math.cos(a) * 5 * (1 - k)).toFixed(2) + 'deg) scale(' + (1 + big * k * k).toFixed(3) + ')';
+    };
+    var start = function () { rider._y0 = innerWidth > 1000 ? rider.getBoundingClientRect().top - ride.getBoundingClientRect().top - Math.max(0, scrollY) : $('.ride__hero', ride).offsetHeight; drive(); };
+    addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(drive); } }, { passive: true });
+    addEventListener('resize', start); addEventListener('load', start); start();
+    addEventListener("load", function () { $$(".stop__bg img", ride).forEach(function (i) { i.loading = "eager"; if (i.decode) i.decode().catch(function () {}); }); });   // кадры шагов догружаются заранее, чтобы при быстрой прокрутке не было пустот
+    if (!still && 'IntersectionObserver' in window) {
+      ride.classList.add('is-live');
+      var see = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); see.unobserve(e.target); } }); }, { rootMargin: '0px 0px -18% 0px' });
+      $$('.stop__c,.stop__tags,.stop__pin', ride).forEach(function (x) { see.observe(x); });
+    }
+  }
 })();

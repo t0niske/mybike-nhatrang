@@ -1553,3 +1553,141 @@ input[type=range]{--stop:calc(11px + var(--k,.1)*(100% - 22px));background:linea
 .bk__later{margin-top:4px;padding:12px 20px;border:0;background:transparent;font:600 15px var(--body);color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 /* подсказка при открытом окне — сверху, чтобы не закрывать поля и галочку */
 .modal:not([hidden])~.toast{top:16px;bottom:auto;width:max-content;max-width:calc(100vw - 32px)}
+
+/* ---------- «Как арендовать»: прокрутка как поездка. Дорога собрана из четырёх кадров с дрона, --iw — ширина кадра, асфальт всегда 16.146% от неё ---------- */
+.how-page main{background:#F0EEEB}
+.how-page .crumbs{position:relative;z-index:4}
+.ride{--cx:50vw;--iw:100vw;--road:calc(var(--iw)*.16146);--rw:calc(var(--iw)*.092);--ease:cubic-bezier(.2,.7,.2,1);position:relative;display:flex;flex-direction:column;overflow:clip;margin-top:-60px}
+.ride__asphalt{position:absolute;z-index:1;top:0;bottom:0;left:var(--cx);width:var(--road);transform:translateX(-50%);background:url(../img/road/asphalt.webp) 50% 0/100% auto repeat-y}
+.ride__trail{position:absolute;z-index:2;top:0;bottom:0;left:var(--cx);width:8px;margin-left:-4px;background:radial-gradient(circle at 50% 4px,var(--orange) 0 4px,transparent 4.6px) 0 0/8px 24px repeat-y}
+.ride__rider{position:sticky;z-index:3;top:calc(50vh - var(--rw)*.72);align-self:flex-start;margin-left:calc(var(--cx) - var(--rw)/2);width:var(--rw);height:calc(var(--rw)*1.5);padding:0;margin-bottom:calc(var(--rw)*-1.5);pointer-events:none}
+.ride__rider img{width:100%;height:auto;will-change:transform;filter:drop-shadow(12px 16px 9px rgba(10,14,20,.42))}
+.ride__hero{position:relative;z-index:4;display:grid;grid-template-columns:1fr 1fr;column-gap:calc(var(--road) + 72px);align-content:center;row-gap:28px;min-height:clamp(560px,calc(100vh - var(--header-h)),1000px);padding:60px 40px 40px}
+.ride__hero h1{display:contents;font-family:var(--head);font-weight:700;text-transform:uppercase;color:var(--ink)}
+.ride__hero h1 span{font-size:6.5vw;line-height:1.08;letter-spacing:-.015em}
+.ride__hero p{margin:0;max-width:430px;font-size:clamp(17px,1.4vw,22px);line-height:1.5;color:#4A4A4A}
+.ride__btns{display:flex;flex-wrap:wrap;gap:12px;align-content:flex-start}
+.ride__btns .btn--lg{padding:0 36px}
+.stop{position:relative;height:calc(var(--iw)*.6);flex:none}
+.stop__bg{position:absolute;z-index:0;left:var(--cx);bottom:0;width:var(--iw);height:calc(var(--iw)*2/3);transform:translateX(-50%);-webkit-mask:linear-gradient(transparent,#000 10%);mask:linear-gradient(transparent,#000 10%)}
+.stop__bg img{width:100%;height:100%;object-fit:cover}
+/* номер шага нарисован разметкой на асфальте */
+.stop__n{position:absolute;z-index:1;top:3%;left:50%;font:700 calc(var(--iw)*.15)/1 var(--head);color:#fff;opacity:.86;transform:translateX(-50%) scaleY(1.3);transform-origin:50% 0;}
+.stop__c{position:absolute;z-index:4;top:50%;transform:translateY(-50%)}
+.stop__c h2{font-family:var(--head);font-weight:700;text-transform:uppercase;font-size:4.3vw;line-height:1.1;letter-spacing:-.01em;color:var(--ink)}
+.stop__c p{margin:18px 0 0;font-size:clamp(16px,1.3vw,20px);line-height:1.5;font-weight:500;color:#333}
+.stop__c>.btn{margin-top:28px}
+.stop--1 .stop__c{left:15.5vw;width:25vw}
+.stop--4 .stop__c{left:70.5vw;width:23vw}
+.stop--4 .stop__c h2{font-size:3.2vw}.stop--4 .stop__c p{max-width:22vw}
+.stop--4 .stop__c h2,.stop--4 .stop__c p{color:#fff}
+.stop--4 .stop__bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(3,42,66,0) 62%,rgba(3,42,66,.5) 78%)}
+.stop__c--card{width:min(400px,37vw);padding:32px;border-radius:32px;background:#fff;box-shadow:0 30px 70px rgba(10,20,20,.28)}
+.stop__c--card h2{font-size:clamp(28px,2.6vw,38px)}
+.stop__c--card p{margin-top:12px;font-size:16px;font-weight:400;color:#555}
+.stop--2 .stop__c{left:max(40px,calc(50vw - 640px))}
+.stop--3 .stop__c{right:max(40px,calc(50vw - 640px))}
+.mcal{display:grid;grid-template-columns:repeat(7,1fr);row-gap:4px;margin-top:22px;text-align:center}
+.mcal s{font-size:12px;color:#767676;text-decoration:none;padding-bottom:4px}
+.mcal i{position:relative;height:42px;font-style:normal;font-size:15px;color:var(--ink);display:grid;place-items:center}
+.mcal b{position:relative;width:42px;height:42px;display:grid;place-items:center;border-radius:50%;font-weight:700}
+.mcal .on b{background:var(--ink);color:#fff}
+.mcal .mid,.mcal .a::before,.mcal .z::before{background:#F0EEEB}
+.mcal .a::before,.mcal .z::before{content:"";position:absolute;inset:0 0 0 50%}
+.mcal .z::before{inset:0 50% 0 0}
+.stop__ph{width:100%;height:clamp(120px,11vw,190px);object-fit:cover;object-position:50% 48%;border-radius:20px;margin-bottom:22px}
+.stop__c ul{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px;font-weight:600;color:var(--ink)}
+.stop__c li{display:flex;align-items:center;gap:12px}
+.stop__c li svg{flex:none;width:20px;height:20px;color:var(--orange);stroke-width:2.6}
+/* ценники у байков на парковке ведут на страницы моделей */
+.stop__tags{position:absolute;z-index:4;inset:auto 0 0 auto;width:24.5vw;height:calc(var(--iw)*2/3);pointer-events:none}
+.ptag{position:absolute;left:0;display:flex;align-items:baseline;gap:10px;padding:11px 18px;border-radius:14px;background:#fff;color:var(--ink);font-size:15px;line-height:1.3;white-space:nowrap;text-decoration:none;transform:translateY(-50%);pointer-events:auto;box-shadow:0 10px 26px rgba(10,20,20,.22);transition:background-color .2s,color .2s}
+.ptag::before{content:"";position:absolute;right:100%;top:50%;width:16px;height:2px;background:#fff}
+.ptag span{font-weight:500;color:#666;transition:color .2s}
+.ptag:hover,.ptag:focus-visible{background:var(--ink);color:#fff}.ptag:hover span,.ptag:focus-visible span{color:#fff}
+.stop__pin{position:absolute;z-index:4;left:35.5vw;top:46%;display:flex;align-items:center;gap:8px;padding:11px 18px 11px 14px;border-radius:14px;background:var(--ink);color:#fff;font-weight:700;font-size:15px;transform:translate(-50%,-50%)}
+.stop__pin svg{width:18px;height:18px;color:var(--orange)}
+.is-live .stop__c,.is-live .stop__tags,.is-live .stop__pin{opacity:0;translate:0 28px;transition:opacity .6s var(--ease),translate .6s var(--ease)}
+.is-live .is-in{opacity:1;translate:0 0}
+
+.how{position:relative;z-index:5;margin-top:-40px;padding:104px 0 0;border-radius:40px 40px 0 0;background:#fff}
+.how>section+section{margin-top:104px}
+.how~.section{background:#fff}
+.prep{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px}
+.prep__sw{display:inline-flex;padding:5px;border-radius:20px;background:#F0EEEB}
+.prep__sw input{position:absolute;opacity:0;pointer-events:none}
+.prep__sw span{display:grid;place-items:center;min-height:50px;padding:0 24px;border-radius:15px;font-weight:700;color:#5A5A5A;cursor:pointer;transition:background-color .2s,color .2s}
+.prep__sw :checked+span{background:var(--ink);color:#fff}
+.prep__sw :focus-visible+span{outline:3px solid var(--orange);outline-offset:2px}
+.prep__r{list-style:none;margin:0;padding:0}
+.prep__r li{padding:30px 0;border-top:1px solid #DAD7D2}
+.prep__r li:first-child{padding-top:6px;border:0}
+.prep__r b{display:block;font:700 clamp(27px,3.1vw,46px)/1.15 var(--head);text-transform:uppercase;color:var(--ink)}
+.prep__r p{margin:12px 0 0;font-size:18px;color:#555;max-width:560px}
+.prep__r a{font-weight:700;color:var(--ink);text-underline-offset:4px;text-decoration-color:var(--orange);text-decoration-thickness:2px}
+.prep__lic b span{background:linear-gradient(var(--orange),var(--orange)) 0 56%/0 5px no-repeat;transition:background-size .5s cubic-bezier(.2,.7,.2,1),color .3s}
+.prep__lic [data-n]{display:none}
+.prep:has([value=n]:checked) .prep__lic b span{background-size:100% 5px;color:#8C8881}
+.prep:has([value=n]:checked) [data-a]{display:none}
+.prep:has([value=n]:checked) [data-n]{display:block}
+.pay{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:16px}
+.pay__l{position:relative;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;column-gap:32px;align-content:start;min-height:380px;padding:48px;border-radius:36px;background:var(--ink);color:#fff}
+.pay__l .h2{grid-column:1/-1;color:#fff;margin-bottom:20px}
+.pay__l p{margin:0;font-size:18px;color:rgba(255,255,255,.76)}
+.pay__art{align-self:end;justify-self:end;width:100%;max-width:330px}
+.pay__art .art-svg{max-width:none}
+.pay__r{display:grid;gap:16px}
+.pay__r>div{display:flex;flex-direction:column;justify-content:flex-end;padding:36px;border-radius:36px;background:#F0EEEB}
+.pay__r b{font-size:24px;line-height:1.2;font-weight:800;color:var(--ink)}
+.pay__r p{margin:10px 0 0;color:#555}
+
+@media (max-width:1000px){
+.ride{--iw:190vw;--pad:24px;margin-top:0}
+.ride__hero{order:-1;display:block;min-height:0;padding:28px 24px 36px;background:#F0EEEB}
+.ride__hero h1{display:block}
+.ride__hero h1 span{display:block;font-size:min(15.4vw,96px)}
+.ride__hero p{margin-top:20px}
+.ride__btns{margin-top:24px}
+.ride__rider{top:42vh;margin-top:34px;margin-bottom:calc(var(--rw)*-1.5 - 34px)}
+.stop{height:auto;min-height:calc(var(--iw)*.6);display:flex;flex-direction:column;justify-content:flex-end;padding:calc(var(--iw)*.17) 24px calc(var(--iw)*.05)}
+.stop--1{padding-top:calc(var(--iw)*.3)}
+.stop__bg{height:calc(var(--iw)*.875)}
+.stop__n{position:relative;top:auto;left:auto;align-self:flex-start;margin:0 0 calc(var(--iw)*.025) calc(var(--cx) - var(--pad));transform-origin:50% 100%}
+.stop .stop__c{position:relative;top:auto;left:auto;right:auto;transform:none;width:100%;max-width:460px;margin:0 auto;padding:28px;border-radius:28px;background:#fff;box-shadow:0 24px 54px rgba(10,20,20,.28)}
+.stop .stop__c h2,.stop--4 .stop__c h2{font-size:30px;color:var(--ink)}
+.stop .stop__c p,.stop--4 .stop__c p{max-width:none;margin-top:10px;font-size:16px;font-weight:400;color:#555}
+.stop__c>.btn{width:100%;margin-top:20px}
+.stop__tags,.stop__pin,.stop__ph{display:none}
+.stop--4 .stop__bg::after{content:none}
+.how{margin-top:-32px;padding-top:72px;border-radius:32px 32px 0 0}
+.how>section+section{margin-top:72px}
+.prep{grid-template-columns:1fr;gap:32px}
+.pay{grid-template-columns:1fr}
+}
+@media (max-width:680px){
+.ride{--iw:300vw;--cx:32vw;--pad:16px}
+.ride__hero{padding:20px 16px 28px}
+.ride__btns .btn--lg{flex:1;padding:0 14px;min-height:60px;font-size:16px}
+.stop{padding-left:16px;padding-right:16px}
+.prep__sw{display:flex}.prep__sw label{flex:1}.prep__sw span{padding:0 8px;font-size:15px;text-align:center}
+.prep__r li{padding:24px 0}.prep__r p{font-size:16px}
+.pay__l{display:block;min-height:0;padding:32px 24px;border-radius:28px}.pay__l p{font-size:16px}
+.pay__art{margin:28px auto 0;max-width:280px}
+.pay__r{gap:12px}.pay__r>div{padding:28px 24px;border-radius:28px}.pay__r b{font-size:21px}
+}
+.how-page .crumbs{max-width:none;padding-left:6.95vw;padding-right:6.95vw}
+.ride__hero{padding-left:6.95vw;padding-right:6.95vw}
+.ride__hero h1 span{font-size:5.9vw}
+.ride p,.how p{text-wrap:pretty}
+@media (max-width:1000px){
+.how-page .crumbs{padding-left:24px;padding-right:24px}
+.ride__hero{padding-left:24px;padding-right:24px}
+.ride__hero h1 span{font-size:min(15.4vw,96px)}
+.stop__bg img{width:52.604%;margin:0 auto}
+.how .faq-wrap{row-gap:0}
+}
+@media (max-width:680px){.how-page .crumbs,.ride__hero{padding-left:16px;padding-right:16px}}
+@media (min-width:1001px) and (max-width:1240px){.ptag{padding:9px 14px;font-size:13px;gap:8px}.stop__tags{width:25.5vw}}
+@media (min-width:1001px) and (max-width:1100px){.ptag{flex-direction:column;gap:0;padding:7px 12px}}
+.stop__bg{background:#BDB4A8}.stop--2 .stop__bg{background:#857B70}.stop--3 .stop__bg{background:#61793F}.stop--4 .stop__bg{background:#3F8F93}
+@media (min-width:681px) and (max-width:1000px){.how-page .crumbs{padding-top:24px}}
