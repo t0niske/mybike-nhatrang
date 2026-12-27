@@ -1160,7 +1160,7 @@ sub build_how {
   <ul class="hw-pr">
     <li class="inc"><h3 class="inc__t">Фото паспорта</h3><p>Со штампом о въезде во Вьетнам, для договора</p><div class="inc__art" aria-hidden="true">${\ inc_art('passport')}</div></li>
     <li class="inc hw-lic"><h3 class="inc__t">Права категории A и МВУ</h3><p>Нужны для байков от 110 см³, для 50 см³ и электро не нужны. <a href="${\ u('/prava-vo-vetname/')}">Подробнее о правах</a></p><div class="inc__art" aria-hidden="true">$lic</div></li>
-    <li class="inc"><h3 class="inc__t">Адрес и мессенджер</h3><p>Куда привезти байк и где вам ответить: Telegram или WhatsApp</p><div class="inc__art" aria-hidden="true">${\ inc_art('truck')}</div></li>
+    <li class="inc"><h3 class="inc__t">Адрес или самовывоз</h3><p>Привезём байк к вам, или заберёте сами. Для связи нужен ваш Telegram или WhatsApp</p><div class="inc__art" aria-hidden="true">${\ inc_art('truck')}</div></li>
   </ul>
 </div></section>
 <section class="section"><div class="container pay">
