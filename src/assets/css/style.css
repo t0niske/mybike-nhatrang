@@ -1634,3 +1634,60 @@ input[type=range]{--stop:calc(11px + var(--k,.1)*(100% - 22px));background:linea
 @media (min-width:761px) and (max-width:1000px){.hw-hero .hero__sub{max-width:380px}.hw-hero__b .btn--lg{min-width:0;min-height:60px;padding:0 26px;font-size:17px}.hw-hero__bike{width:47%;right:-50px}}
 @media (min-width:681px) and (max-width:1000px){.how-page .crumbs{padding-top:24px}}
 @media (min-width:1141px){.hw-hero .hero__sub{max-width:600px}}
+
+/* ---------- «Доставка»: карта зон, остальное из «Как арендовать» ---------- */
+.dz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.dz__map{position:relative;min-height:560px;border-radius:28px;overflow:hidden;background:var(--grey)}
+.dz__map svg{position:absolute;inset:0;width:100%;height:100%}
+.dz__way{fill:none;stroke:var(--orange);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:.1 11;opacity:0;transition:opacity .2s}
+.dz__pin{position:absolute;width:0;height:0;cursor:pointer}
+.dz__pin i{position:absolute;left:-9px;top:-9px;width:18px;height:18px;border-radius:50%;background:#fff;border:5px solid var(--ink);transition:background-color .2s,border-color .2s,transform .2s}
+.dz__pin span{position:absolute;left:18px;top:-17px;height:34px;padding:0 14px;display:flex;align-items:center;border-radius:17px;background:#fff;color:var(--ink);font-size:14px;font-weight:700;white-space:nowrap;transition:background-color .2s,color .2s}
+.dz .dz__pin--3 span{left:auto;right:18px}
+.dz__side{display:flex;flex-direction:column}
+.dz__list{list-style:none;margin:0;padding:0;display:grid;gap:8px;flex:1}
+.dz__list li{position:relative;display:grid}
+.dz__list input{position:absolute;opacity:0;width:1px;height:1px}
+.dz__list label{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:78px;padding:12px 26px;border-radius:22px;background:var(--grey);cursor:pointer;transition:background-color .2s,color .2s}
+.dz__list b{display:block;font-size:17px;line-height:1.3;font-weight:700}
+.dz__list small{display:block;margin-top:2px;font-size:14px;color:#666;transition:color .2s}
+.dz__p{flex:none;text-align:right}
+.dz__list input:checked+label{background:var(--ink);color:#fff}
+.dz__list input:checked+label small{color:rgba(255,255,255,.7)}
+.dz__list input:focus-visible+label{outline:3px solid var(--orange);outline-offset:2px}
+@media (hover:hover){.dz__list input:not(:checked)+label:hover{background:#EAEAEA}}
+.dz__ask{margin:18px 0 0;color:#666;font-size:16px}
+.dz__ask a{font-weight:700;color:var(--orange-d);text-underline-offset:3px}
+.dz:has(#dz1:checked) .dz__way--1,.dz:has(#dz2:checked) .dz__way--2,.dz:has(#dz3:checked) .dz__way--3,.dz:has(#dz4:checked) .dz__way--4,.dz:has(#dz5:checked) .dz__way--5,.dz:has(#dz6:checked) .dz__way--6{opacity:1}
+:is(.dz:has(#dz1:checked) .dz__pin--1,.dz:has(#dz2:checked) .dz__pin--2,.dz:has(#dz3:checked) .dz__pin--3,.dz:has(#dz4:checked) .dz__pin--4,.dz:has(#dz5:checked) .dz__pin--5,.dz:has(#dz6:checked) .dz__pin--6) i{border-color:var(--orange);transform:scale(1.35)}
+:is(.dz:has(#dz1:checked) .dz__pin--1,.dz:has(#dz2:checked) .dz__pin--2,.dz:has(#dz3:checked) .dz__pin--3,.dz:has(#dz4:checked) .dz__pin--4,.dz:has(#dz5:checked) .dz__pin--5,.dz:has(#dz6:checked) .dz__pin--6) span{background:var(--ink);color:#fff}
+.dl-ways .inc{min-height:440px}
+.dl-ways .hw-pol{width:200px}.dl-ways .hw-pol img{height:160px}
+.dl-ways .dl-air{background:var(--dark)}
+.dl-air .inc__t{color:#fff}.dl-ways .dl-air p{color:rgba(255,255,255,.75)}
+.dl-ways .dl-air .inc__art{margin-inline:-28px;padding:24px 0 0}
+.dl-air .inc__art img{display:block;width:100%;height:250px;object-fit:cover}
+.dl-chat{align-items:stretch}
+.dl-chat .art-msg:not(.art-msg--me){background:var(--grey)}
+.dl-geo{display:flex;align-items:center;justify-content:center;gap:8px;height:104px;border-radius:18px;background:linear-gradient(#fff,#fff) 0 62%/100% 9px no-repeat,linear-gradient(#fff,#fff) 26% 0/9px 100% no-repeat,linear-gradient(#fff,#fff) 78% 0/9px 100% no-repeat,#EDEDED;color:var(--orange)}
+.dl-geo svg{width:34px;height:34px}.dl-geo b{padding:6px 12px;border-radius:14px;background:var(--ink);color:#fff;font-size:13px}
+.dl-back .hw-pol{margin:14px 0 0 auto;width:206px;transform:rotate(4deg)}.dl-back .hw-pol img{height:150px}
+@media (max-width:1000px){
+.dz{grid-template-columns:1fr}.dz__map{min-height:0;aspect-ratio:620/560}
+.dl-ways .inc{min-height:400px}.dl-ways .inc:last-child{min-height:0}
+}
+@media (max-width:760px){
+.dz{gap:12px}.dz__map{border-radius:22px}
+.dz__pin span{height:28px;top:-14px;left:14px;padding:0 10px;font-size:12px}
+.dz__pin i{left:-7px;top:-7px;width:14px;height:14px;border-width:4px}.dz .dz__pin--3 span{right:14px}
+.dz__list label{min-height:72px;padding:12px 18px;gap:14px;border-radius:18px}
+.dz__list b{font-size:15px}.dz__list small{font-size:13px}
+.dz__p{max-width:42%}
+.dl-ways .inc{min-height:0}.dl-ways .inc__art{padding-top:24px}
+.dl-back .hw-pol{margin:0 auto}
+}
+.dl-hero .hw-hero__bike{right:-8px;width:min(48%,600px)}
+@media (max-width:1140px){.dl-hero .hw-hero__bike{right:16px;width:44%}}
+.dl-hero .hw-hero__tx{max-width:52%}
+@media (max-width:1000px){.dl-hero .hero__h1{font-size:clamp(46px,6.2vw,52px)}}
+@media (max-width:760px){.dl-hero .hero__h1{font-size:clamp(40px,12.6vw,72px)}.dl-hero .hw-hero__tx{max-width:none}.dl-hero .hw-hero__bike{right:auto;width:min(88%,440px);margin:16px 0 -8% auto}}

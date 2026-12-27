@@ -1174,9 +1174,76 @@ H
     crumbs=>[['Главная','/'],[$p->{h1}, "/$p->{slug}/"]], body=>$body, ld=>[ faq_ld(@faq) ]);
 }
 
+sub build_delivery {
+  my $p = shift;
+  # каркас и плитки те же, что на «Как арендовать»; своё здесь только карта зон
+  # точки на схеме в порядке @DELIVERY: подпись, x, y, маршрут от байка (координаты в поле 620×560)
+  my @pt = (
+    ['Центр',       352, 172, 'M286 236H352V172'],
+    ['Север',       372, 62,  'M286 236V112H372V62'],
+    ['Вокзалы',     208, 172, 'M286 236V172H208'],
+    ['Юг',          412, 288, 'M286 236V288H412'],
+    ['Бай Дай',     318, 400, 'M286 236V400H318'],
+    ['Аэропорт',    372, 492, 'M286 236V492H372'],
+  );
+  my ($rows, $pins, $ways) = ('', '', '');
+  for my $i (0 .. $#DELIVERY) {
+    my ($place, $price) = @{ $DELIVERY[$i] };
+    my ($name, $near) = split /,\s*/, $place, 2;   # «Центр Нячанга, набережная Чан Фу»: место и ориентир
+    my $n = $i + 1;
+    my ($main, $else) = split /,\s*(?=иначе)/, $price, 2;
+    $rows .= qq{<li><input type="radio" name="dz" id="dz$n"${\ ($i ? '' : ' checked')}><label for="dz$n"><span class="dz__n"><b>$name</b>${\ ($near ? '<small>' . ucfirst($near) . '</small>' : '')}</span><span class="dz__p"><b>$main</b>${\ ($else ? "<small>$else</small>" : '')}</span></label></li>};
+    my $q = $pt[$i] or next;
+    $pins .= sprintf qq{<label class="dz__pin dz__pin--$n" for="dz$n" style="left:%.2f%%;top:%.2f%%" aria-hidden="true"><i></i><span>$q->[0]</span></label>}, $q->[1] / 6.2, $q->[2] / 5.6;
+    $ways .= qq{<path class="dz__way dz__way--$n" d="$q->[3]"/>};
+  }
+  my $im = sub { my ($f, $w, $h) = @_; qq{<img src="${\ u("/assets/img/$f")}" alt="" width="$w" height="$h" loading="lazy" decoding="async">} };
+  my $pol = sub { my ($f, $w, $h, $t) = @_; qq{<figure class="hw-pol">${\ $im->($f, $w, $h)}<figcaption>$t</figcaption></figure>} };
+  my %seen; my @faq = grep { !$seen{$_->[0]}++ } @{ $p->{faq} || [] }, grep { $_->[0] =~ /^(?:Можно ли ездить вдвоём|Что входит в стоимость|Нужно ли оставлять паспорт в залог|Что делать, если байк сломался)\?$/ } @FAQ_MAIN, map { @{ $_->{faq} } } grep { $_->{faq} } @PAGES;
+  my $body = <<"H";
+<section class="hw-hero dl-hero"><div class="container hw-hero__in">
+  <span class="hero__word" aria-hidden="true">MYBIKE</span>
+  <div class="hw-hero__tx"><h1 class="hero__h1">Бесплатная доставка байка <span class="hl">по Нячангу</span></h1>
+    <p class="hero__sub">Привезём байк туда, где вы находитесь, и заберём там, где вам удобно. А если вам по пути, заберёте сами</p>
+    <div class="hw-hero__b"><a class="btn btn--orange btn--lg" href="${\ u('/katalog/')}">Выбрать байк</a><a class="btn btn--tg btn--lg" href="https://t.me/$SITE{telegram}" rel="nofollow" data-goal="tg">${\ icon('telegram')} Написать нам</a></div></div>
+  <img class="hw-hero__bike" src="${\ u('/assets/img/delivery-bike.webp')}" alt="Скутер Honda PCX 160 с двумя шлемами и меткой на карте" width="1000" height="1036" fetchpriority="high">
+</div></section>
+<section class="section"><div class="container">
+  <div class="head"><h2 class="h2">Куда <span class="hl">привозим</span></h2><p class="head__p">Выберите место на карте или в списке, и сразу увидите, сколько стоит доставка</p></div>
+  <div class="dz">
+    <div class="dz__map"><svg viewBox="0 0 620 560" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+      <path d="M436 0C416 58 398 104 396 160c-2 58 18 88 50 112 26 22-8 46-40 66-34 24-42 62-34 104 10 48 62 66 72 118h176V0z" fill="#DCEBFA"/>
+      <path d="M520 214c26-18 62-10 70 14s-4 52-30 60-52-6-58-28 0-34 18-46zM520 96c12-8 30-2 32 10s-14 20-26 16-16-18-6-26z" fill="#F3F3F3"/>
+      <g fill="none" stroke="#fff" stroke-linecap="round" stroke-width="14"><path d="M-10 112H372M-10 236H380M-10 400H318M-10 492H372M104-10V570M208-10V570M286-10V570"/><path d="M404-10C386 60 364 100 362 160c-2 70 14 92 50 128"/><path d="M-10 340 208 172" stroke-width="9"/></g>
+      $ways
+      <g transform="translate(286 236)"><circle r="25" fill="#1E1E1E"/><g transform="translate(-13 -13) scale(1.08)" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="17.5" r="2.5"/><circle cx="18.5" cy="17.5" r="2.5"/><path d="M8 17.5h7.5l2.5-7h-3M14 5h2.5l1.5 5.5M5.5 15l2-4H13"/></g></g>
+    </svg>$pins</div>
+    <div class="dz__side"><ul class="dz__list">$rows</ul><p class="dz__ask">Не нашли своё место? <a href="https://t.me/$SITE{telegram}" rel="nofollow" data-goal="tg">Напишите нам</a>, и мы подскажем</p></div>
+  </div>
+</div></section>
+<section class="section section--grey about-sec hw-prep dl-ways"><div class="container">
+  <div class="head"><h2 class="h2">Как получить <span class="hl">байк</span></h2></div>
+  <ul class="hw-pr">
+    <li class="inc"><h3 class="inc__t">Привезём к вам</h3><p>К дому, апартаментам или вокзалу. Напишите адрес и удобное время, остальное сделаем сами</p><div class="inc__art" aria-hidden="true">${\ $pol->('about-keys.jpg', 800, 800, 'ключи у вас')}</div></li>
+    <li class="inc dl-air"><h3 class="inc__t">Встретим в аэропорту</h3><p>Ждём вас в Камрани с байком и шлемами. Сообщите номер рейса, и мы учтём задержку</p><div class="inc__art" aria-hidden="true">${\ $im->('delivery-airport.jpg', 1000, 750)}</div></li>
+    <li class="inc"><h3 class="inc__t">Заберёте сами</h3><p>Отметьте в заявке «Заберу сам», а точный адрес и время согласуем в переписке</p><div class="inc__art dl-chat" aria-hidden="true"><span class="art-msg art-msg--me">Заберу байк сам, куда подойти?</span><span class="art-msg">Отправили точку на карте</span><span class="dl-geo">${\ icon('pin')}<b>MYBIKE</b></span></div></li>
+  </ul>
+</div></section>
+<section class="section"><div class="container pay dl-back">
+  <div class="pay__l"><h2 class="h2">Вернуть байк <span class="hl">ещё проще</span></h2><p>Напишите, где и когда его забрать, и курьер приедет сам. Это может быть другое место, не то, где вы получили байк</p><div class="pay__art" aria-hidden="true">${\ $pol->('how-ride.jpg', 900, 756, 'накатались')}</div></div>
+  <div class="pay__r"><div class="inc"><span class="step__ic" aria-hidden="true">${\ icon('helmet')}</span><h3 class="inc__t">Шлемы приедут с байком</h3><p>Два шлема, дождевики, держатель для телефона и замок. Детский шлем привезём по запросу</p></div><div class="inc"><span class="step__ic" aria-hidden="true">${\ icon('check')}</span><h3 class="inc__t">Осмотрим его вместе</h3><p>На месте проверим байк, снимем видео и подпишем договор на русском</p></div></div>
+</div></section>
+${\ faq_bento(@faq)}
+${\ cta_block()}
+H
+  page(path=>"/$p->{slug}/", priority=>'0.6', bodyclass=>'info-page how-page', title=>$p->{title}, desc=>$p->{desc},
+    crumbs=>[['Главная','/'],[$p->{h1}, "/$p->{slug}/"]], body=>$body, ld=>[ faq_ld(@faq) ]);
+}
+
 sub build_info {
   my $p = shift;
   return build_how($p) if $p->{slug} eq 'kak-arendovat';
+  return build_delivery($p) if $p->{slug} eq 'dostavka';
   my $faq = $p->{faq} ? qq{<section class="section section--grey"><div class="container faq-wrap"><div><h2 class="h2">Вопросы и ответы</h2></div>${\ faq_html(@{ $p->{faq} })}</div></section>} : '';
   my $extra = $p->{slug} =~ /^(dostavka|o-nas)$/ ? qq{<section class="section"><div class="container">${\ included_html('Что входит в аренду')}</div></section>} : '';
   my $body = <<"H";
