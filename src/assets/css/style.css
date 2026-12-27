@@ -1633,3 +1633,4 @@ input[type=range]{--stop:calc(11px + var(--k,.1)*(100% - 22px));background:linea
 }
 @media (min-width:761px) and (max-width:1000px){.hw-hero .hero__sub{max-width:380px}.hw-hero__b .btn--lg{min-width:0;min-height:60px;padding:0 26px;font-size:17px}.hw-hero__bike{width:47%;right:-50px}}
 @media (min-width:681px) and (max-width:1000px){.how-page .crumbs{padding-top:24px}}
+@media (min-width:1141px){.hw-hero .hero__sub{max-width:600px}}

@@ -1147,7 +1147,7 @@ sub build_how {
 <section class="hw-hero"><div class="container hw-hero__in">
   <span class="hero__word" aria-hidden="true">MYBIKE</span>
   <div class="hw-hero__tx"><h1 class="hero__h1">Как арендовать байк <span class="hl">в Нячанге</span></h1>
-    <p class="hero__sub">Оставляете заявку на сайте, и мы привозим байк по вашему адресу. Паспорт остаётся у вас</p>
+    <p class="hero__sub">Оставляете заявку на сайте, и мы привозим байк к вам, или забираете его сами. Паспорт остаётся у вас</p>
     <div class="hw-hero__b"><a class="btn btn--orange btn--lg" href="${\ u('/katalog/')}">Выбрать байк</a><a class="btn btn--tg btn--lg" href="https://t.me/$SITE{telegram}" rel="nofollow" data-goal="tg">${\ icon('telegram')} Написать нам</a></div></div>
   <img class="hw-hero__bike" src="${\ u('/assets/img/hero-bike.webp')}" alt="Скутер Honda PCX 160" width="958" height="876" fetchpriority="high">
 </div></section>
