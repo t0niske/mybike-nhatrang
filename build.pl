@@ -736,7 +736,7 @@ sub inc_art {
 </svg>} },
     # доставка: карта с маршрутом от байка до клиента
     truck    => sub { q{<svg class="art-svg" viewBox="0 0 260 170">
-<rect x="4" y="4" width="252" height="162" rx="22" class="art-svg__bg"/><path d="M226 4h30v162h-40q16-40 6-78t4-84z" fill="#DCEBFA"/>
+<rect x="4" y="4" width="252" height="162" rx="22" class="art-svg__bg"/><path d="M226 4h8a22 22 0 0 1 22 22v118a22 22 0 0 1-22 22h-18q16-40 6-78t4-84z" fill="#DCEBFA"/>
 <g stroke="#EFEFEF" stroke-linecap="round" fill="none"><path d="M12 60h200M12 128h200M78 12v146M188 12v146" stroke-width="12"/><path d="M118 158 214 50" stroke-width="8"/></g>
 <path d="M44 128h34V78q0-18 18-18h92V46" fill="none" stroke="#FF6B2C" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 9"/>
 <circle cx="44" cy="128" r="18" fill="#FF6B2C"/><svg x="32" y="116" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="17.5" r="2.5"/><circle cx="18.5" cy="17.5" r="2.5"/><path d="M8 17.5h7.5l2.5-7h-3M14 5h2.5l1.5 5.5M5.5 15l2-4H13"/></svg>
@@ -1130,40 +1130,45 @@ sub urlenc { my $s = shift; utf8::encode($s); $s =~ s/([^A-Za-z0-9\-_.~])/sprint
 # «Как арендовать»: съёмка с дрона, прокрутка везёт байк по одной дороге через четыре шага
 sub build_how {
   my $p = shift;
+  # страница собрана из блоков главной: бежевый первый экран с байком, плитки как в «Всё включено», чёрная плитка вопросов
   my $cal = join '', map { my $c = $_ == 9 || $_ == 15 ? 'on' . ($_ == 9 ? ' a' : ' z') : $_ > 9 && $_ < 15 ? 'mid' : ''; qq{<i class="$c"><b>$_</b></i>} } 4 .. 17;
-  my $ph = sub { my ($f, $alt, $w, $h) = @_; qq{<img src="${\ u("/assets/img/$f")}" alt="$alt" width="$w" height="$h" decoding="async">} };
+  my $im = sub { my ($f, $w, $h) = @_; qq{<img src="${\ u("/assets/img/$f")}" alt="" width="$w" height="$h" loading="lazy" decoding="async">} };
+  my $pol = sub { my ($f, $w, $h, $t) = @_; qq{<figure class="hw-pol">${\ $im->($f, $w, $h)}<figcaption>$t</figcaption></figure>} };
   my @st = (
-    [ $ph->('about.jpg', 'Байки MYBIKE на парковке', 1400, 933), 'Выберите байк', 'В каталоге есть фильтр по правам, мощности и бюджету. Цена за ваш срок видна сразу' ],
-    [ qq{<div class="mcal" aria-hidden="true"><s>пн</s><s>вт</s><s>ср</s><s>чт</s><s>пт</s><s>сб</s><s>вс</s>$cal</div>}, 'Укажите даты и адрес', 'Оставьте заявку на сайте или напишите в Telegram или WhatsApp, и мы подтвердим бронь' ],
-    [ $ph->('about-keys.jpg', 'Передача ключей от байка', 800, 800), 'Получите байк', 'Привезём к вам, или заберёте сами. Вместе осмотрим байк, снимем видео его состояния и подпишем договор на русском' ],
-    [ $ph->('how-ride.jpg', 'Поездка на байке вдоль моря', 900, 756), 'Катайтесь и возвращайте', 'Напишите, где и когда забрать байк, и курьер приедет сам. Топлива оставьте столько же, сколько было' ],
+    ['scooter',  'Выберите<br> байк', 'В каталоге есть фильтр по правам, мощности и бюджету. Цена за ваш срок видна сразу', qq{<div class="hw-bike">${\ $im->('bikes/honda-pcx-160.jpg', 900, 600)}</div>}],
+    ['calendar', 'Укажите даты<br> и адрес', 'Оставьте заявку на сайте или напишите в Telegram или WhatsApp, и мы подтвердим бронь', qq{<div class="mcal"><s>пн</s><s>вт</s><s>ср</s><s>чт</s><s>пт</s><s>сб</s><s>вс</s>$cal</div>}],
+    ['check',    'Получите<br> байк', 'Привезём к вам, или заберёте сами. Вместе осмотрим байк, снимем видео и подпишем договор на русском', $pol->('about-keys.jpg', 800, 800, 'ключи у вас')],
+    ['key',      'Катайтесь<br> и возвращайте', 'Напишите, где и когда забрать байк, и курьер приедет сам. Топлива оставьте столько же, сколько было', $pol->('how-ride.jpg', 900, 756, 'и в путь')],
   );
-  my $n = 0;
-  my $steps = join '', map { $n++; qq{<li class="hs"><div class="hs__im">$_->[0]</div><span class="hs__n" aria-hidden="true">$n</span><div class="hs__t"><h2>$_->[1]</h2><p>$_->[2]</p></div></li>} } @st;
-  my %seen; my @faq = grep { !$seen{$_->[0]}++ } @{ $p->{faq} || [] }, grep { $_->[0] =~ /^(?:Можно ли вернуть байк в другом месте|Можно ли ездить вдвоём|Что входит в стоимость)\?$/ } @FAQ_MAIN, map { @{ $_->{faq} } } grep { $_->{faq} } @PAGES;
+  my $steps = join '', map { qq{<li class="inc hw-st"><span class="step__ic" aria-hidden="true">${\ icon($_->[0])}</span><h3 class="inc__t">$_->[1]</h3><p>$_->[2]</p><div class="inc__art" aria-hidden="true">$_->[3]</div></li>} } @st;
+  my $lic = q{<svg class="art-svg" viewBox="0 0 260 170"><g transform="rotate(7 196 84)"><rect x="142" y="22" width="96" height="128" rx="12" fill="#2B2B2B"/><rect x="150" y="30" width="80" height="112" rx="8" fill="none" stroke="#FF6B2C" stroke-opacity=".45" stroke-width="1.5"/><text x="190" y="94" text-anchor="middle" fill="#fff" font-size="21" font-weight="800" letter-spacing="1.5">МВУ</text></g><g transform="rotate(-6 92 88)"><rect x="12" y="36" width="162" height="104" rx="14" fill="#FFF1EA" stroke="#FFD9C7" stroke-width="1.5"/><rect x="26" y="52" width="46" height="58" rx="8" fill="#fff"/><circle cx="49" cy="73" r="9" fill="#FF6B2C"/><path d="M34 104c2-10 8-14 15-14s13 4 15 14z" fill="#FF6B2C"/><rect x="84" y="56" width="42" height="6" rx="3" fill="#E9CFC2"/><rect x="84" y="69" width="32" height="6" rx="3" fill="#E9CFC2"/><rect x="26" y="120" width="74" height="6" rx="3" fill="#E9CFC2"/><rect x="126" y="86" width="36" height="40" rx="10" fill="#FF6B2C"/><text x="144" y="114" text-anchor="middle" font-size="23" font-weight="800" fill="#fff">A</text></g></svg>};
+  my %seen; my @faq = grep { !$seen{$_->[0]}++ } @{ $p->{faq} || [] }, grep { $_->[0] =~ /^(?:Можно ли вернуть байк в другом месте|Можно ли ездить вдвоём|Что входит в стоимость|Нужно ли оставлять паспорт в залог|Доставка действительно бесплатная|Что делать, если байк сломался|Нужны ли права, чтобы арендовать байк в Нячанге)\?$/ } @FAQ_MAIN, map { @{ $_->{faq} } } grep { $_->{faq} } @PAGES;
   my $body = <<"H";
-<section class="container how-top">
-  <div class="how-top__h"><h1 class="h1">Как арендовать байк <span class="hl">в Нячанге</span></h1>
-    <div><p>Оставляете заявку на сайте, и мы привозим байк по вашему адресу. Паспорт остаётся у вас</p>
-      <div class="how-top__b"><a class="btn btn--orange btn--lg" href="${\ u('/katalog/')}">Выбрать байк</a><a class="btn btn--tg btn--lg" href="https://t.me/$SITE{telegram}" rel="nofollow" data-goal="tg">${\ icon('telegram')} Telegram</a></div></div></div>
-  <ol class="hss">$steps</ol>
-</section>
-<div class="how">
-  <section class="container prep" data-prep>
-    <div class="prep__l"><h2 class="h2">Что подготовить</h2>
-      <div class="prep__sw" role="radiogroup" aria-label="Какой байк берёте"><label><input type="radio" name="prep" value="a" checked><span>От 110 см³</span></label><label><input type="radio" name="prep" value="n"><span>50 см³ и электро</span></label></div></div>
-    <ul class="prep__r">
-      <li><b>Фото паспорта</b><p>Со штампом о въезде во Вьетнам, для договора. Сам паспорт остаётся у вас</p></li>
-      <li class="prep__lic"><b><span>Права категории A и МВУ</span></b><p data-a>Нужны для байков от 110 см³. <a href="${\ u('/prava-vo-vetname/')}">Подробнее о правах</a></p><p data-n>Для таких байков права не нужны. <a href="${\ u('/arenda-bajka-bez-prav/')}">Смотреть байки без прав</a></p></li>
-      <li><b>Адрес и мессенджер</b><p>Куда привезти байк и где вам ответить: Telegram или WhatsApp</p></li>
-    </ul>
-  </section>
-  <section class="container"><div class="pay">
-    <div class="pay__l"><h2 class="h2">Рубли, донги, доллары</h2><p>Перевод на карту российского банка, наличные донги или доллары, USDT. Долгую аренду можно оплачивать помесячно</p><div class="pay__art" aria-hidden="true">${\ inc_art('card')}</div></div>
-    <div class="pay__r"><div><b>Хотите продлить</b><p>Напишите нам в Telegram в любой момент, и мы продлим аренду</p></div><div><b>Что-то случилось в дороге</b><p>Прокол, поломка или ДТП: сразу пишите или звоните, мы на связи и подскажем, что делать</p></div></div>
-  </div></section>
-  <section class="container faq-wrap"><div><h2 class="h2">Вопросы и ответы</h2></div>${\ faq_html(@faq)}</section>
-</div>
+<section class="hw-hero"><div class="container hw-hero__in">
+  <span class="hero__word" aria-hidden="true">MYBIKE</span>
+  <div class="hw-hero__tx"><h1 class="hero__h1">Как арендовать байк <span class="hl">в Нячанге</span></h1>
+    <p class="hero__sub">Оставляете заявку на сайте, и мы привозим байк по вашему адресу. Паспорт остаётся у вас</p>
+    <div class="hw-hero__b"><a class="btn btn--orange btn--lg" href="${\ u('/katalog/')}">Выбрать байк</a><a class="btn btn--tg btn--lg" href="https://t.me/$SITE{telegram}" rel="nofollow" data-goal="tg">${\ icon('telegram')} Написать нам</a></div></div>
+  <img class="hw-hero__bike" src="${\ u('/assets/img/hero-bike.webp')}" alt="Скутер Honda PCX 160" width="958" height="876" fetchpriority="high">
+</div></section>
+<section class="section"><div class="container">
+  <div class="head"><h2 class="h2">Всего четыре шага<br><span class="hl">до байка</span></h2><p class="head__p">От выбора модели до возврата. Если удобнее, напишите нам, и мы пройдём их вместе с вами</p></div>
+  <ol class="hw-sts">$steps</ol>
+</div></section>
+<section class="section section--grey about-sec hw-prep"><div class="container">
+  <div class="head"><h2 class="h2">Что <span class="hl">подготовить</span></h2>
+    <div class="prep__sw" role="radiogroup" aria-label="Какой байк берёте"><label><input type="radio" name="prep" value="a" checked><span>От 110 см³</span></label><label><input type="radio" name="prep" value="n"><span>50 см³ и электро</span></label></div></div>
+  <ul class="hw-pr">
+    <li class="inc"><h3 class="inc__t">Фото паспорта</h3><p>Со штампом о въезде во Вьетнам, для договора</p><div class="inc__art" aria-hidden="true">${\ inc_art('passport')}</div></li>
+    <li class="inc hw-lic"><h3 class="inc__t"><span>Права категории A и МВУ</span></h3><p data-a>Нужны для байков от 110 см³. <a href="${\ u('/prava-vo-vetname/')}">Подробнее о правах</a></p><p data-n>Для таких байков права не нужны. <a href="${\ u('/arenda-bajka-bez-prav/')}">Байки без прав</a></p><div class="inc__art" aria-hidden="true">$lic</div></li>
+    <li class="inc"><h3 class="inc__t">Адрес и мессенджер</h3><p>Куда привезти байк и где вам ответить: Telegram или WhatsApp</p><div class="inc__art" aria-hidden="true">${\ inc_art('truck')}</div></li>
+  </ul>
+</div></section>
+<section class="section"><div class="container pay">
+  <div class="pay__l"><h2 class="h2">Рубли, донги, <span class="hl">доллары</span></h2><p>Перевод на карту российского банка, наличные донги или доллары, USDT. Долгую аренду можно оплачивать помесячно</p><div class="pay__art" aria-hidden="true">${\ inc_art('card')}</div></div>
+  <div class="pay__r"><div class="inc"><span class="step__ic" aria-hidden="true">${\ icon('calendar')}</span><h3 class="inc__t">Хотите продлить</h3><p>Напишите нам в Telegram в любой момент, и мы продлим аренду</p></div><div class="inc"><span class="step__ic" aria-hidden="true">${\ icon('wrench')}</span><h3 class="inc__t">Что-то случилось в дороге</h3><p>Прокол, поломка или ДТП: сразу пишите или звоните, мы на связи и подскажем, что делать</p></div></div>
+</div></section>
+${\ faq_bento(@faq)}
 ${\ cta_block()}
 H
   page(path=>"/$p->{slug}/", priority=>'0.6', bodyclass=>'info-page how-page', title=>$p->{title}, desc=>$p->{desc},
