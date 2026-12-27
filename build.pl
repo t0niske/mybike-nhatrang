@@ -1199,7 +1199,7 @@ sub build_delivery {
   }
   my $im = sub { my ($f, $w, $h) = @_; qq{<img src="${\ u("/assets/img/$f")}" alt="" width="$w" height="$h" loading="lazy" decoding="async">} };
   my $pol = sub { my ($f, $w, $h, $t) = @_; qq{<figure class="hw-pol">${\ $im->($f, $w, $h)}<figcaption>$t</figcaption></figure>} };
-  my %seen; my @faq = grep { !$seen{$_->[0]}++ } @{ $p->{faq} || [] }, grep { $_->[0] =~ /^(?:Можно ли ездить вдвоём|Что входит в стоимость|Нужно ли оставлять паспорт в залог|Что делать, если байк сломался)\?$/ } @FAQ_MAIN, map { @{ $_->{faq} } } grep { $_->{faq} } @PAGES;
+  my %seen; my @faq = grep { !$seen{$_->[0]}++ } @{ $p->{faq} || [] }, grep { $_->[0] =~ /^(?:Что входит в стоимость|Нужно ли оставлять паспорт в залог|Что делать, если байк сломался)\?$/ } @FAQ_MAIN, map { @{ $_->{faq} } } grep { $_->{faq} } @PAGES;
   my $body = <<"H";
 <section class="hw-hero dl-hero"><div class="container hw-hero__in">
   <span class="hero__word" aria-hidden="true">MYBIKE</span>
