@@ -1135,7 +1135,7 @@ sub build_how {
   my $im = sub { my ($f, $w, $h) = @_; qq{<img src="${\ u("/assets/img/$f")}" alt="" width="$w" height="$h" loading="lazy" decoding="async">} };
   my $pol = sub { my ($f, $w, $h, $t) = @_; qq{<figure class="hw-pol">${\ $im->($f, $w, $h)}<figcaption>$t</figcaption></figure>} };
   my @st = (
-    ['scooter',  'Выберите<br> байк', 'В каталоге есть фильтр по правам, мощности и бюджету. Цена за ваш срок видна сразу', qq{<div class="hw-bike">${\ $im->('three-bikes.jpg', 900, 556)}</div>}, qq{<a class="btn btn--dark btn--block" href="${\ u('/katalog/')}">Открыть каталог</a>}],
+    ['scooter',  'Выберите<br> байк', 'В каталоге есть фильтр по правам, мощности и бюджету. Цена за ваш срок видна сразу', qq{<div class="hw-bike">${\ $im->('three-bikes.jpg', 900, 556)}</div>}, qq{<a class="btn btn--orange btn--block" href="${\ u('/katalog/')}">Открыть каталог</a>}],
     ['calendar', 'Укажите даты<br> и адрес', 'Оставьте заявку на сайте или напишите в Telegram или WhatsApp, и мы подтвердим бронь', qq{<div class="mcal"><s>пн</s><s>вт</s><s>ср</s><s>чт</s><s>пт</s><s>сб</s><s>вс</s>$cal</div>}],
     ['check',    'Получите<br> байк', 'Привезём к вам, или заберёте сами. Вместе осмотрим байк, снимем видео и подпишем договор на русском', $pol->('about-keys.jpg', 800, 800, 'ключи у вас')],
     ['key',      'Катайтесь<br> и возвращайте', 'Напишите, где и когда забрать байк, и курьер приедет сам. Топлива оставьте столько же, сколько было', $pol->('how-ride.jpg', 900, 756, 'и в путь')],
