@@ -1130,38 +1130,23 @@ sub urlenc { my $s = shift; utf8::encode($s); $s =~ s/([^A-Za-z0-9\-_.~])/sprint
 # «Как арендовать»: съёмка с дрона, прокрутка везёт байк по одной дороге через четыре шага
 sub build_how {
   my $p = shift;
-  my $im = sub { u("/assets/img/road/$_[0].webp") };
-  my $scene = sub { my $n = shift; qq{<picture class="stop__bg"><source media="(max-width:1000px)" srcset="${\ $im->("$n-m")}" width="808" height="1344"><img src="${\ $im->($n)}" alt="" width="2048" height="1365"${\ ($n > 1 ? ' loading="lazy"' : '')}></picture><span class="stop__n" aria-hidden="true">$n</span>} };
-  my $tag = sub { my ($slug, $y) = @_; my $b = $BIKE{$slug} or return ''; qq{<a class="ptag" style="top:$y%" href="${\ u("/arenda/$slug/")}"><b>$b->{name}</b><span>${\ vnd($b->{p1})} / день</span></a>} };
-  my $tags = $tag->('kymco-candy-50', 24.8) . $tag->('honda-vision-110', 42.6) . $tag->('honda-pcx-160', 60.9) . $tag->('yamaha-nvx-155', 78.3);
   my $cal = join '', map { my $c = $_ == 9 || $_ == 15 ? 'on' . ($_ == 9 ? ' a' : ' z') : $_ > 9 && $_ < 15 ? 'mid' : ''; qq{<i class="$c"><b>$_</b></i>} } 4 .. 17;
-  my $book = ($BIKE{'honda-pcx-160'} || $BIKES[0])->{slug};
+  my $ph = sub { my ($f, $alt, $w, $h) = @_; qq{<img src="${\ u("/assets/img/$f")}" alt="$alt" width="$w" height="$h" decoding="async">} };
+  my @st = (
+    [ $ph->('about.jpg', 'Байки MYBIKE на парковке', 1400, 933), 'Выберите байк', 'В каталоге есть фильтр по правам, мощности и бюджету. Цена за ваш срок видна сразу' ],
+    [ qq{<div class="mcal" aria-hidden="true"><s>пн</s><s>вт</s><s>ср</s><s>чт</s><s>пт</s><s>сб</s><s>вс</s>$cal</div>}, 'Укажите даты и адрес', 'Оставьте заявку на сайте или напишите в Telegram или WhatsApp, и мы подтвердим бронь' ],
+    [ $ph->('about-keys.jpg', 'Передача ключей от байка', 800, 800), 'Получите байк', 'Привезём к вам, или заберёте сами. Вместе осмотрим байк, снимем видео его состояния и подпишем договор на русском' ],
+    [ $ph->('how-ride.jpg', 'Поездка на байке вдоль моря', 900, 756), 'Катайтесь и возвращайте', 'Напишите, где и когда забрать байк, и курьер приедет сам. Топлива оставьте столько же, сколько было' ],
+  );
+  my $n = 0;
+  my $steps = join '', map { $n++; qq{<li class="hs"><div class="hs__im">$_->[0]</div><span class="hs__n" aria-hidden="true">$n</span><div class="hs__t"><h2>$_->[1]</h2><p>$_->[2]</p></div></li>} } @st;
   my %seen; my @faq = grep { !$seen{$_->[0]}++ } @{ $p->{faq} || [] }, grep { $_->[0] =~ /^(?:Можно ли вернуть байк в другом месте|Можно ли ездить вдвоём|Что входит в стоимость)\?$/ } @FAQ_MAIN, map { @{ $_->{faq} } } grep { $_->{faq} } @PAGES;
   my $body = <<"H";
-<section class="ride" data-ride>
-  <span class="ride__asphalt" aria-hidden="true"></span><span class="ride__trail" data-trail aria-hidden="true"></span>
-  <div class="ride__rider" data-rider aria-hidden="true"><img src="${\ $im->('rider')}" alt="" width="480" height="720" fetchpriority="high"></div>
-  <div class="ride__hero">
-    <h1><span>Как<br>арендовать</span> <span>байк<br>в Нячанге</span></h1>
-    <p>Оставляете заявку на сайте, и мы привозим байк по вашему адресу. Паспорт остаётся у вас</p>
-    <div class="ride__btns"><a class="btn btn--orange btn--lg" href="${\ u('/katalog/')}">Выбрать байк</a><a class="btn btn--tg btn--lg" href="https://t.me/$SITE{telegram}" rel="nofollow" data-goal="tg">${\ icon('telegram')} Telegram</a></div>
-  </div>
-  <div class="stop stop--1">${\ $scene->(1)}
-    <div class="stop__c"><h2>Выберите байк</h2><p>В каталоге есть фильтр по правам, мощности и бюджету. Цена за ваш срок видна сразу</p><a class="btn btn--dark" href="${\ u('/katalog/')}">Открыть каталог</a></div>
-    <div class="stop__tags">$tags</div>
-  </div>
-  <div class="stop stop--2">${\ $scene->(2)}
-    <div class="stop__c stop__c--card"><h2>Укажите даты и адрес</h2><p>Оставьте заявку на сайте или напишите в Telegram или WhatsApp, и мы подтвердим бронь</p>
-      <div class="mcal" aria-hidden="true"><s>пн</s><s>вт</s><s>ср</s><s>чт</s><s>пт</s><s>сб</s><s>вс</s>$cal</div>
-      <button class="btn btn--orange btn--block" type="button" data-book="$book" data-goal="book_open">Забронировать</button></div>
-  </div>
-  <div class="stop stop--3">${\ $scene->(3)}<span class="stop__pin" aria-hidden="true">${\ icon('pin')} Вы здесь</span>
-    <div class="stop__c stop__c--card"><img class="stop__ph" src="${\ u('/assets/img/about-keys.jpg')}" alt="Передача ключей от байка" width="800" height="800" loading="lazy" decoding="async"><h2>Получите байк</h2><p>Привезём к вам, или заберёте сами. Вместе осмотрим байк и снимем видео его состояния</p>
-      <ul><li>${\ icon('check')} Ключи и документы на байк</li><li>${\ icon('check')} 2 шлема и 2 дождевика</li><li>${\ icon('check')} Договор на русском</li></ul></div>
-  </div>
-  <div class="stop stop--4">${\ $scene->(4)}
-    <div class="stop__c"><h2>Катайтесь и возвращайте</h2><p>Напишите, где и когда забрать байк, и курьер приедет сам. Топлива оставьте столько же, сколько было</p></div>
-  </div>
+<section class="container how-top">
+  <div class="how-top__h"><h1 class="h1">Как арендовать байк <span class="hl">в Нячанге</span></h1>
+    <div><p>Оставляете заявку на сайте, и мы привозим байк по вашему адресу. Паспорт остаётся у вас</p>
+      <div class="how-top__b"><a class="btn btn--orange btn--lg" href="${\ u('/katalog/')}">Выбрать байк</a><a class="btn btn--tg btn--lg" href="https://t.me/$SITE{telegram}" rel="nofollow" data-goal="tg">${\ icon('telegram')} Telegram</a></div></div></div>
+  <ol class="hss">$steps</ol>
 </section>
 <div class="how">
   <section class="container prep" data-prep>
