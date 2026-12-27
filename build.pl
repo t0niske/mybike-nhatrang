@@ -1156,11 +1156,10 @@ sub build_how {
   <ol class="hw-sts">$steps</ol>
 </div></section>
 <section class="section section--grey about-sec hw-prep"><div class="container">
-  <div class="head"><h2 class="h2">Что <span class="hl">подготовить</span></h2>
-    <div class="prep__sw" role="radiogroup" aria-label="Какой байк берёте"><label><input type="radio" name="prep" value="a" checked><span>От 110 см³</span></label><label><input type="radio" name="prep" value="n"><span>50 см³ и электро</span></label></div></div>
+  <div class="head"><h2 class="h2">Что <span class="hl">подготовить</span></h2></div>
   <ul class="hw-pr">
     <li class="inc"><h3 class="inc__t">Фото паспорта</h3><p>Со штампом о въезде во Вьетнам, для договора</p><div class="inc__art" aria-hidden="true">${\ inc_art('passport')}</div></li>
-    <li class="inc hw-lic"><h3 class="inc__t"><span>Права категории A и МВУ</span></h3><p data-a>Нужны для байков от 110 см³. <a href="${\ u('/prava-vo-vetname/')}">Подробнее о правах</a></p><p data-n>Для таких байков права не нужны. <a href="${\ u('/arenda-bajka-bez-prav/')}">Байки без прав</a></p><div class="inc__art" aria-hidden="true">$lic</div></li>
+    <li class="inc hw-lic"><h3 class="inc__t">Права категории A и МВУ</h3><p>Нужны для байков от 110 см³, для 50 см³ и электро не нужны. <a href="${\ u('/prava-vo-vetname/')}">Подробнее о правах</a></p><div class="inc__art" aria-hidden="true">$lic</div></li>
     <li class="inc"><h3 class="inc__t">Адрес и мессенджер</h3><p>Куда привезти байк и где вам ответить: Telegram или WhatsApp</p><div class="inc__art" aria-hidden="true">${\ inc_art('truck')}</div></li>
   </ul>
 </div></section>
